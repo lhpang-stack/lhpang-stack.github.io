@@ -104,10 +104,11 @@
   ],
   "projects": [
     {
+      "period": "Sep - Oct 2026",
       "title": "Auditable Feature-Importance Allocation for Low-False-Positive NetFlow Anomaly Detection",
       "role": "Sole author",
       "authors": ["Linhan Pang"],
-      "submissionStatus": "Accepted for publication in Journal of Information Security and Applications following major revision.",
+      "submissionStatus": "Accepted for publication in Journal of Information Security and Applications (SCIE; JCR 2025 Q2; 2025 impact factor 4.4; CAS 2025 computer science category: Zone 3; CCF Class C).",
       "description": "A study of auditable feature-importance allocation for low-false-positive NetFlow anomaly detection.",
       "tags": ["Network Security", "Anomaly Detection", "Feature Importance"],
       "links": []
