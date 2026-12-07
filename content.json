@@ -5,16 +5,16 @@
     "language": "en"
   },
   "theme": {
-    "accentColor": "#2f6288",
-    "textColor": "#4b5055",
-    "mutedColor": "#73787d",
-    "lineColor": "#e6e8ea",
+    "accentColor": "#222222",
+    "textColor": "#222222",
+    "mutedColor": "#666666",
+    "lineColor": "#e6e6e6",
     "contentWidth": "1180px",
     "sidebarWidth": "210px"
   },
   "profile": {
     "name": "Linhan Pang",
-    "englishName": "",
+    "chineseName": "逄林汉",
     "role": "Second-year undergraduate",
     "affiliation": "School of Computer Science, Shanghai Jiao Tong University",
     "location": "Shanghai, China",
@@ -37,20 +37,12 @@
       "href": "#academics"
     },
     {
-      "label": "Experience",
+      "label": "Publications",
+      "href": "#publications"
+    },
+    {
+      "label": "Projects",
       "href": "#experience"
-    },
-    {
-      "label": "Service",
-      "href": "#student-work"
-    },
-    {
-      "label": "Honors",
-      "href": "#honors"
-    },
-    {
-      "label": "Skills",
-      "href": "#skills"
     }
   ],
   "links": [
@@ -79,9 +71,8 @@
   "about": {
     "cv": "assets/Linhan_Pang_CV_20261009.pdf",
     "paragraphs": [
-      "I am a second-year undergraduate studying Computer Science and Technology at Shanghai Jiao Tong University. My interests lie in machine learning, particularly deep learning and reinforcement learning.",
-      "My research includes a paper on auditable feature-importance allocation for NetFlow anomaly detection, accepted by the Journal of Information Security and Applications, and AmbiHTMLBench, a benchmark for image-to-HTML reconstruction submitted to ICLR 2027.",
-      "I bring enthusiasm and a careful, methodical approach to research. I am willing to invest the time and effort needed to do the work well, take responsibility for the tasks entrusted to me, and follow through with close attention to detail. I welcome opportunities to collaborate with academic labs and industry teams, and am seeking research and internship opportunities where I can contribute and learn."
+      "I am a second-year undergraduate studying Computer Science and Technology at the School of Computer Science, Shanghai Jiao Tong University. My research interests include machine learning, deep learning, and reinforcement learning.",
+      "My work spans network anomaly detection, image-to-HTML reconstruction, and real-robot manipulation. I enjoy working carefully through research problems and welcome opportunities to collaborate with academic laboratories and industry teams."
     ]
   },
   "education": [

@@ -1,8 +1,8 @@
 :root {
-  --accent: #2f6288;
-  --text: #4b5055;
-  --muted: #73787d;
-  --line: #e6e8ea;
+  --accent: #222222;
+  --text: #222222;
+  --muted: #666666;
+  --line: #e6e6e6;
   --content-width: 1180px;
   --sidebar-width: 210px;
   --paper: #ffffff;
@@ -157,11 +157,20 @@ nav a:hover { color: var(--accent); }
 }
 
 .profile-links a {
+  align-items: center;
+  color: var(--text);
+  display: flex;
+  gap: 10px;
   font-size: 13px;
   overflow-wrap: anywhere;
   max-width: 100%;
   width: fit-content;
 }
+.profile-links svg { width: 16px; height: 16px; flex: 0 0 16px; color: #555; }
+.main-title { color: #171717; font-size: clamp(30px, 4vw, 40px); letter-spacing: -0.03em; line-height: 1.2; margin: 0 0 24px; }
+.main-title span { font-size: .72em; font-weight: 500; letter-spacing: 0; }
+.about-section p { line-height: 1.8; margin: 0 0 17px; }
+.about-section a, .project-links a { text-decoration: underline; text-underline-offset: 3px; }
 
 .main-content { min-width: 0; }
 
@@ -383,7 +392,7 @@ time {
 
   .page { padding-bottom: 64px; }
 
-  nav { display: none; }
+  nav { display: flex; }
 
   .profile-card { display: block; }
 
@@ -418,7 +427,7 @@ time {
   .interest-list,
   .skills-list { grid-template-columns: 1fr; }
 
-  .project-heading { gap: 12px; }
+  .project-heading { gap: 6px; flex-direction: column; }
 
   .site-footer > div {
     flex-direction: column;

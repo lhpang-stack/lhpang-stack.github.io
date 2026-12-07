@@ -46,6 +46,11 @@ const safeLength = (value, fallback) =>
 const externalAttributes = (href = "") =>
   /^https?:\/\//i.test(String(href)) ? ' target="_blank" rel="noreferrer"' : "";
 
+const icon = (href) => {
+  const paths = href.startsWith('mailto:') ? '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>' : href.startsWith('tel:') ? '<path d="M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/>' : '<path d="M9 19c-4 1-4-2-6-2m12 4v-3c0-1 .1-1.5-.5-2 3-.3 6-1.5 6-6a4.5 4.5 0 0 0-1.2-3.1 4 4 0 0 0-.1-3S18 3.5 16 5a12 12 0 0 0-8 0C6 3.5 4.8 3.9 4.8 3.9a4 4 0 0 0-.1 3A4.5 4.5 0 0 0 3.5 10c0 4.5 3 5.7 6 6-.5.5-.5 1.1-.5 2v3"/>';
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+};
+
 const renderLinks = (links = [], className = "text-links") => {
   const items = links
     .map((link) => {
@@ -59,7 +64,7 @@ const renderLinks = (links = [], className = "text-links") => {
     .filter((link) => link.safe)
     .map(
       (link) =>
-        `<a href="${link.safe}"${externalAttributes(link.resolvedHref)}>${escapeHtml(link.label === "$email" ? data.profile?.email : link.label)}</a>`
+        `<a href="${link.safe}"${externalAttributes(link.resolvedHref)}>${className === "profile-links" ? icon(link.resolvedHref) : ""}<span>${escapeHtml(link.label === "$email" ? data.profile?.email : link.label === "Phone" ? data.profile?.phone : link.label)}</span></a>`
     )
     .join("");
   return items ? `<div class="${className}">${items}</div>` : "";
@@ -120,7 +125,7 @@ const researchContent = (data.researchInterests || [])
   )
   .join("");
 
-const projectContent = (data.projects || [])
+const renderProjects = (projects) => projects
   .map(
     (item) => `<article class="project-item">
       <div class="project-heading">
@@ -139,6 +144,8 @@ const projectContent = (data.projects || [])
     </article>`
   )
   .join("");
+const publications = (data.projects || []).filter((item) => item.authors?.length);
+const projects = (data.projects || []).filter((item) => !item.authors?.length);
 
 const honorContent = (data.honors || [])
   .map(
@@ -163,7 +170,7 @@ const skillsContent = (data.skills || []).length
   ? `<ul class="skill-points">${data.skills.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
   : "";
 
-const titleParts = [data.profile?.name, data.profile?.englishName].filter(Boolean);
+const titleParts = [data.profile?.name, data.profile?.chineseName].filter(Boolean);
 const pageTitle = titleParts.join(" · ");
 const sectionTitles = data.sectionTitles || {};
 
@@ -190,22 +197,15 @@ const html = `<!doctype html>
     <main class="page" id="top">
       <aside class="profile-card" aria-label="Profile">
         ${photoMarkup}
-        <h1>${escapeHtml(data.profile?.name)}</h1>
-        ${data.profile?.englishName ? `<p class="english-name">${escapeHtml(data.profile.englishName)}</p>` : ""}
-        <p class="profile-role">${escapeHtml(data.profile?.role)}</p>
-        <p class="affiliation">${escapeHtml(data.profile?.affiliation)}</p>
-        ${data.profile?.location ? `<p class="location">${escapeHtml(data.profile.location)}</p>` : ""}
         ${renderLinks(data.links || [], "profile-links")}
       </aside>
 
       <article class="main-content">
-        ${section("about", sectionTitles.about || "About Me", aboutContent, "about-section")}
+        <section id="about" class="about-section"><h1 class="main-title">${escapeHtml(data.profile?.name)} <span>｜ ${escapeHtml(data.profile?.chineseName)}</span></h1>${aboutContent}</section>
         ${section("education", sectionTitles.education || "教育背景", educationContent, "entries-section")}
         ${section("academics", sectionTitles.academics || "Academic Performance", academicContent ? `<div class="skills-list">${academicContent}</div>` : "")}
-        ${section("experience", sectionTitles.experience || "Experience", `${projectContent}${researchContent ? `<h3 class="research-subheading">Research Interests</h3><div class="interest-list">${researchContent}</div>` : ""}`, "projects-section")}
-        ${section("student-work", sectionTitles.studentWork || "Student Work and Campus Roles", studentWorkContent, "entries-section")}
-        ${section("honors", sectionTitles.honors || "荣誉与奖项", honorContent ? `<ul class="honor-list">${honorContent}</ul>` : "")}
-        ${section("skills", sectionTitles.skills || "技能", skillsContent)}
+        ${section("publications", "Publications", renderProjects(publications), "projects-section")}
+        ${section("experience", "Projects", renderProjects(projects), "projects-section")}
       </article>
     </main>
 
