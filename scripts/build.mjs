@@ -126,10 +126,10 @@ const projectContent = (data.projects || [])
       <div class="project-heading">
         <div>
           <h3>${escapeHtml(item.title)}</h3>
-          <p class="entry-meta">${escapeHtml(item.role)}</p>
+          ${item.role ? `<p class="entry-meta">${escapeHtml(item.role)}</p>` : ""}
           ${item.supervisor ? `<p class="entry-meta">Supervisor: ${escapeHtml(item.supervisor)}</p>` : ""}
         </div>
-        <time>${escapeHtml(item.period)}</time>
+        ${item.period ? `<time>${escapeHtml(item.period)}</time>` : ""}
       </div>
       ${(item.authors || []).length ? `<p class="paper-authors">${item.authors.map((name) => name === data.profile?.name ? `<strong>${escapeHtml(name)}</strong>` : escapeHtml(name)).join(", ")}</p>` : ""}
       ${item.submissionStatus ? `<p class="paper-status">${escapeHtml(item.submissionStatus)}</p>` : ""}
