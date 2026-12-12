@@ -1,11 +1,11 @@
-import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const out = resolve(root, "dist");
+const out = resolve(root, "docs");
 const data = JSON.parse(await readFile(resolve(root, "content.json"), "utf8"));
 const { site, profile, about, sectionTitles, venues } = data;
 
@@ -92,19 +92,18 @@ function publication(item) {
   const state = ["Accepted", "Published"].includes(status) ? "confirmed" : status === "Under Review" ? "review" : "pending";
   return `<article class="paper" id="${item.id}">
     <div class="meta">
-      <b>${escapeHtml(venue)} ${year}</b>
-      <span class="rank">CCF ${ccf}</span>
+      <b class="venue">${escapeHtml(venue)} ${year}<span class="rank">CCF-${ccf}</span></b>
       <span class="status ${state}">${escapeHtml(status)}</span>
       ${date ? `<time datetime="${escapeHtml(submitted)}">${icon("calendar")}Submitted ${date}</time>` : ""}
     </div>
     <h3>${escapeHtml(title)}${permalink(item)}</h3>
-    <p class="authors">${names}</p>
+    <p class="authors">${names}${authors.length === 1 ? '<span class="sole">Sole author</span>' : ""}</p>
     <p class="outlet">${escapeHtml(venues[venue])}</p>
     ${resources(item, true)}
   </article>`;
 }
 
-function project(item) {
+function project(item, course = false) {
   for (const key of ["title", "period", "context", "domain", "role", "description", "result"]) {
     if (!item[key]) throw new Error(`Project missing ${key}: ${item.title}`);
   }
@@ -115,11 +114,24 @@ function project(item) {
     </div>
     <h4>${escapeHtml(item.title)}${permalink(item)}</h4>
     <p class="credit">${icon("person")}<strong>${name}</strong><span>${escapeHtml(item.role)}</span></p>
-    <p class="context">${escapeHtml(item.context)}</p>
+    ${course ? "" : `<p class="context">${escapeHtml(item.context)}</p>`}
     <p class="description">${escapeHtml(item.description)}</p>
     <p class="result">${icon("flag")}<span>${escapeHtml(item.result).replaceAll("π₀.₅", "π<sub>0.5</sub>").replaceAll("π₀", "π<sub>0</sub>")}</span></p>
     ${resources(item)}
   </article>`;
+}
+
+function projectList(group) {
+  const grid = (items, course) => `<div class="project-grid${items.length === 3 ? " trio" : ""}">${items.map(item => project(item, course)).join("\n")}</div>`;
+  if (group.group !== "Coursework") return grid(group.items, false);
+  const courses = new Map();
+  for (const item of group.items) {
+    if (!courses.has(item.context)) courses.set(item.context, []);
+    courses.get(item.context).push(item);
+  }
+  return [...courses].map(([course, items]) =>
+    `<div class="course"><h4>${icon("book")}${escapeHtml(course)}</h4>${grid(items, true)}</div>`
+  ).join("\n");
 }
 
 const filters = [{ group: "All", items: data.projects.flatMap(g => g.items) }, ...data.projects]
@@ -141,8 +153,8 @@ const content = {
   ).join("")}</dl>`,
   publications: data.publications.map(publication).join("\n"),
   projects: `<div class="filters" role="group" aria-label="Filter projects" hidden>${filters}</div>
-    <div id="project-list">${data.projects.map(({group, items}, i) => `<div class="project-group" data-category="${i+1}">
-      <h3>${escapeHtml(group)}</h3><div class="project-grid">${items.map(project).join("\n")}</div>
+    <div id="project-list">${data.projects.map((category, i) => `<div class="project-group" data-category="${i+1}">
+      <h3>${escapeHtml(category.group)}</h3>${projectList(category)}
     </div>`).join("\n")}</div>`,
   interests: data.researchInterests.map(item =>
     `<article class="interest"><div class="symbol">${icon(item.glyph || "brain")}</div><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${related(item)}</div></article>`
@@ -151,19 +163,19 @@ const content = {
 
 const ids = Object.keys(content);
 const nav = ids.map(id => `<a href="#${id}">${escapeHtml(sectionTitles[id])}</a>`).join("");
-const emblems = { academics: "cap", publications: "book", projects: "stack", interests: "brain" };
-const sections = ids.map(id => {
-  const items = id === "publications" ? data.publications :
-    id === "projects" ? data.projects.flatMap(g => g.items) : [];
-  const note = items.some(item => [item.pdf, item.repository, ...(item.links || [])].some(link => link?.private));
-  return `<section id="${id}" aria-labelledby="${id}-title">
+const emblems = { about: "person", academics: "cap", publications: "book", projects: "stack", interests: "brain" };
+const sections = ids.map(id => `<section id="${id}" aria-labelledby="${id}-title">
     <div class="section-head">
-      <h2 id="${id}-title">${emblems[id] ? icon(emblems[id]) : ""}${escapeHtml(sectionTitles[id])}</h2>
-      ${note ? `<span class="access">${icon("lock")} Access required for locked links</span>` : ""}
+      <h2 id="${id}-title">${icon(emblems[id])}${escapeHtml(sectionTitles[id])}</h2>
     </div>
     ${content[id]}
-  </section>`;
-}).join("\n");
+  </section>`).join("\n");
+
+const wave = `<svg class="waves" viewBox="0 0 310 140" aria-hidden="true" fill="none">
+  ${Array.from({length: 15}, (_, i) =>
+    `<path d="M0 ${50+i*3} C84 ${175-i*10},108 ${-52+i*11},187 ${61+i*1.3} S281 ${131-i*7},310 74"/>`
+  ).join("")}
+</svg>`;
 const css = await readFile(resolve(root, "src/styles.css"), "utf8");
 const script = await readFile(resolve(root, "src/interactions.js"), "utf8");
 const monogram = await readFile(resolve(root, "assets/monogram.svg"));
@@ -192,37 +204,25 @@ const html = `<!doctype html>
     <div aria-hidden="true" class="reading-line"></div>
   </header>
   <main class="wrap">
-    <aside aria-label="Contact">
+    <div class="profile" aria-label="Profile">
+      ${wave}
       <div class="portrait"><img src="${href(profile.photo)}" width="591" height="827" alt="${escapeHtml(profile.photoAlt)}"></div>
-      <div class="profile-details">
-        <p>${icon("pin")}<span>${escapeHtml(profile.location)}</span></p>
-        <p>${icon("cap")}<span>${escapeHtml(profile.role)}</span></p>
-        <p>${icon("school")}<span>${escapeHtml(profile.school)}<br>${affiliation}</span></p>
-      </div>
-      <div class="contacts">
-        <div class="email-row">
-          <a href="${email}">${icon("mail")}<span>${escapeHtml(profile.email)}</span></a>
-          <button type="button" class="copy" hidden aria-label="Copy email address" title="Copy email address">${icon("copy")}${icon("check")}</button>
-        </div>
-        <a href="${href(profile.github)}" ${external}>${icon("github")}GitHub ${icon("external")}</a>
-        <span class="notice" role="status"></span>
-      </div>
-    </aside>
-    <div class="body">
-      <div class="masthead">
-        <h1>${name} <span lang="zh-Hans">${zh}</span></h1>
-        <svg class="waves" viewBox="0 0 300 80" aria-hidden="true" fill="none">
-          ${Array.from({length: 11}, (_, i) =>
-            `<path d="M0 ${62-i*3} C65 ${60-i*5}, 78 ${1+i*3.4}, 147 ${27+i*3.9} S241 ${89-i*8.5}, 300 ${25+i*2.3}"/>`
-          ).join("")}
-        </svg>
-      </div>
       <div class="identity">
-        <p>${escapeHtml(profile.role)} <span>·</span> ${escapeHtml(profile.major)}</p>
+        <h1>${name} <span lang="zh-Hans">${zh}</span></h1>
+        <p>${escapeHtml(profile.role)} · ${escapeHtml(profile.major)}</p>
         <p>${escapeHtml(profile.school)}, ${affiliation}</p>
+        <div class="contacts">
+          <span>${icon("pin")}${escapeHtml(profile.location)}</span>
+          <div class="email-row">
+            <a href="${email}">${icon("mail")}<span>${escapeHtml(profile.email)}</span></a>
+            <button type="button" class="copy" hidden aria-label="Copy email address" title="Copy email address">${icon("copy")}${icon("check")}</button>
+          </div>
+          <a href="${href(profile.github)}" ${external}>${icon("github")}GitHub ${icon("external")}</a>
+        </div>
       </div>
-      ${sections}
+      ${wave}
     </div>
+    ${sections}
   </main>
   <div class="toast" role="status"></div>
   <a href="#top" class="back" title="Back to top" aria-label="Back to top" hidden>${icon("return")}</a>
@@ -230,9 +230,8 @@ const html = `<!doctype html>
 </html>
 `;
 
-await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-await writeFile(resolve(out, "index.html"), html);
+await writeFile(resolve(out, "index.html"), html.replace(/[ \t]+$/gm, ""));
 await writeFile(resolve(out, "styles.css"), css);
 await writeFile(resolve(out, "interactions.js"), script);
 await copyFile(resolve(root, "src/lucide.LICENSE"), resolve(out, "lucide.LICENSE.txt"));

@@ -4,7 +4,7 @@
 
 ## 日常更新
 
-编辑 [content.json](content.json) 即可更新主页。导航和小节共用 `sectionTitles`，列表按数据顺序显示。
+编辑 [content.json](content.json)，在本地构建后将静态页面与源文件一起提交。导航和小节共用 `sectionTitles`，列表按数据顺序显示。
 
 | 字段 | 用途 |
 | --- | --- |
@@ -13,7 +13,7 @@
 | `academicPerformance` | 核心学积分、GPA、获 A 或 A+ 的课程门数 |
 | `venues` | 期刊与会议的简称、全称 |
 | `publications` | 论文题名、作者顺序、刊会与年份、CCF 类别、状态、投稿日期与资料链接 |
-| `projects` | 按科研、课程和个人软件分类的项目、成果、作者角色和资源 |
+| `projects` | 按实验室与科研计划、课程和个人软件分组，课程项目按 `context` 归入对应课程 |
 | `researchInterests` | 按行列出的研究兴趣与相关问题 |
 
 学积分和 GPA 使用核心课程口径。A 或 A+ 的门数按全部独立记分课程统计，排除 A− 和汇总行。仓库只需要三个汇总数字。
@@ -37,15 +37,15 @@
 ```sh
 npm run build
 npm test
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-打开 [本地预览](http://127.0.0.1:8000/)。[构建脚本](scripts/build.mjs) 和 [样式表](src/styles.css) 生成 `dist/`，该目录不提交。
+打开 [本地预览](http://127.0.0.1:8000/)。[构建脚本](scripts/build.mjs) 和 [样式表](src/styles.css) 生成 `docs/`。该目录作为 GitHub Pages 的发布源，包含 `.nojekyll`、网页和仅供公开的资源。
 
-推送到 `main` 后，[发布任务](https://github.com/lhpang-stack/lhpang-stack.github.io/actions/workflows/pages.yml) 会重新构建并部署。核对任务对应的提交、部署结果和[线上页面](https://lhpang-stack.github.io/)的实际内容后再确认发布。
+每次更新先运行 `npm run build` 与 `npm test`，再将源码变更和 `docs/` 一同推送到 `main`。GitHub Pages 从该分支的 `/docs` 同步，无需手动触发工作流。推送后通过[线上页面](https://lhpang-stack.github.io/)核对内容。
 
 ## 桌面交互
 
 [本地脚本](src/interactions.js) 负责栏目定位、活动页签、阅读进度、项目筛选、复制邮箱与条目链接，以及返回顶部。系统开启减少动态效果时，页面关闭平滑滚动、过渡动画和振动请求。物理反馈取决于系统、浏览器与硬件是否支持振动。
 
-独立的[桌面浏览器测试](https://github.com/lhpang-stack/lhpang-stack.github.io/actions/workflows/desktop.yml) 可在 GitHub Actions 手动运行。它覆盖 Windows 的 Chrome 和 Edge，以及 macOS 的 WebKit。在装有 Chrome 的电脑上，也可在构建后运行 `npm ci --ignore-scripts` 和 `npm run test:desktop -- chrome`。Playwright 只用于测试，网站运行与构建均无需安装。
+在装有 Chrome 的电脑上，可在构建后运行 `npm ci --ignore-scripts` 和 `npm run test:desktop -- chrome`。Playwright 只用于测试，网站运行与构建均无需安装。

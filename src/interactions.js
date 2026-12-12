@@ -8,6 +8,8 @@
   const progress = header.querySelector(".reading-line");
   const back = document.querySelector(".back");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const waves = [...document.querySelectorAll(".waves")];
+  const profile = document.querySelector(".profile");
   let active = -1;
   let frame = 0;
   let resize = true;
@@ -16,6 +18,9 @@
 
   function update() {
     frame = 0;
+    if (!reduced.matches && scrollY < 540) {
+      for (const wave of waves) wave.style.translate = "0 " + Math.min(32, scrollY * .1) + "px";
+    }
     const threshold = header.offsetHeight + Math.min(140, innerHeight * 0.18);
     let index = 0;
     for (const [i, section] of sections.entries()) {
@@ -25,9 +30,11 @@
     progress.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / Math.max(1, range))) + ")";
     if (scrollY >= range - 2) index = sections.length - 1;
     // During a long anchor jump, glide directly to the chosen tab.
-    if (destination !== null) index = destination;
+    if (destination !== null && scrollY > 0) index = destination;
     if (active !== index || resize) {
       tabs[active]?.removeAttribute("aria-current");
+      sections[active]?.classList.remove("current");
+      sections[index].classList.add("current");
       const tab = tabs[index];
       tab.setAttribute("aria-current", "location");
       marker.style.width = tab.offsetWidth + "px";
@@ -111,6 +118,52 @@
     });
   });
 
+  // Animate only visible entries, and keep every entry readable without JS.
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("seen");
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll("main section, main article").forEach(el => observer.observe(el));
+  }
+
+  let pointerFrame;
+  const hover = matchMedia("(hover: hover) and (pointer: fine)");
+  document.addEventListener("pointermove", event => {
+    if (reduced.matches || !hover.matches) return;
+    cancelAnimationFrame(pointerFrame);
+    const surface = event.target.closest(".paper, .project, .metrics, .profile");
+    if (!surface) return;
+    pointerFrame = requestAnimationFrame(() => {
+      const r = surface.getBoundingClientRect();
+      const x = event.clientX - r.left;
+      const y = event.clientY - r.top;
+      if (surface === profile) {
+        for (const wave of waves) {
+          wave.style.setProperty("--dx", (x / r.width - .5) * 22 + "px");
+          wave.style.setProperty("--dy", (y / r.height - .5) * 18 + "px");
+        }
+      } else {
+        surface.style.setProperty("--x", x + "px");
+        surface.style.setProperty("--y", y + "px");
+      }
+    });
+  }, {passive: true});
+  profile.addEventListener("pointerleave", () => {
+    for (const wave of waves) {
+      wave.style.removeProperty("--dx");
+      wave.style.removeProperty("--dy");
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    const link = event.target.closest("button, a");
+    if (!link || reduced.matches || event.button !== 0) return;
+    link.animate?.([{opacity: .62}, {opacity: 1}], {duration: 220});
+  });
+
   // Use hardware feedback only after an explicit activation on supported devices.
   document.addEventListener("click", event => {
     if (!event.isTrusted || reduced.matches || !event.target.closest("button, a")) return;
@@ -119,11 +172,9 @@
 
   const copy = document.querySelector(".copy");
   const email = document.querySelector(".email-row a span");
-  const notice = document.querySelector(".notice");
+  const notice = document.querySelector(".toast");
   let timer;
   if (navigator.clipboard?.writeText) {
-    const toast = document.querySelector(".toast");
-    let dismiss;
     for (const link of document.querySelectorAll(".permalink")) {
       link.title = "Copy link";
       link.setAttribute("aria-label", "Copy link to " + link.parentElement.textContent);
@@ -132,13 +183,14 @@
         event.preventDefault();
         try {
           await navigator.clipboard.writeText(link.href);
-          toast.textContent = "Link copied";
+          copy.classList.remove("copied");
+          notice.textContent = "Link copied";
         } catch {
           location.hash = link.hash;
-          toast.textContent = "Copy the link from your address bar";
+          notice.textContent = "Copy the link from your address bar";
         }
-        clearTimeout(dismiss);
-        dismiss = setTimeout(() => { toast.textContent = ""; }, 2400);
+        clearTimeout(timer);
+        timer = setTimeout(() => { notice.textContent = ""; }, 2400);
       });
     }
     copy.hidden = false;

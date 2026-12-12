@@ -27,8 +27,8 @@
   },
   "about": {
     "paragraphs": [
-      "I’m interested in information security, machine learning, and large language model agents. I study how to detect rare attacks in network traffic while keeping the number of false alarms manageable for analysts.",
-      "My work on AmbiHTMLBench led me to a question about agents. How can they use tools to spot and correct errors when reconstructing a document from an image?",
+      "My research interests span information security, machine learning, and large language model agents. I study how to detect rare attacks in network traffic while keeping false alarms manageable for analysts.",
+      "My work on AmbiHTMLBench sparked my interest in how agents can use tools to detect and correct errors when reconstructing documents from images.",
       "I welcome research collaborations and internship opportunities with academic labs and industry teams."
     ],
     "cv": "assets/Linhan_Pang_CV_web.pdf"
@@ -180,12 +180,12 @@
   ],
   "projects": [
     {
-      "group": "Research",
+      "group": "Labs & Research Programs",
       "items": [
         {
-          "title": "Bimanual Manipulation on a Real Robot",
+          "title": "Bimanual Imitation Learning",
           "period": "Oct 19 – Nov 6, 2026",
-          "context": "MVIG · Prof. Cewu Lu",
+          "context": "MVIG Lab · Prof. Cewu Lu",
           "description": "I designed a task in which two arms place plastic eggs on a plate one at a time, collected 450 demonstrations and trained four policies.",
           "repository": {
             "href": "https://github.com/lhpang-stack/mvig-dual-egg-personal-2026",
@@ -193,7 +193,7 @@
           },
           "links": [
             {
-              "label": "Team repo",
+              "label": "Lab archive",
               "href": "https://github.com/lhpang-stack/mvig-robot-practice-2026",
               "private": true,
               "icon": "github"
@@ -207,23 +207,23 @@
           ],
           "domain": "Robot learning",
           "glyph": "bot",
-          "role": "Independent project",
+          "role": "Solo project",
           "result": "ACT, Diffusion Policy, π₀ and π₀.₅ each completed the task on I²RT hardware.",
           "id": "mvig"
         },
         {
-          "title": "Simulating Delicate Manipulation",
+          "title": "Contact and Deformation Simulation",
           "period": "Fall 2026",
           "context": "SJTU · Participation in Research Program (PRP)",
-          "description": "I helped build a CPU simulator for contact and deformation. We varied force feedback and damage penalties to study how robots handle fragile objects.",
+          "description": "I built a CPU simulator for contact and deformation and varied force feedback and damage penalties to study fragile object handling.",
           "repository": {
             "href": "https://github.com/lwkobe/Taccel_PRP",
             "private": true
           },
           "domain": "Physics simulation",
           "glyph": "box",
-          "role": "Contributor",
-          "result": "Compared four conditions for each of three tasks involving thin sheets, eggs and wine glasses.",
+          "role": "Solo project",
+          "result": "I compared four conditions on three tasks involving thin sheets, eggs, and wine glasses.",
           "links": [
             {
               "label": "Experiments",
@@ -235,7 +235,7 @@
           "id": "contact-simulation"
         },
         {
-          "title": "Network Anomaly Detection and Alert Review",
+          "title": "Network Anomaly Detection",
           "period": "2026",
           "context": "Goertek Scholars Program",
           "description": "I studied how feature weights affect false alarms in network traffic and how to compare investigations when analysts have limited time to review alerts.",
@@ -257,14 +257,14 @@
           ],
           "domain": "Network security",
           "glyph": "network",
-          "role": "Sole author",
-          "result": "Four manuscripts, including one accepted by JISA.",
+          "role": "Solo project",
+          "result": "I wrote four papers as sole author. JISA accepted one of them.",
           "id": "alert-review"
         },
         {
           "title": "AmbiHTMLBench",
           "period": "Apr – Sep 2026",
-          "context": "Assistant Professor Xuanhe Zhou",
+          "context": "SJTU · Asst. Prof. Xuanhe Zhou",
           "description": "I collected and checked document images, helped design the evaluation software and implemented a pipeline to assess the visual fidelity of reconstructed HTML.",
           "repository": {
             "href": "https://github.com/theseus-labs-rsi/AmbiHTMLBench"
@@ -293,9 +293,9 @@
           "id": "ambihtmlbench-project"
         },
         {
-          "title": "Summer Research Placement",
+          "title": "Vehicle Planning and Control",
           "period": "Jul 2026",
-          "context": "Prof. Hongzi Zhu",
+          "context": "SJTU Summer Research · Prof. Hongzi Zhu",
           "description": "I implemented vehicle localization, path planning and control algorithms and integrated them into a test system.",
           "repository": {
             "label": "Project notes on GitHub",
@@ -303,7 +303,7 @@
           },
           "domain": "Autonomous driving",
           "glyph": "route",
-          "role": "Research trainee",
+          "role": "Solo project",
           "result": "Evaluated the system in simulation and documented the results in technical reports.",
           "id": "autonomous-driving"
         }
@@ -343,12 +343,12 @@
           ],
           "domain": "Robot learning",
           "glyph": "blocks",
-          "role": "Course project",
+          "role": "Solo project",
           "result": "In paired simulations, both policies stacked four blocks in 10 of 12 trials.",
           "id": "stacking"
         },
         {
-          "title": "World Models for Humanoid Control",
+          "title": "Model-Based Humanoid Control",
           "period": "Fall 2026",
           "context": "CS3316 · Reinforcement Learning",
           "description": "I evaluated differentiable world models for humanoid control in simulation, using the Unitree G1 for motion tracking and the H1 for box carrying.",
@@ -358,7 +358,7 @@
           },
           "domain": "Reinforcement learning",
           "glyph": "person",
-          "role": "Coursework",
+          "role": "Solo project",
           "result": "Compared PPO, model predictive control and policy updates through a differentiable model.",
           "links": [
             {
@@ -387,7 +387,7 @@
           },
           "domain": "Reinforcement learning",
           "glyph": "chart",
-          "role": "Coursework",
+          "role": "Solo project",
           "result": "Across 400 training runs, none of the 12 primary comparisons remained significant after Holm correction.",
           "links": [
             {
@@ -400,17 +400,69 @@
           "id": "policy-gradients"
         },
         {
-          "title": "Campus Mapping and GeoLLM",
+          "id": "vehicle-control",
+          "title": "Vision-Based Vehicle Control",
           "period": "Fall 2026",
           "context": "EE0503 · Engineering Practice and Technological Innovation II",
-          "description": "I worked on a campus map in QGIS and a RoadRunner simulation of the campus.",
+          "description": "I implemented vehicle teleoperation and following controllers, then developed a vision-only approach to multi-vehicle following and lane changes.",
+          "domain": "Fundamentals",
+          "glyph": "route",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/01-autonomous-driving",
+            "private": true
+          },
+          "links": [
+            {
+              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/01-autonomous-driving/hw-02/%E4%BB%A3%E7%A0%81",
+              "private": true,
+              "icon": "code",
+              "label": "Control code"
+            },
+            {
+              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/releases/download/course-assets-2026.12.04/hw04-final-submission.zip",
+              "private": true,
+              "icon": "archive",
+              "label": "Final submission"
+            }
+          ],
+          "result": "I demonstrated the controller in four assignments, from basic commands to coordinated driving.",
+          "role": "Solo project"
+        },
+        {
+          "title": "ROS 2 Aerial Tracking",
+          "period": "Fall 2026",
+          "context": "EE0503 · Engineering Practice and Technological Innovation II",
+          "description": "I tested UAV tracking in ROS 2 and Gazebo, comparing ground-truth position feedback with visual tracking of a moving vehicle.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/02-uav",
+            "private": true
+          },
+          "links": [
+            {
+              "label": "DualLQR report",
+              "icon": "pdf",
+              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/blob/main/02-uav/duallqr/%E8%AF%BE%E7%A8%8B%E6%8A%A5%E5%91%8A.pdf",
+              "private": true
+            }
+          ],
+          "domain": "ROS 2 labs",
+          "glyph": "drone",
+          "role": "Solo project",
+          "result": "Reproduced and evaluated DualLQR for grasping moving objects in simulation.",
+          "id": "aerial-tracking"
+        },
+        {
+          "title": "QGIS Mapping and GeoLLM",
+          "period": "Fall 2026",
+          "context": "EE0503 · Engineering Practice and Technological Innovation II",
+          "description": "I mapped campus roads, buildings, and points of interest in QGIS and modeled the road network in RoadRunner.",
           "repository": {
             "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/03-gis",
             "private": true
           },
-          "domain": "Geospatial AI",
+          "domain": "QGIS final project",
           "glyph": "map",
-          "role": "Team project",
+          "role": "Solo project",
           "result": "Connected QGIS to a local language model for geographic queries.",
           "links": [
             {
@@ -424,42 +476,18 @@
               "icon": "code",
               "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/03-gis/%E5%BD%93%E5%89%8D%E6%BA%90%E7%A0%81",
               "private": true
+            },
+            {
+              "label": "Report",
+              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/blob/main/03-gis/%E6%8A%A5%E5%91%8A/%E7%BB%9F%E4%B8%80%E6%8A%A5%E5%91%8A/english.pdf",
+              "icon": "pdf",
+              "private": true
             }
           ],
           "id": "geollm"
         },
         {
-          "title": "Autonomous Driving and Aerial Tracking",
-          "period": "Fall 2026",
-          "context": "EE0503 · Engineering Practice and Technological Innovation II",
-          "description": "I implemented vehicle following and vision-based lane changes in ROS and tested a drone’s ability to track a moving vehicle in Gazebo.",
-          "repository": {
-            "label": "Driving repository",
-            "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/01-autonomous-driving",
-            "private": true
-          },
-          "links": [
-            {
-              "label": "UAV experiments",
-              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/02-uav",
-              "private": true,
-              "icon": "github"
-            },
-            {
-              "label": "DualLQR report",
-              "icon": "pdf",
-              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/blob/main/02-uav/duallqr/%E8%AF%BE%E7%A8%8B%E6%8A%A5%E5%91%8A.pdf",
-              "private": true
-            }
-          ],
-          "domain": "Autonomous systems",
-          "glyph": "drone",
-          "role": "Coursework",
-          "result": "Reproduced and evaluated DualLQR for grasping moving objects in simulation.",
-          "id": "aerial-tracking"
-        },
-        {
-          "title": "MIPS Processors on an FPGA",
+          "title": "MIPS on FPGA",
           "period": "Fall 2026",
           "context": "CS2306 · Computer Architecture",
           "description": "I implemented single-cycle and five-stage pipelined MIPS processors on an FPGA.",
@@ -469,7 +497,7 @@
           },
           "domain": "Computer architecture",
           "glyph": "cpu",
-          "role": "Course labs",
+          "role": "Solo project",
           "result": "Verified instruction execution and pipeline hazard handling with simulation waveforms and hardware tests.",
           "links": [
             {
@@ -488,7 +516,7 @@
           "id": "mips"
         },
         {
-          "title": "Embedded Systems and a Digital Scale",
+          "title": "MSP430 Digital Scale",
           "period": "Fall 2026",
           "context": "EE1503 · Engineering Practice and Technological Innovation I",
           "description": "I designed an ESP32 control board and wrote firmware for an MSP430-based digital scale.",
@@ -498,7 +526,7 @@
           },
           "domain": "Embedded systems",
           "glyph": "circuit",
-          "role": "Course project",
+          "role": "Solo project",
           "result": "Implemented calibration, tare and unit conversion on the scale.",
           "links": [
             {
@@ -511,7 +539,7 @@
           "id": "embedded-systems"
         },
         {
-          "title": "Schedule Management System",
+          "title": "Linux Calendar Manager",
           "period": "Jul 2026",
           "context": "Computer Programming Practice · Final project",
           "description": "I developed a scheduling application in Python and C++ on Linux.",
@@ -521,14 +549,14 @@
           },
           "domain": "Software engineering",
           "glyph": "calendar",
-          "role": "Independent project",
+          "role": "Solo project",
           "result": "Scored 97/100 overall in the course and ranked first among 86 students.",
           "id": "schedule-management"
         }
       ]
     },
     {
-      "group": "Software",
+      "group": "Personal Software",
       "items": [
         {
           "title": "SJTU Course Watch",
@@ -541,7 +569,7 @@
           },
           "domain": "Desktop software",
           "glyph": "bell",
-          "role": "Developer",
+          "role": "Solo project",
           "result": "Released version 1.0.1 for macOS and Windows.",
           "links": [
             {

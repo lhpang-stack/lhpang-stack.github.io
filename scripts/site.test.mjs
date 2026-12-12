@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 
 const data = JSON.parse(await readFile("content.json", "utf8"));
-const html = await readFile("dist/index.html", "utf8");
+const html = await readFile("docs/index.html", "utf8");
 const projects = data.projects.flatMap(group => group.items);
 const ids = ["about", "academics", "publications", "projects", "interests"];
 
@@ -15,6 +15,10 @@ test("The five navigation targets match the visible sections, in order", () => {
   assert.ok(html.includes("mailto:" + data.profile.email));
   assert.ok(html.includes(data.profile.github));
   assert.doesNotMatch(html, /tel:|student-work|Honors and Awards|<h2[^>]*>Skills|\+86[ -]?1\d{10}/i);
+  assert.doesNotMatch(html, /<aside|Access required for locked links/);
+  assert.equal(projects.filter(p => p.role === "Solo project").length, projects.length - 1);
+  assert.deepEqual(projects.filter(p => p.role === "Co-author").map(p => p.id), ["ambihtmlbench-project"]);
+  assert.equal(projects.filter(p => p.context.startsWith("EE0503")).length, 3);
   assert.equal((html.match(/<dt>/g) || []).length, 3);
   assert.equal((html.match(/<article class="interest">/g) || []).length, 4);
 });
@@ -22,9 +26,9 @@ test("The five navigation targets match the visible sections, in order", () => {
 test("The profile, single P and links between sections are consistent", async () => {
   const mark = html.match(/rel="icon"[^>]+href="([^"]+)"/)[1];
   assert.ok(html.includes('src="' + mark + '" alt="P"'));
-  assert.match(await readFile("dist/assets/monogram.svg", "utf8"), /aria-label="P"/);
+  assert.match(await readFile("docs/assets/monogram.svg", "utf8"), /aria-label="P"/);
   for (const key of ["school", "university", "role", "location"]) {
-    assert.ok(html.split("</aside>")[0].includes(data.profile[key]));
+    assert.ok(html.split('<section id="about"')[0].includes(data.profile[key]));
   }
   const targets = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(targets).size, targets.length);
@@ -40,7 +44,7 @@ test("Every publication has a venue, a PDF and one highlighted author", () => {
   for (const [i, [, body]] of papers.entries()) {
     const item = data.publications[i];
     assert.ok(body.includes(item.venue + " " + item.year));
-    assert.ok(body.includes("CCF " + item.ccf));
+    assert.ok(body.includes("CCF-" + item.ccf));
     assert.ok(body.includes(item.status));
     assert.equal(body.split("<strong>" + data.profile.name + "</strong>").length, 2);
     const pdf = body.match(/<a href="([^"]+)" class="resource pdf-link"[^>]*>(.*?)<\/a>/s);
@@ -68,7 +72,7 @@ test("Only referenced local files are deployed", async () => {
   const expected = new Set([...html.matchAll(/(?:href|src)="\.\/(assets\/[^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]));
   const actual = new Set();
   async function inspect(dir) {
-    for (const f of await readdir("dist/" + dir, { withFileTypes: true })) {
+    for (const f of await readdir("docs/" + dir, { withFileTypes: true })) {
       const path = dir + "/" + f.name;
       if (f.isDirectory()) await inspect(path);
       else actual.add(path);
@@ -78,7 +82,7 @@ test("Only referenced local files are deployed", async () => {
   assert.deepEqual(actual, expected);
   for (const file of actual) {
     assert.doesNotMatch(file, /\.(xlsx?|csv|zip|docx?)$/i);
-    const bytes = await readFile("dist/" + file);
+    const bytes = await readFile("docs/" + file);
     if (file.endsWith(".pdf")) assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
   }
 });

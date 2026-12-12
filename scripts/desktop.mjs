@@ -11,7 +11,7 @@ const server = createServer(async (req, res) => {
   const types = { html: "text/html", svg: "image/svg+xml", jpg: "image/jpeg", png: "image/png", css: "text/css", js: "text/javascript" };
   try {
     if (file.includes("..") || !/^\/[\w.\/-]+$/.test(file)) throw Error("Invalid path");
-    const bytes = await readFile("dist" + file);
+    const bytes = await readFile("docs" + file);
     res.writeHead(200, {"Content-Type": types[file.split(".").pop()] || "application/octet-stream"});
     res.end(bytes);
   } catch {
@@ -66,13 +66,14 @@ try {
         y: rect(el).top, links: rect(el.querySelector(".resources")).top
       }));
       return {
-        pageFits: document.documentElement.scrollWidth <= innerWidth,
+        pageFits: all(".venue").every(el => rect(el).height < 42) &&
+          all("main section").every(el => Math.abs(rect(el).width - rect(document.querySelector("main")).width) < 1) && document.documentElement.scrollWidth <= innerWidth,
         overflow, navFits: tabs.slice(1).every((r,i) => r.left > tabs[i].right + 2),
         digitTops: spread("actualBoundingBoxAscent"), digitBottoms: spread("actualBoundingBoxDescent"),
         metrics: new Set(all(".metrics dd span").map(el => Math.round(rect(el).top))).size,
         aligned: projects.slice(1).every((a,i) => a.y !== projects[i].y || Math.abs(a.links - projects[i].links) < 2),
         icons: all(".resource svg").every(el => el.getBBox().width > 0),
-        photo: document.querySelector("aside img").naturalWidth
+        photo: document.querySelector(".portrait img").naturalWidth
       };
     });
     console.log(width, height, JSON.stringify(report));
@@ -128,6 +129,8 @@ try {
   await page.waitForFunction(() => Math.abs(document.querySelector("#projects").getBoundingClientRect().top - 90) < 3);
   await active("projects");
   assert.equal(await page.evaluate(() => window.pulses.at(-1)), 8);
+  await page.locator("#mvig").hover();
+  await page.waitForFunction(() => document.querySelector("#mvig").style.getPropertyValue("--x") !== "");
   assert.deepEqual(errors, []);
   const simple = await browser.newPage({javaScriptEnabled:false});
   await simple.goto(url);
