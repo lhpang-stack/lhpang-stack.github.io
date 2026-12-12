@@ -18,7 +18,13 @@ test("The five navigation targets match the visible sections, in order", () => {
   assert.doesNotMatch(html, /<aside|Access required for locked links/);
   assert.equal(projects.filter(p => p.role === "Solo project").length, projects.length - 1);
   assert.deepEqual(projects.filter(p => p.role === "Co-author").map(p => p.id), ["ambihtmlbench-project"]);
-  assert.equal(projects.filter(p => p.context.startsWith("EE0503")).length, 3);
+  assert.ok(html.includes('href="https://orcid.org/0009-0007-2540-9602"'));
+  assert.doesNotMatch(html.replace(/<[^>]+>/g, ""), /·|MVIG|PRP|Labs &|Final project/);
+  assert.doesNotMatch(html, /class="waves"|my-orcid/);
+  assert.deepEqual(projects.filter(p => p.courseCode === "EE0503").map(p => p.id), ["aerial-tracking", "geollm"]);
+  assert.deepEqual(projects.filter(p => p.courseCode === "CS3316").map(p => p.id), ["stacking"]);
+  assert.equal(projects.find(p => p.id === "schedule-management").courseCode, "CS1336");
+  assert.equal((html.match(/class="advisor"/g) || []).length, 4);
   assert.equal((html.match(/<dt>/g) || []).length, 3);
   assert.equal((html.match(/<article class="interest">/g) || []).length, 4);
 });
@@ -91,10 +97,11 @@ test("Cards show domain, attribution, date, result and the right icon for each a
   const cards = [...html.matchAll(/<article class="project" id="[^"]+">(.+?)<\/article>/gs)];
   for (const [i, [, card]] of cards.entries()) {
     const item = projects[i];
-    for (const text of [item.domain, item.title, item.role, item.result, item.period, data.profile.name]) {
+    for (const text of [item.domain, item.title, item.role === 'Solo project' ? 'Independent work by' : 'co-author', item.result, item.period, data.profile.name]) {
       const rendered = card.replaceAll("<sub>0.5</sub>", "₀.₅").replaceAll("<sub>0</sub>", "₀");
       assert.ok(text && rendered.includes(text.replaceAll("&", "&amp;")), item.title);
     }
+    if (item.advisor) assert.ok(card.includes("<strong>" + item.advisor + "</strong>"));
     const resources = [item.repository, ...(item.links || [])];
     const anchors = [...card.matchAll(/<a href="([^"]+)" class="resource [^"]+"[^>]*>(.*?)<\/a>/gs)];
     assert.equal(anchors.length, resources.length);

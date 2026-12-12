@@ -1,8 +1,8 @@
-# Schedule Management System
+# Linux Calendar Manager
 
-**Computer Programming Practice · Shanghai Jiao Tong University · July 2026**
+**CS1336 Computer Programming Practice, Shanghai Jiao Tong University, July 2026**
 
-I developed a scheduling application as the individual final project for this course. The assignment brought together two languages and the development tools I had learned to use on Linux.
+I independently developed a scheduling application in Python and C++ on Linux.
 
 | Aspect | Details |
 | --- | --- |

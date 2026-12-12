@@ -47,7 +47,7 @@ try {
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       const all = selector => [...document.querySelectorAll(selector)];
       const rect = el => el.getBoundingClientRect();
-      const overflow = all("nav, nav a, .identity, .profile-details, h1, h2, h3, h4, .resources, .project, .filters, .email-row, .metrics div, .authors, .meta")
+      const overflow = all("nav, nav a, .identity, .contacts, .advisor, h1, h2, h3, h4, h5, .resources, .project, .filters, .email-row, .metrics div, .authors, .meta")
         .filter(el => el.scrollWidth > el.clientWidth + 2)
         .map(el => el.textContent.trim().slice(0, 65));
       // Equal boxes alone miss old-style figures that extend below the baseline.
@@ -62,16 +62,15 @@ try {
         return Math.max(...values) - Math.min(...values);
       };
       const tabs = all("nav a").map(rect);
-      const projects = all(".project").map(el => ({
-        y: rect(el).top, links: rect(el.querySelector(".resources")).top
-      }));
+      const projects = all(".project").map(rect);
       return {
         pageFits: all(".venue").every(el => rect(el).height < 42) &&
           all("main section").every(el => Math.abs(rect(el).width - rect(document.querySelector("main")).width) < 1) && document.documentElement.scrollWidth <= innerWidth,
         overflow, navFits: tabs.slice(1).every((r,i) => r.left > tabs[i].right + 2),
         digitTops: spread("actualBoundingBoxAscent"), digitBottoms: spread("actualBoundingBoxDescent"),
         metrics: new Set(all(".metrics dd span").map(el => Math.round(rect(el).top))).size,
-        aligned: projects.slice(1).every((a,i) => a.y !== projects[i].y || Math.abs(a.links - projects[i].links) < 2),
+        aligned: projects.every((r,i) => Math.abs(r.width - rect(document.querySelector("main")).width) < 1 &&
+          (i === 0 || r.top >= projects[i-1].bottom)),
         icons: all(".resource svg").every(el => el.getBBox().width > 0),
         photo: document.querySelector(".portrait img").naturalWidth
       };
@@ -99,6 +98,13 @@ try {
     const top = await page.locator("#" + id).evaluate(el => el.getBoundingClientRect().top);
     assert.ok(top >= 58 && top < 720, id + " is obscured or off-screen");
   }
+  // Move within the sticky header without inducing an extra scroll into view.
+  const target = await tab("interests").boundingBox();
+  await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2);
+  await page.waitForFunction(() => Math.abs(document.querySelector(".marker").getBoundingClientRect().left -
+    document.querySelector('nav a[href="#interests"]').getBoundingClientRect().left) < 2);
+  await page.mouse.move(3, 220);
+  await active("about");
   await page.locator("button.copy").click();
   await page.waitForSelector(".copy.copied");
   assert.equal(await page.evaluate(() => window.copiedText), data.profile.email);

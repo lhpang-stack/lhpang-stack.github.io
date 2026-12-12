@@ -1,4 +1,4 @@
-# Linhan Pang · 逄林汉
+# Linhan Pang（逄林汉）
 
 [个人学术主页](https://lhpang-stack.github.io/)使用英文，面向 Windows 和 macOS 桌面浏览器。Node.js 生成静态页面，由 GitHub Pages 发布。页面使用本地样式、图标和系统字体，无第三方分析服务。禁用脚本时仍可浏览全部内容及链接。
 
@@ -8,12 +8,12 @@
 
 | 字段 | 用途 |
 | --- | --- |
-| `profile` | 中英文姓名、年级、专业、院校、所在地、照片、邮箱和 GitHub |
+| `profile` | 中英文姓名、年级、专业、院校、所在地、照片、邮箱、GitHub 和 ORCID |
 | `about` | 研究简介与可选的公开 CV |
 | `academicPerformance` | 核心学积分、GPA、获 A 或 A+ 的课程门数 |
 | `venues` | 期刊与会议的简称、全称 |
 | `publications` | 论文题名、作者顺序、刊会与年份、CCF 类别、状态、投稿日期与资料链接 |
-| `projects` | 按实验室与科研计划、课程和个人软件分组，课程项目按 `context` 归入对应课程 |
+| `projects` | 按科研计划、课程和个人软件分组，课程项目按 `courseCode` 归入对应课程 |
 | `researchInterests` | 按行列出的研究兴趣与相关问题 |
 
 学积分和 GPA 使用核心课程口径。A 或 A+ 的门数按全部独立记分课程统计，排除 A− 和汇总行。仓库只需要三个汇总数字。
@@ -24,7 +24,7 @@
 - 论文的 `venue` 对应 `venues` 的键名。`year` 使用会议届次年份或期刊稿件的对应年份。`submitted` 使用 YYYY-MM-DD。作者顺序应与展示的论文版本一致，构建时会自动突出与 `profile.name` 相同的作者。
 - CCF 类别对应刊会，参照[中国计算机学会推荐国际学术会议和期刊目录第七版](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml)。按已确认的投稿记录填写状态。
 - 每篇论文使用 `pdf` 与 `repository`，每个项目使用 `repository`。每个链接均有 `href`，可以另设 `label`。附加资源写入 `links`。
-- 项目条目中的 `domain`、`role`、`context`、`period` 记录领域、个人角色、所属课程或导师及时间。`description` 说明个人贡献，`result` 单列成果。每篇论文仍由 `authors` 单独记录完整作者顺序。
+- 项目条目中的 `domain`、`role`、`context`、`period` 记录领域、个人角色、课程或计划名称及时间。`advisor` 单独填写导师职称与姓名。`description` 说明个人贡献，`result` 单列成果。每篇论文仍由 `authors` 单独记录完整作者顺序。
 - 项目及研究兴趣用 `glyph` 选择图标，附加资源用 `icon` 标记类型，例如 `pdf`、`github`、`video`、`code`、`globe`。可用图标见 [icons.json](src/icons.json)。部分图标来自 Lucide 与 Feather，见[许可](src/lucide.LICENSE)。
 - 受限链接设置 `"private": true` 后显示锁图标。这个标记只说明访问条件，访问控制由原始仓库负责。公开仓库中的路径和文字对所有访客可见。请勿提交匿名稿、投稿凭据或带授权参数的链接。
 - [日程管理系统](projects/schedule-management/)与[暑期科研见习](projects/autonomous-driving/)链接到本仓库的项目说明。有独立源码仓库后，可将对应 `repository` 替换为项目链接。

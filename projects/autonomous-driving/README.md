@@ -1,6 +1,6 @@
 # Summer Research Placement in Autonomous Driving
 
-**Shanghai Jiao Tong University · July 2026**
+**Shanghai Jiao Tong University, July 2026**
 
 I worked on autonomous driving under the supervision of Prof. Hongzi Zhu. The placement covered vehicle localization, path planning and control.
 

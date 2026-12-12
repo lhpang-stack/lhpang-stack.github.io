@@ -97,24 +97,29 @@ function publication(item) {
       ${date ? `<time datetime="${escapeHtml(submitted)}">${icon("calendar")}Submitted ${date}</time>` : ""}
     </div>
     <h3>${escapeHtml(title)}${permalink(item)}</h3>
-    <p class="authors">${names}${authors.length === 1 ? '<span class="sole">Sole author</span>' : ""}</p>
+    <p class="authors">${names}${authors.length === 1 ? '<span class="sole">(sole author)</span>' : ""}</p>
     <p class="outlet">${escapeHtml(venues[venue])}</p>
     ${resources(item, true)}
   </article>`;
 }
 
 function project(item, course = false) {
-  for (const key of ["title", "period", "context", "domain", "role", "description", "result"]) {
+  for (const key of ["title", "period", "domain", "role", "description", "result"]) {
     if (!item[key]) throw new Error(`Project missing ${key}: ${item.title}`);
   }
+  const heading = course ? "h5" : "h4";
+  const credit = item.role === "Solo project"
+    ? `Independent work by <strong>${name}</strong>`
+    : `<strong>${name}</strong> (${escapeHtml(item.role.toLowerCase())})`;
   return `<article class="project" id="${item.id}">
     <div class="meta">
       <b>${icon(item.glyph || "stack")}${escapeHtml(item.domain)}</b>
       <span class="period">${icon("calendar")}${escapeHtml(item.period)}</span>
     </div>
-    <h4>${escapeHtml(item.title)}${permalink(item)}</h4>
-    <p class="credit">${icon("person")}<strong>${name}</strong><span>${escapeHtml(item.role)}</span></p>
-    ${course ? "" : `<p class="context">${escapeHtml(item.context)}</p>`}
+    <${heading} class="project-title">${escapeHtml(item.title)}${permalink(item)}</${heading}>
+    <p class="credit">${credit}</p>
+    ${!course && item.context ? `<p class="context">${escapeHtml(item.context)}</p>` : ""}
+    ${item.advisor ? `<p class="advisor">${icon("cap")}<span>Advised by <strong>${escapeHtml(item.advisor)}</strong></span></p>` : ""}
     <p class="description">${escapeHtml(item.description)}</p>
     <p class="result">${icon("flag")}<span>${escapeHtml(item.result).replaceAll("π₀.₅", "π<sub>0.5</sub>").replaceAll("π₀", "π<sub>0</sub>")}</span></p>
     ${resources(item)}
@@ -122,15 +127,16 @@ function project(item, course = false) {
 }
 
 function projectList(group) {
-  const grid = (items, course) => `<div class="project-grid${items.length === 3 ? " trio" : ""}">${items.map(item => project(item, course)).join("\n")}</div>`;
-  if (group.group !== "Coursework") return grid(group.items, false);
+  const list = (items, course) => `<div class="project-list">${items.map(item => project(item, course)).join("\n")}</div>`;
+  if (group.group !== "Coursework") return list(group.items, false);
   const courses = new Map();
   for (const item of group.items) {
-    if (!courses.has(item.context)) courses.set(item.context, []);
-    courses.get(item.context).push(item);
+    if (!item.courseCode || !item.context) throw new Error("Missing course for " + item.title);
+    if (!courses.has(item.courseCode)) courses.set(item.courseCode, []);
+    courses.get(item.courseCode).push(item);
   }
-  return [...courses].map(([course, items]) =>
-    `<div class="course"><h4>${icon("book")}${escapeHtml(course)}</h4>${grid(items, true)}</div>`
+  return [...courses].map(([code, items]) =>
+    `<div class="course"><h4>${icon("book")}<span>${escapeHtml(code)}</span> ${escapeHtml(items[0].context)}</h4>${list(items, true)}</div>`
   ).join("\n");
 }
 
@@ -144,6 +150,7 @@ function bio(p) {
     return escapeHtml(part);
   }).join("");
 }
+if (!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(profile.orcid)) throw new Error("Invalid ORCID");
 const affiliation = `<a href="${href(profile.universityUrl)}" ${external}>${escapeHtml(profile.university)}${icon("external")}</a>`;
 const content = {
   about: about.paragraphs.map(p => `<p>${bio(p)}</p>`).join("\n") +
@@ -171,11 +178,6 @@ const sections = ids.map(id => `<section id="${id}" aria-labelledby="${id}-title
     ${content[id]}
   </section>`).join("\n");
 
-const wave = `<svg class="waves" viewBox="0 0 310 140" aria-hidden="true" fill="none">
-  ${Array.from({length: 15}, (_, i) =>
-    `<path d="M0 ${50+i*3} C84 ${175-i*10},108 ${-52+i*11},187 ${61+i*1.3} S281 ${131-i*7},310 74"/>`
-  ).join("")}
-</svg>`;
 const css = await readFile(resolve(root, "src/styles.css"), "utf8");
 const script = await readFile(resolve(root, "src/interactions.js"), "utf8");
 const monogram = await readFile(resolve(root, "assets/monogram.svg"));
@@ -188,7 +190,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(site.description)}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>${name} · ${zh} | ${escapeHtml(site.title)}</title>
+  <title>${name} (${zh}) | ${escapeHtml(site.title)}</title>
   <link rel="icon" type="image/svg+xml" href="${mark}">
   <link rel="stylesheet" href="./styles.css?v=${version}">
   <script defer src="./interactions.js?v=${version}"></script>
@@ -205,11 +207,10 @@ const html = `<!doctype html>
   </header>
   <main class="wrap">
     <div class="profile" aria-label="Profile">
-      ${wave}
       <div class="portrait"><img src="${href(profile.photo)}" width="591" height="827" alt="${escapeHtml(profile.photoAlt)}"></div>
       <div class="identity">
         <h1>${name} <span lang="zh-Hans">${zh}</span></h1>
-        <p>${escapeHtml(profile.role)} · ${escapeHtml(profile.major)}</p>
+        <p>${escapeHtml(profile.role)} in ${escapeHtml(profile.major)}</p>
         <p>${escapeHtml(profile.school)}, ${affiliation}</p>
         <div class="contacts">
           <span>${icon("pin")}${escapeHtml(profile.location)}</span>
@@ -218,9 +219,9 @@ const html = `<!doctype html>
             <button type="button" class="copy" hidden aria-label="Copy email address" title="Copy email address">${icon("copy")}${icon("check")}</button>
           </div>
           <a href="${href(profile.github)}" ${external}>${icon("github")}GitHub ${icon("external")}</a>
+          <a class="orcid-link" href="https://orcid.org/${profile.orcid}" ${external} aria-label="ORCID ${profile.orcid}" title="${profile.orcid}">${icon("orcid")}ORCID ${icon("external")}</a>
         </div>
       </div>
-      ${wave}
     </div>
     ${sections}
   </main>

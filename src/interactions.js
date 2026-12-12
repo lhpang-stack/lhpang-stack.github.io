@@ -8,19 +8,31 @@
   const progress = header.querySelector(".reading-line");
   const back = document.querySelector(".back");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const waves = [...document.querySelectorAll(".waves")];
-  const profile = document.querySelector(".profile");
   let active = -1;
   let frame = 0;
   let resize = true;
   let destination = null;
   let idle;
 
+  // The underline previews a hovered tab without changing the active section.
+  let preview = null;
+  function positionMarker(tab) {
+    marker.style.width = tab.offsetWidth + "px";
+    marker.style.transform = "translateX(" + tab.offsetLeft + "px)";
+  }
+  for (const tab of tabs) {
+    tab.addEventListener("pointermove", event => {
+      if (event.pointerType !== "mouse" || preview === tab) return;
+      preview = tab;
+      positionMarker(tab);
+    });
+    tab.addEventListener("pointerleave", () => {
+      preview = null;
+      positionMarker(tabs[active]);
+    });
+  }
   function update() {
     frame = 0;
-    if (!reduced.matches && scrollY < 540) {
-      for (const wave of waves) wave.style.translate = "0 " + Math.min(32, scrollY * .1) + "px";
-    }
     const threshold = header.offsetHeight + Math.min(140, innerHeight * 0.18);
     let index = 0;
     for (const [i, section] of sections.entries()) {
@@ -37,8 +49,7 @@
       sections[index].classList.add("current");
       const tab = tabs[index];
       tab.setAttribute("aria-current", "location");
-      marker.style.width = tab.offsetWidth + "px";
-      marker.style.transform = "translateX(" + tab.offsetLeft + "px)";
+      positionMarker(preview || tab);
       active = index;
       resize = false;
     }
@@ -63,11 +74,17 @@
   }
   tabs.forEach((tab, i) => tab.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    preview = null;
+    positionMarker(tab);
     destination = i;
     refresh();
     releaseWhenIdle();
   }));
   window.addEventListener("scroll", () => {
+    if (preview) {
+      preview = null;
+      positionMarker(tabs[active]);
+    }
     if (destination !== null) releaseWhenIdle();
     refresh();
   }, {passive: true});
@@ -135,33 +152,21 @@
   document.addEventListener("pointermove", event => {
     if (reduced.matches || !hover.matches) return;
     cancelAnimationFrame(pointerFrame);
-    const surface = event.target.closest(".paper, .project, .metrics, .profile");
+    const surface = event.target.closest(".paper, .project, .metrics, .interest");
     if (!surface) return;
     pointerFrame = requestAnimationFrame(() => {
       const r = surface.getBoundingClientRect();
       const x = event.clientX - r.left;
       const y = event.clientY - r.top;
-      if (surface === profile) {
-        for (const wave of waves) {
-          wave.style.setProperty("--dx", (x / r.width - .5) * 22 + "px");
-          wave.style.setProperty("--dy", (y / r.height - .5) * 18 + "px");
-        }
-      } else {
-        surface.style.setProperty("--x", x + "px");
-        surface.style.setProperty("--y", y + "px");
-      }
+      surface.style.setProperty("--x", x + "px");
+      surface.style.setProperty("--y", y + "px");
     });
   }, {passive: true});
-  profile.addEventListener("pointerleave", () => {
-    for (const wave of waves) {
-      wave.style.removeProperty("--dx");
-      wave.style.removeProperty("--dy");
-    }
-  });
   document.addEventListener("pointerdown", event => {
     const link = event.target.closest("button, a");
     if (!link || reduced.matches || event.button !== 0) return;
-    link.animate?.([{opacity: .62}, {opacity: 1}], {duration: 220});
+    link.animate?.([{opacity: .68, scale: .97}, {opacity: 1, scale: 1}],
+      {duration: 240, easing: "ease-out"});
   });
 
   // Use hardware feedback only after an explicit activation on supported devices.
