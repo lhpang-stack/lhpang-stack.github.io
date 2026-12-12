@@ -5,6 +5,7 @@
   const tabs = Array.from(nav.querySelectorAll("a"));
   const sections = tabs.map(tab => document.querySelector(tab.hash));
   const marker = nav.querySelector(".marker");
+  const progress = header.querySelector(".reading-line");
   const back = document.querySelector(".back");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let active = -1;
@@ -20,7 +21,9 @@
     for (const [i, section] of sections.entries()) {
       if (section.getBoundingClientRect().top <= threshold) index = i;
     }
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) index = sections.length - 1;
+    const range = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = "scaleX(" + Math.min(1, Math.max(0, scrollY / Math.max(1, range))) + ")";
+    if (scrollY >= range - 2) index = sections.length - 1;
     // During a long anchor jump, glide directly to the chosen tab.
     if (destination !== null) index = destination;
     if (active !== index || resize) {
@@ -74,21 +77,38 @@
   filters.addEventListener("click", event => {
     const selected = event.target.closest("button");
     if (!selected || selected.getAttribute("aria-pressed") === "true") return;
+    filterProjects(selected, true);
+  });
+  function filterProjects(selected, animate) {
     const top = filters.getBoundingClientRect().top;
     for (const button of filters.querySelectorAll("button")) {
       button.setAttribute("aria-pressed", String(button === selected));
     }
     for (const group of groups) {
       group.hidden = selected.dataset.group !== "0" && selected.dataset.group !== group.dataset.category;
-      if (!group.hidden && !reduced.matches) {
+      if (animate && !group.hidden && !reduced.matches) {
         group.animate?.([{opacity: 0.55, transform: "translateY(5px)"}, {opacity: 1, transform: "none"}],
           {duration: 225, easing: "ease-out"});
       }
     }
-    if (top < header.offsetHeight) {
+    if (animate && top < header.offsetHeight) {
       document.querySelector("#projects").scrollIntoView({block: "start"});
     }
     refresh();
+  }
+
+  // Links from research interests and browser history may target filtered projects.
+  function revealEntry() {
+    const entry = document.getElementById(location.hash.slice(1));
+    if (!entry?.closest(".project-group[hidden]")) return;
+    filterProjects(filters.querySelector('[data-group="0"]'), false);
+    entry.scrollIntoView();
+  }
+  window.addEventListener("hashchange", revealEntry);
+  document.querySelectorAll(".related a").forEach(link => {
+    link.addEventListener("click", () => {
+      if (link.hash === location.hash) revealEntry();
+    });
   });
 
   // Use hardware feedback only after an explicit activation on supported devices.
@@ -102,6 +122,25 @@
   const notice = document.querySelector(".notice");
   let timer;
   if (navigator.clipboard?.writeText) {
+    const toast = document.querySelector(".toast");
+    let dismiss;
+    for (const link of document.querySelectorAll(".permalink")) {
+      link.title = "Copy link";
+      link.setAttribute("aria-label", "Copy link to " + link.parentElement.textContent);
+      link.addEventListener("click", async event => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        try {
+          await navigator.clipboard.writeText(link.href);
+          toast.textContent = "Link copied";
+        } catch {
+          location.hash = link.hash;
+          toast.textContent = "Copy the link from your address bar";
+        }
+        clearTimeout(dismiss);
+        dismiss = setTimeout(() => { toast.textContent = ""; }, 2400);
+      });
+    }
     copy.hidden = false;
     copy.addEventListener("click", async () => {
       clearTimeout(timer);

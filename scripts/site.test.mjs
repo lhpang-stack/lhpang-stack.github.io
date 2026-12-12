@@ -16,11 +16,26 @@ test("The five navigation targets match the visible sections, in order", () => {
   assert.ok(html.includes(data.profile.github));
   assert.doesNotMatch(html, /tel:|student-work|Honors and Awards|<h2[^>]*>Skills|\+86[ -]?1\d{10}/i);
   assert.equal((html.match(/<dt>/g) || []).length, 3);
-  assert.equal((html.match(/<article class="interest">/g) || []).length, 3);
+  assert.equal((html.match(/<article class="interest">/g) || []).length, 4);
+});
+
+test("The profile, single P and links between sections are consistent", async () => {
+  const mark = html.match(/rel="icon"[^>]+href="([^"]+)"/)[1];
+  assert.ok(html.includes('src="' + mark + '" alt="P"'));
+  assert.match(await readFile("dist/assets/monogram.svg", "utf8"), /aria-label="P"/);
+  for (const key of ["school", "university", "role", "location"]) {
+    assert.ok(html.split("</aside>")[0].includes(data.profile[key]));
+  }
+  const targets = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(targets).size, targets.length);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(targets.includes(id), id);
+  const security = data.researchInterests.find(item => item.title === "Information Security");
+  assert.deepEqual(new Set(security.related.map(([id]) => id)),
+    new Set(data.publications.filter(p => p.ccf === "C").map(p => p.id)));
 });
 
 test("Every publication has a venue, a PDF and one highlighted author", () => {
-  const papers = [...html.matchAll(/<article class="paper">(.+?)<\/article>/gs)];
+  const papers = [...html.matchAll(/<article class="paper" id="[^"]+">(.+?)<\/article>/gs)];
   assert.equal(papers.length, data.publications.length);
   for (const [i, [, body]] of papers.entries()) {
     const item = data.publications[i];
@@ -40,7 +55,7 @@ test("Every publication has a venue, a PDF and one highlighted author", () => {
 });
 
 test("Projects and papers link to repositories, with restricted links identified", () => {
-  assert.equal((html.match(/<article class="project">/g) || []).length, projects.length);
+  assert.equal((html.match(/<article class="project" id="[^"]+">/g) || []).length, projects.length);
   for (const item of [...projects, ...data.publications]) {
     assert.match(item.repository.href, /^https:\/\/github\.com\/[^/]+\/[^/]+/);
     const link = html.split('href="' + item.repository.href + '"')[1]?.split("</a>")[0];
@@ -50,7 +65,7 @@ test("Projects and papers link to repositories, with restricted links identified
 });
 
 test("Only referenced local files are deployed", async () => {
-  const expected = new Set([...html.matchAll(/(?:href|src)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]));
+  const expected = new Set([...html.matchAll(/(?:href|src)="\.\/(assets\/[^"?]+)(?:\?[^"]*)?"/g)].map(m => m[1]));
   const actual = new Set();
   async function inspect(dir) {
     for (const f of await readdir("dist/" + dir, { withFileTypes: true })) {
@@ -69,11 +84,12 @@ test("Only referenced local files are deployed", async () => {
 });
 
 test("Cards show domain, attribution, date, result and the right icon for each asset", () => {
-  const cards = [...html.matchAll(/<article class="project">(.+?)<\/article>/gs)];
+  const cards = [...html.matchAll(/<article class="project" id="[^"]+">(.+?)<\/article>/gs)];
   for (const [i, [, card]] of cards.entries()) {
     const item = projects[i];
     for (const text of [item.domain, item.title, item.role, item.result, item.period, data.profile.name]) {
-      assert.ok(text && card.includes(text.replaceAll("&", "&amp;")), item.title);
+      const rendered = card.replaceAll("<sub>0.5</sub>", "₀.₅").replaceAll("<sub>0</sub>", "₀");
+      assert.ok(text && rendered.includes(text.replaceAll("&", "&amp;")), item.title);
     }
     const resources = [item.repository, ...(item.links || [])];
     const anchors = [...card.matchAll(/<a href="([^"]+)" class="resource [^"]+"[^>]*>(.*?)<\/a>/gs)];

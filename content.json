@@ -2,7 +2,7 @@
   "site": {
     "title": "Academic Homepage",
     "language": "en",
-    "description": "Linhan Pang (逄林汉) is a computer science undergraduate at Shanghai Jiao Tong University. His work spans network anomaly detection, robot learning and document understanding."
+    "description": "Linhan Pang (逄林汉) is a computer science undergraduate at Shanghai Jiao Tong University interested in information security, machine learning and large language model agents."
   },
   "profile": {
     "name": "Linhan Pang",
@@ -10,7 +10,13 @@
     "email": "pang_linhan@sjtu.edu.cn",
     "github": "https://github.com/lhpang-stack",
     "photo": "assets/profile-20261006.jpg",
-    "photoAlt": "Portrait of Linhan Pang"
+    "photoAlt": "Portrait of Linhan Pang",
+    "location": "Shanghai, China",
+    "role": "Second-year undergraduate",
+    "major": "Computer Science and Technology",
+    "school": "School of Computer Science",
+    "university": "Shanghai Jiao Tong University",
+    "universityUrl": "https://en.sjtu.edu.cn/"
   },
   "sectionTitles": {
     "about": "About Me",
@@ -21,8 +27,8 @@
   },
   "about": {
     "paragraphs": [
-      "I’m a second-year undergraduate studying Computer Science and Technology at Shanghai Jiao Tong University (SJTU). I joined the School of Computer Science in Shanghai, China, in 2025.",
-      "I study how to detect anomalies in network traffic while keeping false alarms rare. I’ve also trained robots to handle delicate objects and helped build AmbiHTMLBench, a benchmark for reconstructing documents from images.",
+      "I’m interested in information security, machine learning, and large language model agents. I study how to detect rare attacks in network traffic while keeping the number of false alarms manageable for analysts.",
+      "My work on AmbiHTMLBench led me to a question about agents. How can they use tools to spot and correct errors when reconstructing a document from an image?",
       "I welcome research collaborations and internship opportunities with academic labs and industry teams."
     ],
     "cv": "assets/Linhan_Pang_CV_web.pdf"
@@ -39,7 +45,7 @@
       "scale": "4.30"
     },
     {
-      "title": "Courses with A or A+",
+      "title": "Courses Graded A or A+",
       "value": "17"
     }
   ],
@@ -72,7 +78,8 @@
       "repository": {
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/manuscript_jisa_r1",
         "private": true
-      }
+      },
+      "id": "netflow"
     },
     {
       "venue": "ICLR",
@@ -107,7 +114,8 @@
           "href": "https://ambihtmlbench.tech/",
           "icon": "globe"
         }
-      ]
+      ],
+      "id": "ambihtmlbench"
     },
     {
       "venue": "IJICS",
@@ -126,7 +134,8 @@
       "repository": {
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/research_expansion",
         "private": true
-      }
+      },
+      "id": "reference-populations"
     },
     {
       "venue": "IJICS",
@@ -145,7 +154,8 @@
       "repository": {
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase3_alert_replay",
         "private": true
-      }
+      },
+      "id": "incident-coverage"
     },
     {
       "venue": "IJICS",
@@ -164,7 +174,8 @@
       "repository": {
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase4_provenance_investigation",
         "private": true
-      }
+      },
+      "id": "evidence-recovery"
     }
   ],
   "projects": [
@@ -197,7 +208,8 @@
           "domain": "Robot learning",
           "glyph": "bot",
           "role": "Independent project",
-          "result": "ACT, Diffusion Policy, π₀ and π₀.₅ each completed the task on I²RT hardware."
+          "result": "ACT, Diffusion Policy, π₀ and π₀.₅ each completed the task on I²RT hardware.",
+          "id": "mvig"
         },
         {
           "title": "Simulating Delicate Manipulation",
@@ -219,7 +231,8 @@
               "href": "https://github.com/lwkobe/Taccel_PRP/blob/main/docs/project-organization/EXPERIMENTS.md",
               "private": true
             }
-          ]
+          ],
+          "id": "contact-simulation"
         },
         {
           "title": "Network Anomaly Detection and Alert Review",
@@ -245,7 +258,8 @@
           "domain": "Network security",
           "glyph": "network",
           "role": "Sole author",
-          "result": "Four manuscripts, including one accepted by JISA."
+          "result": "Four manuscripts, including one accepted by JISA.",
+          "id": "alert-review"
         },
         {
           "title": "AmbiHTMLBench",
@@ -275,7 +289,8 @@
           "domain": "Document understanding",
           "glyph": "scan",
           "role": "Co-author",
-          "result": "Benchmark and evaluation code released. Paper under review at ICLR 2027."
+          "result": "Benchmark and evaluation code released. Paper under review at ICLR 2027.",
+          "id": "ambihtmlbench-project"
         },
         {
           "title": "Summer Research Placement",
@@ -289,7 +304,8 @@
           "domain": "Autonomous driving",
           "glyph": "route",
           "role": "Research trainee",
-          "result": "Evaluated the system in simulation and documented the results in technical reports."
+          "result": "Evaluated the system in simulation and documented the results in technical reports.",
+          "id": "autonomous-driving"
         }
       ]
     },
@@ -328,7 +344,8 @@
           "domain": "Robot learning",
           "glyph": "blocks",
           "role": "Course project",
-          "result": "In paired simulations, both policies stacked four blocks in 10 of 12 trials."
+          "result": "In paired simulations, both policies stacked four blocks in 10 of 12 trials.",
+          "id": "stacking"
         },
         {
           "title": "World Models for Humanoid Control",
@@ -356,7 +373,8 @@
               "href": "https://github.com/lhpang-stack/sjtu-cs3316-rl/blob/main/assignments/02-world-models/results/course_official/h1_20261203/terminal_anchor/calibrated_policy/macos/geometry_delivery.mp4",
               "private": true
             }
-          ]
+          ],
+          "id": "humanoid-control"
         },
         {
           "title": "Planning and Policy Gradients",
@@ -378,7 +396,8 @@
               "href": "https://github.com/lhpang-stack/sjtu-cs3316-rl/blob/main/assignments/01-planning-policy-gradient/output/pdf/report_final.pdf",
               "private": true
             }
-          ]
+          ],
+          "id": "policy-gradients"
         },
         {
           "title": "Campus Mapping and GeoLLM",
@@ -406,7 +425,8 @@
               "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/03-gis/%E5%BD%93%E5%89%8D%E6%BA%90%E7%A0%81",
               "private": true
             }
-          ]
+          ],
+          "id": "geollm"
         },
         {
           "title": "Autonomous Driving and Aerial Tracking",
@@ -435,7 +455,8 @@
           "domain": "Autonomous systems",
           "glyph": "drone",
           "role": "Coursework",
-          "result": "Reproduced and evaluated DualLQR for grasping moving objects in simulation."
+          "result": "Reproduced and evaluated DualLQR for grasping moving objects in simulation.",
+          "id": "aerial-tracking"
         },
         {
           "title": "MIPS Processors on an FPGA",
@@ -463,7 +484,8 @@
               "href": "https://github.com/lhpang-stack/CS2306/blob/main/lab_06/report/report.pdf",
               "private": true
             }
-          ]
+          ],
+          "id": "mips"
         },
         {
           "title": "Embedded Systems and a Digital Scale",
@@ -485,7 +507,8 @@
               "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/sketches",
               "private": true
             }
-          ]
+          ],
+          "id": "embedded-systems"
         },
         {
           "title": "Schedule Management System",
@@ -499,7 +522,8 @@
           "domain": "Software engineering",
           "glyph": "calendar",
           "role": "Independent project",
-          "result": "Scored 97/100 overall in the course and ranked first among 86 students."
+          "result": "Scored 97/100 overall in the course and ranked first among 86 students.",
+          "id": "schedule-management"
         }
       ]
     },
@@ -526,26 +550,76 @@
               "href": "https://github.com/lhpang-stack/sjtu-course-watch/releases/tag/v1.0.1",
               "private": true
             }
-          ]
+          ],
+          "id": "course-watch"
         }
       ]
     }
   ],
   "researchInterests": [
     {
+      "title": "Information Security",
+      "glyph": "shield",
+      "description": "My four papers on network security trace the path from an alert to an investigation. I study how feature weights and the choice of baseline traffic affect false alarms, which incidents analysts can investigate, and how much evidence they can recover with limited time.",
+      "related": [
+        [
+          "netflow",
+          "Feature importance"
+        ],
+        [
+          "reference-populations",
+          "Reference populations"
+        ],
+        [
+          "incident-coverage",
+          "Incident coverage"
+        ],
+        [
+          "evidence-recovery",
+          "Evidence recovery"
+        ]
+      ]
+    },
+    {
       "title": "Machine Learning",
-      "description": "How can a detector catch rare events without overwhelming people with false alarms? I study how feature weighting, calibration data and the choice of evaluation metrics affect that trade-off.",
-      "glyph": "brain"
+      "glyph": "brain",
+      "description": "I study how well models generalize across devices and data sources. A low average false alarm rate can hide frequent errors on one device, so I’m interested in how to calibrate and evaluate detectors for each device.",
+      "related": [
+        [
+          "reference-populations",
+          "Intrusion detection study"
+        ]
+      ]
     },
     {
       "title": "Reinforcement Learning",
       "description": "I’m interested in how robots can improve on demonstrations through interaction. In dual-arm manipulation, I want to understand when feedback helps a policy recover from a missed grasp or a small placement error.",
-      "glyph": "repeat"
+      "glyph": "repeat",
+      "related": [
+        [
+          "mvig",
+          "Real-robot manipulation"
+        ],
+        [
+          "stacking",
+          "Block stacking"
+        ]
+      ]
     },
     {
-      "title": "Large Language Models",
-      "description": "I study how multimodal models preserve structure when converting a document image into HTML. A page can look convincing while a table cell is attached to the wrong header. I’m interested in evaluations that catch these errors.",
-      "glyph": "messages"
+      "title": "Large Language Models and Agents",
+      "glyph": "messages",
+      "description": "I’m interested in agents that can read a document, use tools and verify the result. For example, an agent reconstructing a table could compare the rendered page with the original and check whether each value still belongs to the right column.",
+      "related": [
+        [
+          "ambihtmlbench",
+          "AmbiHTMLBench"
+        ],
+        [
+          "geollm",
+          "GeoLLM"
+        ]
+      ]
     }
   ]
 }

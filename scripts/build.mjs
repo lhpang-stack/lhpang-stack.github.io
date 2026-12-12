@@ -57,6 +57,24 @@ function resources(item, paper = false) {
   return `<div class="resources">${parts.join("")}</div>`;
 }
 
+const entries = [...data.publications, ...data.projects.flatMap(group => group.items)];
+const idsByEntry = new Set();
+for (const entry of entries) {
+  if (!/^[a-z][a-z0-9-]*$/.test(entry.id || "") || idsByEntry.has(entry.id) || Object.hasOwn(sectionTitles, entry.id)) {
+    throw new Error(`Missing or duplicate entry ID: ${entry.title}`);
+  }
+  idsByEntry.add(entry.id);
+}
+function permalink(item) {
+  return `<a class="permalink" href="#${item.id}" title="Link to this entry" aria-label="Link to ${escapeHtml(item.title)}">${icon("link")}</a>`;
+}
+function related(item) {
+  const links = (item.related || []).map(([id, title]) => {
+    if (!idsByEntry.has(id)) throw new Error("Unknown reference: " + id);
+    return `<a href="#${id}">${icon("return")}${escapeHtml(title)}</a>`;
+  });
+  return links.length ? `<div class="related">${links.join("")}</div>` : "";
+}
 function publication(item) {
   const { title, authors, venue, year, ccf, status, submitted } = item;
   if (!title || !authors.includes(profile.name) || !venues[venue] || !Number.isInteger(year)
@@ -72,14 +90,14 @@ function publication(item) {
     timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
   }) : "";
   const state = ["Accepted", "Published"].includes(status) ? "confirmed" : status === "Under Review" ? "review" : "pending";
-  return `<article class="paper">
+  return `<article class="paper" id="${item.id}">
     <div class="meta">
       <b>${escapeHtml(venue)} ${year}</b>
       <span class="rank">CCF ${ccf}</span>
       <span class="status ${state}">${escapeHtml(status)}</span>
       ${date ? `<time datetime="${escapeHtml(submitted)}">${icon("calendar")}Submitted ${date}</time>` : ""}
     </div>
-    <h3>${escapeHtml(title)}</h3>
+    <h3>${escapeHtml(title)}${permalink(item)}</h3>
     <p class="authors">${names}</p>
     <p class="outlet">${escapeHtml(venues[venue])}</p>
     ${resources(item, true)}
@@ -90,16 +108,16 @@ function project(item) {
   for (const key of ["title", "period", "context", "domain", "role", "description", "result"]) {
     if (!item[key]) throw new Error(`Project missing ${key}: ${item.title}`);
   }
-  return `<article class="project">
+  return `<article class="project" id="${item.id}">
     <div class="meta">
       <b>${icon(item.glyph || "stack")}${escapeHtml(item.domain)}</b>
       <span class="period">${icon("calendar")}${escapeHtml(item.period)}</span>
     </div>
-    <h4>${escapeHtml(item.title)}</h4>
+    <h4>${escapeHtml(item.title)}${permalink(item)}</h4>
     <p class="credit">${icon("person")}<strong>${name}</strong><span>${escapeHtml(item.role)}</span></p>
     <p class="context">${escapeHtml(item.context)}</p>
     <p class="description">${escapeHtml(item.description)}</p>
-    <p class="result">${icon("flag")}<span>${escapeHtml(item.result)}</span></p>
+    <p class="result">${icon("flag")}<span>${escapeHtml(item.result).replaceAll("π₀.₅", "π<sub>0.5</sub>").replaceAll("π₀", "π<sub>0</sub>")}</span></p>
     ${resources(item)}
   </article>`;
 }
@@ -107,21 +125,19 @@ function project(item) {
 const filters = [{ group: "All", items: data.projects.flatMap(g => g.items) }, ...data.projects]
   .map(({group, items}, i) =>
     `<button type="button" data-group="${i}" aria-pressed="${i === 0}" aria-controls="project-list">${escapeHtml(group)} <span>${items.length}</span></button>`).join("");
-const links = new Map([
-  ["Shanghai Jiao Tong University", "https://en.sjtu.edu.cn/"],
-  ["AmbiHTMLBench", "https://ambihtmlbench.tech/"]
-]);
 function bio(p) {
-  return p.split(/(Shanghai Jiao Tong University|AmbiHTMLBench)/).map(part =>
-    links.has(part) ? `<a href="${href(links.get(part))}" ${external}>${escapeHtml(part)}${icon("external")}</a>` : escapeHtml(part)
-  ).join("");
+  return p.split(/(AmbiHTMLBench|information security|machine learning|large language model agents)/).map(part => {
+    if (part === "AmbiHTMLBench") return `<a href="#ambihtmlbench">${part}</a>`;
+    if (["information security", "machine learning", "large language model agents"].includes(part)) return `<strong>${part}</strong>`;
+    return escapeHtml(part);
+  }).join("");
 }
-
+const affiliation = `<a href="${href(profile.universityUrl)}" ${external}>${escapeHtml(profile.university)}${icon("external")}</a>`;
 const content = {
   about: about.paragraphs.map(p => `<p>${bio(p)}</p>`).join("\n") +
     (about.cv ? `<p class="cv">Check out my <a href="${href(about.cv)}" ${external} aria-label="CV (PDF)">${icon("pdf")}CV${icon("external")}</a> here!</p>` : ""),
   academics: `<dl class="metrics">${data.academicPerformance.map(item =>
-    `<div><dt>${escapeHtml(item.title)}</dt><dd>${escapeHtml(item.value)}${item.scale ? `<small> / ${escapeHtml(item.scale)}</small>` : ""}</dd></div>`
+    `<div><dt>${escapeHtml(item.title)}</dt><dd><span>${escapeHtml(item.value)}</span>${item.scale ? `<small> / ${escapeHtml(item.scale)}</small>` : ""}</dd></div>`
   ).join("")}</dl>`,
   publications: data.publications.map(publication).join("\n"),
   projects: `<div class="filters" role="group" aria-label="Filter projects" hidden>${filters}</div>
@@ -129,7 +145,7 @@ const content = {
       <h3>${escapeHtml(group)}</h3><div class="project-grid">${items.map(project).join("\n")}</div>
     </div>`).join("\n")}</div>`,
   interests: data.researchInterests.map(item =>
-    `<article class="interest"><div class="symbol">${icon(item.glyph || "brain")}</div><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></div></article>`
+    `<article class="interest"><div class="symbol">${icon(item.glyph || "brain")}</div><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${related(item)}</div></article>`
   ).join("\n")
 };
 
@@ -150,7 +166,9 @@ const sections = ids.map(id => {
 }).join("\n");
 const css = await readFile(resolve(root, "src/styles.css"), "utf8");
 const script = await readFile(resolve(root, "src/interactions.js"), "utf8");
-const version = createHash("sha256").update(css).update(script).digest("hex").slice(0, 10);
+const monogram = await readFile(resolve(root, "assets/monogram.svg"));
+const version = createHash("sha256").update(css).update(script).update(monogram).digest("hex").slice(0, 10);
+const mark = href("assets/monogram.svg") + "?v=" + version;
 const html = `<!doctype html>
 <html lang="${escapeHtml(site.language)}">
 <head>
@@ -159,7 +177,7 @@ const html = `<!doctype html>
   <meta name="description" content="${escapeHtml(site.description)}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>${name} · ${zh} | ${escapeHtml(site.title)}</title>
-  <link rel="icon" type="image/svg+xml" href="${href("assets/monogram.svg")}">
+  <link rel="icon" type="image/svg+xml" href="${mark}">
   <link rel="stylesheet" href="./styles.css?v=${version}">
   <script defer src="./interactions.js?v=${version}"></script>
 </head>
@@ -168,13 +186,19 @@ const html = `<!doctype html>
   <a class="skip" href="#about">Skip to content</a>
   <header>
     <div class="wrap">
-      <a class="brand" href="#top"><img width="31" height="31" src="./assets/monogram.svg" alt="">${name}</a>
+      <a class="brand" href="#top"><img width="38" height="38" src="${mark}" alt="P">${name}</a>
       <nav aria-label="Main navigation">${nav}<i class="marker" aria-hidden="true"></i></nav>
     </div>
+    <div aria-hidden="true" class="reading-line"></div>
   </header>
   <main class="wrap">
     <aside aria-label="Contact">
       <div class="portrait"><img src="${href(profile.photo)}" width="591" height="827" alt="${escapeHtml(profile.photoAlt)}"></div>
+      <div class="profile-details">
+        <p>${icon("pin")}<span>${escapeHtml(profile.location)}</span></p>
+        <p>${icon("cap")}<span>${escapeHtml(profile.role)}</span></p>
+        <p>${icon("school")}<span>${escapeHtml(profile.school)}<br>${affiliation}</span></p>
+      </div>
       <div class="contacts">
         <div class="email-row">
           <a href="${email}">${icon("mail")}<span>${escapeHtml(profile.email)}</span></a>
@@ -193,9 +217,14 @@ const html = `<!doctype html>
           ).join("")}
         </svg>
       </div>
+      <div class="identity">
+        <p>${escapeHtml(profile.role)} <span>·</span> ${escapeHtml(profile.major)}</p>
+        <p>${escapeHtml(profile.school)}, ${affiliation}</p>
+      </div>
       ${sections}
     </div>
   </main>
+  <div class="toast" role="status"></div>
   <a href="#top" class="back" title="Back to top" aria-label="Back to top" hidden>${icon("return")}</a>
 </body>
 </html>

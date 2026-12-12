@@ -8,8 +8,8 @@
 
 | 字段 | 用途 |
 | --- | --- |
-| `profile` | 中英文姓名、照片、邮箱和 GitHub |
-| `about` | 学校、年级、研究简介与可选的公开 CV |
+| `profile` | 中英文姓名、年级、专业、院校、所在地、照片、邮箱和 GitHub |
+| `about` | 研究简介与可选的公开 CV |
 | `academicPerformance` | 核心学积分、GPA、获 A 或 A+ 的课程门数 |
 | `venues` | 期刊与会议的简称、全称 |
 | `publications` | 论文题名、作者顺序、刊会与年份、CCF 类别、状态、投稿日期与资料链接 |
@@ -20,6 +20,7 @@
 
 ## 论文与项目
 
+- 论文和项目共用一组唯一的 `id`，用于直达链接。已有条目请保留原 ID，避免分享过的链接失效。研究兴趣的 `related` 按 `[条目 ID, 链接文字]` 列出对应成果。
 - 论文的 `venue` 对应 `venues` 的键名。`year` 使用会议届次年份或期刊稿件的对应年份。`submitted` 使用 YYYY-MM-DD。作者顺序应与展示的论文版本一致，构建时会自动突出与 `profile.name` 相同的作者。
 - CCF 类别对应刊会，参照[中国计算机学会推荐国际学术会议和期刊目录第七版](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml)。按已确认的投稿记录填写状态。
 - 每篇论文使用 `pdf` 与 `repository`，每个项目使用 `repository`。每个链接均有 `href`，可以另设 `label`。附加资源写入 `links`。
@@ -45,6 +46,6 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 ## 桌面交互
 
-[本地脚本](src/interactions.js) 负责栏目定位、活动页签、项目筛选、复制邮箱和返回顶部。系统开启减少动态效果时，页面关闭平滑滚动、过渡动画和振动请求。物理反馈取决于系统、浏览器与硬件是否支持振动。
+[本地脚本](src/interactions.js) 负责栏目定位、活动页签、阅读进度、项目筛选、复制邮箱与条目链接，以及返回顶部。系统开启减少动态效果时，页面关闭平滑滚动、过渡动画和振动请求。物理反馈取决于系统、浏览器与硬件是否支持振动。
 
 独立的[桌面浏览器测试](https://github.com/lhpang-stack/lhpang-stack.github.io/actions/workflows/desktop.yml) 可在 GitHub Actions 手动运行。它覆盖 Windows 的 Chrome 和 Edge，以及 macOS 的 WebKit。在装有 Chrome 的电脑上，也可在构建后运行 `npm ci --ignore-scripts` 和 `npm run test:desktop -- chrome`。Playwright 只用于测试，网站运行与构建均无需安装。

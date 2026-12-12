@@ -35,7 +35,7 @@ try {
     window.pulses = [];
     Object.defineProperty(navigator, "vibrate", {value: n => { window.pulses.push(n); return true; }});
     Object.defineProperty(navigator, "clipboard", {value: {
-      async writeText(text) { window.copiedEmail = text; }
+      async writeText(text) { window.copiedText = text; }
     }});
   });
   await page.goto(url);
@@ -47,9 +47,20 @@ try {
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       const all = selector => [...document.querySelectorAll(selector)];
       const rect = el => el.getBoundingClientRect();
-      const overflow = all("nav, nav a, h1, h2, h3, h4, .resources, .project, .filters, .email-row, .metrics div, .authors, .meta")
+      const overflow = all("nav, nav a, .identity, .profile-details, h1, h2, h3, h4, .resources, .project, .filters, .email-row, .metrics div, .authors, .meta")
         .filter(el => el.scrollWidth > el.clientWidth + 2)
         .map(el => el.textContent.trim().slice(0, 65));
+      // Equal boxes alone miss old-style figures that extend below the baseline.
+      const canvas = document.createElement("canvas").getContext("2d");
+      const digits = all(".metrics dd span").flatMap(el => {
+        const font = getComputedStyle(el);
+        canvas.font = font.fontWeight + " " + font.fontSize + " " + font.fontFamily;
+        return [...el.textContent.replace(/\D/g, "")].map(n => canvas.measureText(n));
+      });
+      const spread = key => {
+        const values = digits.map(d => d[key]);
+        return Math.max(...values) - Math.min(...values);
+      };
       const tabs = all("nav a").map(rect);
       const projects = all(".project").map(el => ({
         y: rect(el).top, links: rect(el.querySelector(".resources")).top
@@ -57,7 +68,8 @@ try {
       return {
         pageFits: document.documentElement.scrollWidth <= innerWidth,
         overflow, navFits: tabs.slice(1).every((r,i) => r.left > tabs[i].right + 2),
-        metrics: new Set(all("dd").map(el => Math.round(rect(el).top))).size,
+        digitTops: spread("actualBoundingBoxAscent"), digitBottoms: spread("actualBoundingBoxDescent"),
+        metrics: new Set(all(".metrics dd span").map(el => Math.round(rect(el).top))).size,
         aligned: projects.slice(1).every((a,i) => a.y !== projects[i].y || Math.abs(a.links - projects[i].links) < 2),
         icons: all(".resource svg").every(el => el.getBBox().width > 0),
         photo: document.querySelector("aside img").naturalWidth
@@ -67,6 +79,7 @@ try {
     assert.equal(report.pageFits && report.navFits && report.aligned && report.icons && report.photo > 0, true);
     assert.deepEqual(report.overflow, []);
     assert.equal(report.metrics, 1);
+    assert.ok(report.digitTops <= 2 && report.digitBottoms <= 2);
   }
 
   const active = id => page.waitForFunction(id => {
@@ -87,7 +100,7 @@ try {
   }
   await page.locator("button.copy").click();
   await page.waitForSelector(".copy.copied");
-  assert.equal(await page.evaluate(() => window.copiedEmail), data.profile.email);
+  assert.equal(await page.evaluate(() => window.copiedText), data.profile.email);
   assert.equal(await page.evaluate(() => window.pulses.length), 0);
   await page.evaluate(() => document.querySelector("#projects").scrollIntoView());
   await active("projects");
@@ -98,6 +111,16 @@ try {
     assert.equal(await page.locator(".project:visible").count(), i === 0 ? count : sizes[i-1]);
     assert.equal(await page.locator('.filters [aria-pressed="true"]').count(), 1);
   }
+  await page.locator('.filters button[data-group="3"]').click();
+  await tab("interests").click();
+  await active("interests");
+  await page.locator('.related a[href="#mvig"]').click();
+  await active("projects");
+  await page.waitForFunction(() => Math.abs(document.querySelector("#mvig").getBoundingClientRect().top - 90) < 3);
+  assert.equal(await page.locator(".project:visible").count(), count);
+  await page.locator("#mvig .permalink").click();
+  await page.waitForSelector(".toast:not(:empty)");
+  assert.equal(await page.evaluate(() => window.copiedText), url + "#mvig");
   await page.locator(".back").click();
   await active("about");
   await page.emulateMedia({ reducedMotion: "no-preference" });
