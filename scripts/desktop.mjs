@@ -83,13 +83,14 @@ try {
   }
 
   const active = id => page.waitForFunction(id => {
+    if (id === "about") return document.querySelector(".brand").hasAttribute("aria-current") && document.querySelector(".marker").hidden;
     const tab = document.querySelector('nav [aria-current="location"]');
     if (tab?.hash !== "#" + id) return false;
     const a = tab.getBoundingClientRect();
     const b = document.querySelector(".marker").getBoundingClientRect();
     return Math.abs(a.left - b.left) < 2 && Math.abs(a.right - b.right) < 2;
   }, id);
-  const tab = id => page.locator('nav a[href="#' + id + '"]');
+  const tab = id => id === "about" ? page.locator(".brand") : page.locator('nav a[href="#' + id + '"]');
   for (const id of ["academics", "publications", "projects", "interests", "about"]) {
     await tab(id).focus();
     await page.keyboard.press("Enter");

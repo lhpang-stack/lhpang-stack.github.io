@@ -2,8 +2,8 @@
 (() => {
   const header = document.querySelector("header");
   const nav = header.querySelector("nav");
-  const tabs = Array.from(nav.querySelectorAll("a"));
-  const sections = tabs.map(tab => document.querySelector(tab.hash));
+  const tabs = [header.querySelector(".brand"), ...nav.querySelectorAll("a")];
+  const sections = [document.querySelector("#about"), ...tabs.slice(1).map(tab => document.querySelector(tab.hash))];
   const marker = nav.querySelector(".marker");
   const progress = header.querySelector(".reading-line");
   const back = document.querySelector(".back");
@@ -17,10 +17,12 @@
   // The underline previews a hovered tab without changing the active section.
   let preview = null;
   function positionMarker(tab) {
+    marker.hidden = tab === tabs[0];
+    if (marker.hidden) return;
     marker.style.width = tab.offsetWidth + "px";
     marker.style.transform = "translateX(" + tab.offsetLeft + "px)";
   }
-  for (const tab of tabs) {
+  for (const tab of tabs.slice(1)) {
     tab.addEventListener("pointermove", event => {
       if (event.pointerType !== "mouse" || preview === tab) return;
       preview = tab;

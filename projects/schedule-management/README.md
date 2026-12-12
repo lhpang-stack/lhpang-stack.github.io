@@ -1,6 +1,6 @@
 # Linux Calendar Manager
 
-**CS1336 Computer Programming Practice, Shanghai Jiao Tong University, July 2026**
+**NIS1336 Computer Programming Practice, Shanghai Jiao Tong University, Summer 2025**
 
 I independently developed a scheduling application in Python and C++ on Linux.
 

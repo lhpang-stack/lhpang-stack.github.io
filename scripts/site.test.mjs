@@ -7,25 +7,27 @@ const html = await readFile("docs/index.html", "utf8");
 const projects = data.projects.flatMap(group => group.items);
 const ids = ["about", "academics", "publications", "projects", "interests"];
 
-test("The five navigation targets match the visible sections, in order", () => {
+test("Four icon tabs follow the profile and About Me", () => {
   assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]), ids);
   const nav = html.match(/<nav[^>]*>(.*?)<\/nav>/s)[1];
-  assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids);
+  assert.deepEqual([...nav.matchAll(/<a href="#([^"]+)"/g)].map(m => m[1]), ids.slice(1));
+  assert.equal(nav.match(/<svg /g).length, 4);
+  assert.equal(html.match(/class="course"/g).length, 5);
   assert.ok(html.includes(data.profile.chineseName));
   assert.ok(html.includes("mailto:" + data.profile.email));
   assert.ok(html.includes(data.profile.github));
   assert.doesNotMatch(html, /tel:|student-work|Honors and Awards|<h2[^>]*>Skills|\+86[ -]?1\d{10}/i);
   assert.doesNotMatch(html, /<aside|Access required for locked links/);
-  assert.equal(projects.filter(p => p.role === "Solo project").length, projects.length - 1);
+  assert.equal(projects.filter(p => p.role === "Solo project").length, projects.length - 2);
   assert.deepEqual(projects.filter(p => p.role === "Co-author").map(p => p.id), ["ambihtmlbench-project"]);
   assert.ok(html.includes('href="https://orcid.org/0009-0007-2540-9602"'));
   assert.doesNotMatch(html.replace(/<[^>]+>/g, ""), /·|MVIG|PRP|Labs &|Final project/);
   assert.doesNotMatch(html, /class="waves"|my-orcid/);
   assert.deepEqual(projects.filter(p => p.courseCode === "EE0503").map(p => p.id), ["aerial-tracking", "geollm"]);
   assert.deepEqual(projects.filter(p => p.courseCode === "CS3316").map(p => p.id), ["stacking"]);
-  assert.equal(projects.find(p => p.id === "schedule-management").courseCode, "CS1336");
+  assert.equal(projects.find(p => p.id === "schedule-management").courseCode, "NIS1336");
   assert.equal((html.match(/class="advisor"/g) || []).length, 4);
-  assert.equal((html.match(/<dt>/g) || []).length, 3);
+  assert.equal((html.match(/<dl class="metrics">.*?<\/dl>/s)[0].match(/<dt>/g) || []).length, 3);
   assert.equal((html.match(/<article class="interest">/g) || []).length, 4);
 });
 
@@ -97,10 +99,11 @@ test("Cards show domain, attribution, date, result and the right icon for each a
   const cards = [...html.matchAll(/<article class="project" id="[^"]+">(.+?)<\/article>/gs)];
   for (const [i, [, card]] of cards.entries()) {
     const item = projects[i];
-    for (const text of [item.domain, item.title, item.role === 'Solo project' ? 'Independent work by' : 'co-author', item.result, item.period, data.profile.name]) {
+    for (const text of [item.domain, item.title, item.role === 'Solo project' ? 'Independent work by' : item.role.toLowerCase(), ...(item.stages ? item.stages.flat() : [item.result]), ...(item.courseCode ? [] : [item.period]), data.profile.name]) {
       const rendered = card.replaceAll("<sub>0.5</sub>", "₀.₅").replaceAll("<sub>0</sub>", "₀");
       assert.ok(text && rendered.includes(text.replaceAll("&", "&amp;")), item.title);
     }
+    if (item.courseCode) assert.doesNotMatch(card, /class="period"/);
     if (item.advisor) assert.ok(card.includes("<strong>" + item.advisor + "</strong>"));
     const resources = [item.repository, ...(item.links || [])];
     const anchors = [...card.matchAll(/<a href="([^"]+)" class="resource [^"]+"[^>]*>(.*?)<\/a>/gs)];

@@ -104,7 +104,7 @@ function publication(item) {
 }
 
 function project(item, course = false) {
-  for (const key of ["title", "period", "domain", "role", "description", "result"]) {
+  for (const key of ["title", "domain", "role", "description", ...(course ? [] : ["period"]), ...(item.stages ? [] : ["result"])]) {
     if (!item[key]) throw new Error(`Project missing ${key}: ${item.title}`);
   }
   const heading = course ? "h5" : "h4";
@@ -114,14 +114,16 @@ function project(item, course = false) {
   return `<article class="project" id="${item.id}">
     <div class="meta">
       <b>${icon(item.glyph || "stack")}${escapeHtml(item.domain)}</b>
-      <span class="period">${icon("calendar")}${escapeHtml(item.period)}</span>
+      ${course ? "" : `<span class="period">${icon("calendar")}${escapeHtml(item.period)}</span>`}
     </div>
     <${heading} class="project-title">${escapeHtml(item.title)}${permalink(item)}</${heading}>
     <p class="credit">${credit}</p>
     ${!course && item.context ? `<p class="context">${escapeHtml(item.context)}</p>` : ""}
     ${item.advisor ? `<p class="advisor">${icon("cap")}<span>Advised by <strong>${escapeHtml(item.advisor)}</strong></span></p>` : ""}
     <p class="description">${escapeHtml(item.description)}</p>
-    <p class="result">${icon("flag")}<span>${escapeHtml(item.result).replaceAll("π₀.₅", "π<sub>0.5</sub>").replaceAll("π₀", "π<sub>0</sub>")}</span></p>
+    ${item.stages ? `<dl class="stages">${item.stages.map(([phase, summary]) =>
+      `<div><dt>${escapeHtml(phase)}</dt><dd>${escapeHtml(summary)}</dd></div>`).join("")}</dl>` :
+    `<p class="result">${icon("flag")}<span>${escapeHtml(item.result).replaceAll("π₀.₅", "π<sub>0.5</sub>").replaceAll("π₀", "π<sub>0</sub>")}</span></p>`}
     ${resources(item)}
   </article>`;
 }
@@ -131,12 +133,12 @@ function projectList(group) {
   if (group.group !== "Coursework") return list(group.items, false);
   const courses = new Map();
   for (const item of group.items) {
-    if (!item.courseCode || !item.context) throw new Error("Missing course for " + item.title);
+    if (!group.terms?.[item.courseCode] || !item.context) throw new Error("Missing course for " + item.title);
     if (!courses.has(item.courseCode)) courses.set(item.courseCode, []);
     courses.get(item.courseCode).push(item);
   }
   return [...courses].map(([code, items]) =>
-    `<div class="course"><h4>${icon("book")}<span>${escapeHtml(code)}</span> ${escapeHtml(items[0].context)}</h4>${list(items, true)}</div>`
+    `<div class="course"><h4>${icon("book")}<span>${escapeHtml(code)}</span> ${escapeHtml(items[0].context)}<span class="period">${icon("calendar")}${escapeHtml(group.terms[code])}</span></h4>${list(items, true)}</div>`
   ).join("\n");
 }
 
@@ -169,8 +171,8 @@ const content = {
 };
 
 const ids = Object.keys(content);
-const nav = ids.map(id => `<a href="#${id}">${escapeHtml(sectionTitles[id])}</a>`).join("");
 const emblems = { about: "person", academics: "cap", publications: "book", projects: "stack", interests: "brain" };
+const nav = ids.filter(id => id !== "about").map(id => `<a href="#${id}">${icon(emblems[id])}${escapeHtml(sectionTitles[id])}</a>`).join("");
 const sections = ids.map(id => `<section id="${id}" aria-labelledby="${id}-title">
     <div class="section-head">
       <h2 id="${id}-title">${icon(emblems[id])}${escapeHtml(sectionTitles[id])}</h2>
