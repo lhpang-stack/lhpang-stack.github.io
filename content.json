@@ -212,7 +212,7 @@
           "id": "mvig"
         },
         {
-          "title": "Contact and Deformation Simulation",
+          "title": "Deformable Object Simulation",
           "period": "Fall 2026",
           "context": "SJTU · Participation in Research Program (PRP)",
           "description": "I built a CPU simulator for contact and deformation and varied force feedback and damage penalties to study fragile object handling.",
@@ -258,7 +258,7 @@
           "domain": "Network security",
           "glyph": "network",
           "role": "Solo project",
-          "result": "I wrote four papers as sole author. JISA accepted one of them.",
+          "result": "I wrote four papers as sole author, including one accepted by JISA.",
           "id": "alert-review"
         },
         {
@@ -404,7 +404,7 @@
           "title": "Vision-Based Vehicle Control",
           "period": "Fall 2026",
           "context": "EE0503 · Engineering Practice and Technological Innovation II",
-          "description": "I implemented vehicle teleoperation and following controllers, then developed a vision-only approach to multi-vehicle following and lane changes.",
+          "description": "I built vehicle controllers in Python and C++ and used ROS messages to handle keyboard commands and vehicle following.",
           "domain": "Fundamentals",
           "glyph": "route",
           "repository": {
@@ -425,11 +425,11 @@
               "label": "Final submission"
             }
           ],
-          "result": "I demonstrated the controller in four assignments, from basic commands to coordinated driving.",
+          "result": "I implemented vision-only lane changes and coordinated following for multiple vehicles.",
           "role": "Solo project"
         },
         {
-          "title": "ROS 2 Aerial Tracking",
+          "title": "UAV Tracking and Dynamic Grasping",
           "period": "Fall 2026",
           "context": "EE0503 · Engineering Practice and Technological Innovation II",
           "description": "I tested UAV tracking in ROS 2 and Gazebo, comparing ground-truth position feedback with visual tracking of a moving vehicle.",
@@ -448,7 +448,7 @@
           "domain": "ROS 2 labs",
           "glyph": "drone",
           "role": "Solo project",
-          "result": "Reproduced and evaluated DualLQR for grasping moving objects in simulation.",
+          "result": "I reproduced DualLQR and evaluated its performance on moving targets in simulation.",
           "id": "aerial-tracking"
         },
         {
