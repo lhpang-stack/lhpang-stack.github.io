@@ -240,7 +240,8 @@
           "period": "Jul 2026 – Present",
           "description": "I implemented vehicle localization, path planning, and motion control algorithms and integrated them into a single test system.",
           "repository": {
-            "href": "https://github.com/lhpang-stack/lhpang-stack.github.io/tree/main/projects/autonomous-driving"
+            "href": "https://github.com/lhpang-stack/vehicle-motion-process",
+            "private": true
           },
           "domain": "Autonomous driving",
           "glyph": "route",
