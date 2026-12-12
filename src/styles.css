@@ -79,10 +79,10 @@ h2 { font-size: 1.85rem; letter-spacing: -.035em; }
 #about p, .project > p:not(.context), .interest p { color: #333; }
 .cv a { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; }
-.metrics div { display: flex; flex-direction: column-reverse; justify-content: end; }
+.metrics div { display: flex; flex-direction: column; }
 .metrics div + div { padding-left: 17%; border-left: 1px solid var(--line); }
 .metrics dt { font-size: .8875rem; color: var(--muted); margin-top: 5px; }
-.metrics dd { font: 500 2.34rem/1.08 var(--serif); letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.metrics dd { order: -1; font: 500 2.34rem/1.08 var(--serif); letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: lining-nums; }
 .metrics small { color: var(--muted); font: 400 .46em/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
 
 .access, .outlet, .context, .project-title span { color: var(--muted); font-size: .85rem; }

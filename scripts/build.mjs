@@ -134,6 +134,7 @@ const html = `<!doctype html>
   <meta name="description" content="${escapeHtml(site.description)}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>${name} · ${zh} | ${escapeHtml(site.title)}</title>
+  <link rel="icon" type="image/svg+xml" href="${href("assets/monogram.svg")}">
   <link rel="stylesheet" href="./styles.css?v=${version}">
 </head>
 <body id="top">
