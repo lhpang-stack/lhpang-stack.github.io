@@ -26,25 +26,24 @@ function href(value) {
   throw new Error(`Invalid URL or asset path: ${value}`);
 }
 
-const paths = {
-  mail: '<rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>',
-  github: '<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.73 1.26 3.4.97.1-.75.41-1.26.74-1.55-2.57-.3-5.28-1.28-5.28-5.7 0-1.26.45-2.3 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0C17.17 5.14 18.14 5.45 18.14 5.45c.63 1.59.23 2.77.11 3.06.74.8 1.19 1.84 1.19 3.1 0 4.43-2.72 5.4-5.3 5.69.42.36.79 1.06.79 2.14v3.21c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .8Z"/>',
-  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>',
-  arrow: '<path d="M6 18 18 6M7 6h11v11"/>'
+const icons = JSON.parse(await readFile(resolve(root, "src/icons.json"), "utf8"));
+const icon = key => {
+  if (!Object.hasOwn(icons, key)) throw new Error(`Unknown icon: ${key}`);
+  return `<svg aria-hidden="true" class="icon ${key}" viewBox="0 0 24 24"><use href="#i-${key}"/></svg>`;
 };
-function icon(key) {
-  return `<svg aria-hidden="true" class="icon ${key}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`;
-}
-
+const sprite = Object.entries(icons).map(([key, shape]) =>
+  `<symbol viewBox="0 0 24 24" id="i-${key}">${shape}</symbol>`).join("");
 const external = 'target="_blank" rel="noopener noreferrer"';
 const email = "mailto:" + escapeHtml(profile.email);
+const name = escapeHtml(profile.name);
+const zh = escapeHtml(profile.chineseName);
 
-function resource(link, label, title) {
+function resource(link, label, title, fallback) {
   const text = link.label || label;
+  const type = link.icon || fallback || "external";
   const restricted = link.private ? " (requires repository access)" : "";
-  const decoration = link.private ? icon("lock") : icon("arrow");
   const accessible = escapeHtml(`${text} — ${title}${restricted}`);
-  return `<a href="${href(link.href)}" ${external} aria-label="${accessible}" title="${accessible}">${escapeHtml(text)}${decoration}</a>`;
+  return `<a href="${href(link.href)}" class="resource ${type}-link" ${external} aria-label="${accessible}" title="${accessible}">${icon(type)}${escapeHtml(text)}${link.private ? icon("lock") : ""}</a>`;
 }
 
 function resources(item, paper = false) {
@@ -52,14 +51,10 @@ function resources(item, paper = false) {
     throw new Error(`Missing GitHub repository for ${item.title}`);
   }
   const parts = [];
-  if (paper) parts.push(resource(item.pdf, "PDF", item.title));
-  parts.push(resource(item.repository, "GitHub", item.title));
+  if (paper) parts.push(resource(item.pdf, "PDF", item.title, "pdf"));
+  parts.push(resource(item.repository, "GitHub", item.title, "github"));
   for (const link of item.links || []) parts.push(resource(link, link.label, item.title));
   return `<div class="resources">${parts.join("")}</div>`;
-}
-
-function accessNote() {
-  return `<p class="access">${icon("lock")} Private links require repository access.</p>`;
 }
 
 function publication(item) {
@@ -68,96 +63,137 @@ function publication(item) {
       || !["A", "B", "C"].includes(ccf) || !status || !item.pdf?.href) {
     throw new Error(`Incomplete publication: ${title}`);
   }
-  const names = authors.map(name => name === profile.name
-    ? `<strong>${escapeHtml(name)}</strong>` : escapeHtml(name)).join(", ");
+  const names = authors.map(author => author === profile.name
+    ? `<strong>${escapeHtml(author)}</strong>` : `<span>${escapeHtml(author)}</span>`).join(", ");
   const date = submitted ? new Date(submitted).toLocaleDateString("en-US", {
     timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
   }) : "";
-  const statusClass = ["Accepted", "Published"].includes(status) ? " confirmed" : "";
+  const state = ["Accepted", "Published"].includes(status) ? "confirmed" : status === "Under Review" ? "review" : "pending";
   return `<article class="paper">
-      <p class="venue"><span><b>${escapeHtml(venue)} ${year}</b> · CCF ${ccf}</span>
-        <span class="status${statusClass}">${escapeHtml(status)}</span></p>
-      <h3>${escapeHtml(title)}</h3>
-      <p class="authors">${names}</p>
-      <p class="outlet">${escapeHtml(venues[venue])}${date ? ` · Submitted <time datetime="${escapeHtml(submitted)}">${date}</time>` : ""}</p>
-      ${resources(item, true)}
-    </article>`;
+    <div class="meta">
+      <b>${escapeHtml(venue)} ${year}</b>
+      <span class="rank">CCF ${ccf}</span>
+      <span class="status ${state}">${escapeHtml(status)}</span>
+      ${date ? `<time datetime="${escapeHtml(submitted)}">${icon("calendar")}Submitted ${date}</time>` : ""}
+    </div>
+    <h3>${escapeHtml(title)}</h3>
+    <p class="authors">${names}</p>
+    <p class="outlet">${escapeHtml(venues[venue])}</p>
+    ${resources(item, true)}
+  </article>`;
 }
 
 function project(item) {
+  for (const key of ["title", "period", "context", "domain", "role", "description", "result"]) {
+    if (!item[key]) throw new Error(`Project missing ${key}: ${item.title}`);
+  }
   return `<article class="project">
-      <div class="project-title"><h4>${escapeHtml(item.title)}</h4><span>${escapeHtml(item.period)}</span></div>
-      <p class="context">${escapeHtml(item.context)}</p>
-      <p>${escapeHtml(item.description)}</p>
-      ${resources(item)}
-    </article>`;
+    <div class="meta">
+      <b>${icon(item.glyph || "stack")}${escapeHtml(item.domain)}</b>
+      <span class="period">${icon("calendar")}${escapeHtml(item.period)}</span>
+    </div>
+    <h4>${escapeHtml(item.title)}</h4>
+    <p class="credit">${icon("person")}<strong>${name}</strong><span>${escapeHtml(item.role)}</span></p>
+    <p class="context">${escapeHtml(item.context)}</p>
+    <p class="description">${escapeHtml(item.description)}</p>
+    <p class="result">${icon("flag")}<span>${escapeHtml(item.result)}</span></p>
+    ${resources(item)}
+  </article>`;
+}
+
+const filters = [{ group: "All", items: data.projects.flatMap(g => g.items) }, ...data.projects]
+  .map(({group, items}, i) =>
+    `<button type="button" data-group="${i}" aria-pressed="${i === 0}" aria-controls="project-list">${escapeHtml(group)} <span>${items.length}</span></button>`).join("");
+const links = new Map([
+  ["Shanghai Jiao Tong University", "https://en.sjtu.edu.cn/"],
+  ["AmbiHTMLBench", "https://ambihtmlbench.tech/"]
+]);
+function bio(p) {
+  return p.split(/(Shanghai Jiao Tong University|AmbiHTMLBench)/).map(part =>
+    links.has(part) ? `<a href="${href(links.get(part))}" ${external}>${escapeHtml(part)}${icon("external")}</a>` : escapeHtml(part)
+  ).join("");
 }
 
 const content = {
-  about: about.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("\n") +
-    (about.cv ? `<p class="cv">Check out my <a href="${href(about.cv)}" ${external}>CV</a> here!</p>` : ""),
+  about: about.paragraphs.map(p => `<p>${bio(p)}</p>`).join("\n") +
+    (about.cv ? `<p class="cv">Check out my <a href="${href(about.cv)}" ${external} aria-label="CV (PDF)">${icon("pdf")}CV${icon("external")}</a> here!</p>` : ""),
   academics: `<dl class="metrics">${data.academicPerformance.map(item =>
     `<div><dt>${escapeHtml(item.title)}</dt><dd>${escapeHtml(item.value)}${item.scale ? `<small> / ${escapeHtml(item.scale)}</small>` : ""}</dd></div>`
   ).join("")}</dl>`,
   publications: data.publications.map(publication).join("\n"),
-  projects: data.projects.map(group => `<div class="project-group">
-    <h3>${escapeHtml(group.group)}</h3>${group.items.map(project).join("\n")}
-    </div>`).join("\n"),
+  projects: `<div class="filters" role="group" aria-label="Filter projects" hidden>${filters}</div>
+    <div id="project-list">${data.projects.map(({group, items}, i) => `<div class="project-group" data-category="${i+1}">
+      <h3>${escapeHtml(group)}</h3><div class="project-grid">${items.map(project).join("\n")}</div>
+    </div>`).join("\n")}</div>`,
   interests: data.researchInterests.map(item =>
-    `<article class="interest"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></article>`
+    `<article class="interest"><div class="symbol">${icon(item.glyph || "brain")}</div><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></div></article>`
   ).join("\n")
 };
 
 const ids = Object.keys(content);
 const nav = ids.map(id => `<a href="#${id}">${escapeHtml(sectionTitles[id])}</a>`).join("");
+const emblems = { academics: "cap", publications: "book", projects: "stack", interests: "brain" };
 const sections = ids.map(id => {
   const items = id === "publications" ? data.publications :
     id === "projects" ? data.projects.flatMap(g => g.items) : [];
   const note = items.some(item => [item.pdf, item.repository, ...(item.links || [])].some(link => link?.private));
   return `<section id="${id}" aria-labelledby="${id}-title">
     <div class="section-head">
-      <h2 id="${id}-title">${escapeHtml(sectionTitles[id])}</h2>
-      ${note ? accessNote() : ""}
+      <h2 id="${id}-title">${emblems[id] ? icon(emblems[id]) : ""}${escapeHtml(sectionTitles[id])}</h2>
+      ${note ? `<span class="access">${icon("lock")} Access required for locked links</span>` : ""}
     </div>
     ${content[id]}
   </section>`;
 }).join("\n");
 const css = await readFile(resolve(root, "src/styles.css"), "utf8");
-const version = createHash("sha256").update(css).digest("hex").slice(0, 10);
-const name = escapeHtml(profile.name);
-const zh = escapeHtml(profile.chineseName);
+const script = await readFile(resolve(root, "src/interactions.js"), "utf8");
+const version = createHash("sha256").update(css).update(script).digest("hex").slice(0, 10);
 const html = `<!doctype html>
 <html lang="${escapeHtml(site.language)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(site.description)}">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>${name} · ${zh} | ${escapeHtml(site.title)}</title>
   <link rel="icon" type="image/svg+xml" href="${href("assets/monogram.svg")}">
   <link rel="stylesheet" href="./styles.css?v=${version}">
+  <script defer src="./interactions.js?v=${version}"></script>
 </head>
 <body id="top">
+  <svg aria-hidden="true" width="0" height="0" class="sprite">${sprite}</svg>
   <a class="skip" href="#about">Skip to content</a>
   <header>
     <div class="wrap">
-      <a class="brand" href="#top">${name}</a>
-      <nav aria-label="Main navigation">${nav}</nav>
+      <a class="brand" href="#top"><img width="31" height="31" src="./assets/monogram.svg" alt="">${name}</a>
+      <nav aria-label="Main navigation">${nav}<i class="marker" aria-hidden="true"></i></nav>
     </div>
   </header>
   <main class="wrap">
     <aside aria-label="Contact">
-      <img src="${href(profile.photo)}" width="591" height="827" alt="${escapeHtml(profile.photoAlt)}">
+      <div class="portrait"><img src="${href(profile.photo)}" width="591" height="827" alt="${escapeHtml(profile.photoAlt)}"></div>
       <div class="contacts">
-        <a href="${email}">${icon("mail")}<span>${escapeHtml(profile.email)}</span></a>
-        <a href="${href(profile.github)}" ${external}>${icon("github")}GitHub</a>
+        <div class="email-row">
+          <a href="${email}">${icon("mail")}<span>${escapeHtml(profile.email)}</span></a>
+          <button type="button" class="copy" hidden aria-label="Copy email address" title="Copy email address">${icon("copy")}${icon("check")}</button>
+        </div>
+        <a href="${href(profile.github)}" ${external}>${icon("github")}GitHub ${icon("external")}</a>
+        <span class="notice" role="status"></span>
       </div>
     </aside>
     <div class="body">
-      <h1>${name} <span lang="zh-Hans">${zh}</span></h1>
+      <div class="masthead">
+        <h1>${name} <span lang="zh-Hans">${zh}</span></h1>
+        <svg class="waves" viewBox="0 0 300 80" aria-hidden="true" fill="none">
+          ${Array.from({length: 11}, (_, i) =>
+            `<path d="M0 ${62-i*3} C65 ${60-i*5}, 78 ${1+i*3.4}, 147 ${27+i*3.9} S241 ${89-i*8.5}, 300 ${25+i*2.3}"/>`
+          ).join("")}
+        </svg>
+      </div>
       ${sections}
     </div>
   </main>
+  <a href="#top" class="back" title="Back to top" aria-label="Back to top" hidden>${icon("return")}</a>
 </body>
 </html>
 `;
@@ -166,6 +202,8 @@ await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 await writeFile(resolve(out, "index.html"), html);
 await writeFile(resolve(out, "styles.css"), css);
+await writeFile(resolve(out, "interactions.js"), script);
+await copyFile(resolve(root, "src/lucide.LICENSE"), resolve(out, "lucide.LICENSE.txt"));
 await writeFile(resolve(out, ".nojekyll"), "");
 for (const asset of assets) {
   await mkdir(dirname(resolve(out, asset)), { recursive: true });

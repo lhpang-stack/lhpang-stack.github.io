@@ -28,10 +28,13 @@ test("Every publication has a venue, a PDF and one highlighted author", () => {
     assert.ok(body.includes("CCF " + item.ccf));
     assert.ok(body.includes(item.status));
     assert.equal(body.split("<strong>" + data.profile.name + "</strong>").length, 2);
-    assert.match(body, />[^<]*PDF<svg/);
+    const pdf = body.match(/<a href="([^"]+)" class="resource pdf-link"[^>]*>(.*?)<\/a>/s);
+    assert.ok(pdf, item.title);
+    assert.equal(pdf[1], item.pdf.href.startsWith("assets/") ? "./" + item.pdf.href : item.pdf.href);
+    assert.match(pdf[2], /class="icon pdf".*PDF/s);
+    assert.equal(pdf[2].includes('class="icon lock"'), Boolean(item.pdf.private));
     if (item.pdf.private) {
       assert.match(item.pdf.href, /^https:\/\/github\.com\/.+\/blob\//);
-      assert.match(body, /PDF<svg[^>]+class="icon lock"/);
     }
   }
 });
@@ -62,5 +65,27 @@ test("Only referenced local files are deployed", async () => {
     assert.doesNotMatch(file, /\.(xlsx?|csv|zip|docx?)$/i);
     const bytes = await readFile("dist/" + file);
     if (file.endsWith(".pdf")) assert.equal(bytes.subarray(0, 5).toString(), "%PDF-");
+  }
+});
+
+test("Cards show domain, attribution, date, result and the right icon for each asset", () => {
+  const cards = [...html.matchAll(/<article class="project">(.+?)<\/article>/gs)];
+  for (const [i, [, card]] of cards.entries()) {
+    const item = projects[i];
+    for (const text of [item.domain, item.title, item.role, item.result, item.period, data.profile.name]) {
+      assert.ok(text && card.includes(text.replaceAll("&", "&amp;")), item.title);
+    }
+    const resources = [item.repository, ...(item.links || [])];
+    const anchors = [...card.matchAll(/<a href="([^"]+)" class="resource [^"]+"[^>]*>(.*?)<\/a>/gs)];
+    assert.equal(anchors.length, resources.length);
+    for (const [n, [, target, body]] of anchors.entries()) {
+      const link = resources[n];
+      assert.equal(target.replace(/^\.\//, ""), link.href);
+      assert.ok(body.includes('href="#i-' + (link.icon || "github") + '"'));
+      assert.equal(body.includes('class="icon lock"'), !!link.private);
+    }
+  }
+  for (const [, key] of html.matchAll(/<use href="#([^"]+)"/g)) {
+    assert.ok(html.includes('id="' + key + '"'), key);
   }
 });

@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test scripts/site.test.mjs"
+    "test": "node --test scripts/site.test.mjs",
+    "test:desktop": "node scripts/desktop.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
   }
 }
