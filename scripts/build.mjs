@@ -63,8 +63,11 @@ function publication(item) {
       || !["A", "B", "C"].includes(ccf) || !status || !item.pdf?.href) {
     throw new Error(`Incomplete publication: ${title}`);
   }
-  const names = authors.map(author => author === profile.name
-    ? `<strong>${escapeHtml(author)}</strong>` : `<span>${escapeHtml(author)}</span>`).join(", ");
+  const names = authors.map((author, index) => {
+    const label = author === profile.name
+      ? `<strong>${escapeHtml(author)}</strong>` : escapeHtml(author);
+    return `<span>${label}${index < authors.length - 1 ? "," : ""}</span>`;
+  }).join(" ");
   const date = submitted ? new Date(submitted).toLocaleDateString("en-US", {
     timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
   }) : "";

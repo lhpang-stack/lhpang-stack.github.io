@@ -189,8 +189,8 @@ section + section { margin-top: 44px; }
 .status.confirmed { background: #e3f5ed; color: #126343; }
 .paper h3, .project h4, .interest h3 { font: 630 20px/1.38 var(--sans); letter-spacing: -.024em; text-wrap: pretty; }
 .paper h3 { margin: 10px 0 6px; }
-.authors { font-size: 15px; }
-.authors span, .authors strong { white-space: nowrap; }
+.authors { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .27em; font-size: 15px; }
+.authors span { white-space: nowrap; }
 .authors strong { color: #184f85; font-weight: 680; border-bottom: 1px solid #a6c1df; }
 .outlet { font-size: 14px; color: var(--muted); font-style: italic; margin-top: 3px; }
 .resources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
