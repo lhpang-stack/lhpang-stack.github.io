@@ -27,7 +27,7 @@
 - 项目条目中的 `domain`、`role`、`context`、`period` 记录领域、个人角色、课程或计划名称及时间。`advisor` 单独填写导师职称与姓名。`description` 说明个人贡献，`result` 单列成果。每篇论文仍由 `authors` 单独记录完整作者顺序。
 - 项目及研究兴趣用 `glyph` 选择图标，附加资源用 `icon` 标记类型，例如 `pdf`、`github`、`video`、`code`、`globe`。可用图标见 [icons.json](src/icons.json)。部分图标来自 Lucide 与 Feather，见[许可](src/lucide.LICENSE)。
 - 受限链接设置 `"private": true` 后显示锁图标。这个标记只说明访问条件，访问控制由原始仓库负责。公开仓库中的路径和文字对所有访客可见。请勿提交匿名稿、投稿凭据或带授权参数的链接。
-- [日程管理系统](projects/schedule-management/)链接到本仓库的项目说明。自动驾驶项目直接链接到私有源码仓库。
+- 自动驾驶项目直接链接到私有源码仓库。
 - [assets](assets/) 存放公开附件。生成网站时只复制当前引用的本地资源。JISA 文件是带作者稿标识、许可和 DOI 的作者版本，参见[出版社分享说明](https://www.elsevier.com/about/policies-and-standards/sharing)。
 
 ## 构建与验证

@@ -12,7 +12,7 @@ test("Four icon tabs follow the profile and About Me", () => {
   const nav = html.match(/<nav[^>]*>(.*?)<\/nav>/s)[1];
   assert.deepEqual([...nav.matchAll(/<a href="#([^"]+)"/g)].map(m => m[1]), ids.slice(1));
   assert.equal(nav.match(/<svg /g).length, 4);
-  assert.equal(html.match(/class="course"/g).length, 5);
+  assert.equal(html.match(/class="course"/g).length, 4);
   assert.ok(html.includes(data.profile.chineseName));
   assert.ok(html.includes("mailto:" + data.profile.email));
   assert.ok(html.includes(data.profile.github));
@@ -25,7 +25,7 @@ test("Four icon tabs follow the profile and About Me", () => {
   assert.doesNotMatch(html, /class="waves"|my-orcid/);
   assert.deepEqual(projects.filter(p => p.courseCode === "EE0503").map(p => p.id), ["aerial-tracking", "geollm"]);
   assert.deepEqual(projects.filter(p => p.courseCode === "CS3316").map(p => p.id), ["stacking"]);
-  assert.equal(projects.find(p => p.id === "schedule-management").courseCode, "NIS1336");
+  assert.doesNotMatch(html, /NIS1336|schedule-management|Linux Calendar Manager/);
   assert.equal((html.match(/class="advisor"/g) || []).length, 4);
   assert.equal((html.match(/<dl class="metrics">.*?<\/dl>/s)[0].match(/<dt>/g) || []).length, 3);
   assert.equal((html.match(/<article class="interest">/g) || []).length, 4);

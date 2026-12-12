@@ -458,29 +458,13 @@
           ],
           "id": "embedded-systems",
           "courseCode": "EE1503"
-        },
-        {
-          "title": "Linux Calendar Manager",
-          "context": "Computer Programming Practice",
-          "description": "I built a Linux application for managing schedules, combining Python and C++ in a single program.",
-          "repository": {
-            "label": "Project notes on GitHub",
-            "href": "https://github.com/lhpang-stack/lhpang-stack.github.io/tree/main/projects/schedule-management"
-          },
-          "domain": "Software engineering",
-          "glyph": "calendar",
-          "role": "Solo project",
-          "result": "I earned 97/100 in the course and ranked first among 86 students.",
-          "id": "schedule-management",
-          "courseCode": "NIS1336"
         }
       ],
       "terms": {
         "CS3316": "Fall 2026",
         "EE0503": "Fall 2026",
         "CS2306": "Fall 2026",
-        "EE1503": "Fall 2026",
-        "NIS1336": "Summer 2025"
+        "EE1503": "Fall 2026"
       }
     },
     {
