@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: homepage-production
   cancel-in-progress: true
 
 jobs:
@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
       - name: 生成静态网站
         run: npm run build
+      - name: 验证页面、链接和发布文件
+        run: npm test
       - name: 配置 Pages
         uses: actions/configure-pages@v5
       - name: 上传网站文件

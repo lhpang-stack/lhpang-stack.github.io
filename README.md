@@ -1,103 +1,42 @@
-# 独立个人学术主页
+# Linhan Pang · 逄林汉
 
-[在线主页](https://lhpang-stack.github.io/)是一个完全静态的英文学术主页，由 GitHub Pages 自动发布。左侧为个人资料，右侧为教育、成绩、项目、学生工作、荣誉与技能。
+[个人学术主页](https://lhpang-stack.github.io/)使用英文，页面由 Node.js 生成并通过 GitHub Pages 发布。网站只用本地样式和系统字体，无需前端脚本或第三方分析服务。
 
-成品不调用 OpenAI、ChatGPT、外部字体、远程脚本、数据库或第三方图片服务。
+## 日常更新
 
-## 你的主要编辑手柄：`content.json`
+编辑 [content.json](content.json) 即可更新主页。导航和小节共用 `sectionTitles`，列表按数据顺序显示。
 
-日常修改只需要打开仓库根目录的 `content.json`。其中各区块的作用如下：
-
-| 区块 | 控制内容 |
+| 字段 | 用途 |
 | --- | --- |
-| `site` | 浏览器标题、网页简介和语言 |
-| `theme` | 主色、文字颜色、分隔线、内容宽度和侧栏宽度 |
-| `profile` | 姓名、学生身份、学校、城市、邮箱和照片 |
-| `navigation` | 顶部导航的名称、顺序和跳转位置 |
-| `links` | 侧栏邮箱、电话和 GitHub 链接 |
-| `sectionTitles` | 各栏目的显示名称 |
-| `about` | 个人介绍及末尾的 `about.cv` 简历链接 |
-| `education` | 教育背景 |
-| `academicPerformance` | 核心学积分、GPA 等成绩 |
-| `researchInterests` | 研究兴趣 |
-| `projects` | 项目经历 |
-| `studentWork` | 学生工作与服务 |
-| `honors` | 荣誉与奖项 |
-| `skills` | 平行列举的技能条目 |
-| `footer` | 页尾文字 |
+| `profile` | 中英文姓名、照片、邮箱和 GitHub |
+| `about` | 学校、年级、研究简介与可选的公开 CV |
+| `academicPerformance` | 核心学积分、GPA、获 A 或 A+ 的课程门数 |
+| `venues` | 期刊与会议的简称、全称 |
+| `publications` | 论文题名、作者顺序、刊会与年份、CCF 类别、状态、投稿日期与资料链接 |
+| `projects` | 按科研、课程和个人软件分类的项目及其仓库 |
+| `researchInterests` | 按行列出的研究兴趣与相关问题 |
 
-`links` 中 Email 和电话的 `href` 分别使用 `$email`、`$phone`，它们会自动读取 `profile.email`、`profile.phone`，因此联系方式只需要修改一处。
+学积分和 GPA 使用核心课程口径。A 或 A+ 的门数按全部独立记分课程统计，排除 A− 和汇总行。仓库只需要三个汇总数字。
 
-修改方法：在 GitHub 中打开 `content.json` → 点击右上角铅笔图标 → 修改 → 点击 **Commit changes**。提交到 `main` 分支后，网站会自动重新生成并上线。
+## 论文与项目
 
-### 增加、删除和调整顺序
+- 论文的 `venue` 对应 `venues` 的键名。`year` 使用会议届次年份或期刊稿件的对应年份。`submitted` 使用 YYYY-MM-DD。作者顺序应与展示的论文版本一致，构建时会自动突出与 `profile.name` 相同的作者。
+- CCF 类别对应刊会，参照[中国计算机学会推荐国际学术会议和期刊目录第七版](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml)。按已确认的投稿记录填写状态。
+- 每篇论文使用 `pdf` 与 `repository`，每个项目使用 `repository`。每个链接均有 `href`，可以另设 `label`。附加资源写入 `links`。
+- 受限链接设置 `"private": true` 后显示锁图标。这个标记只说明访问条件，访问控制由原始仓库负责。公开仓库中的路径和文字对所有访客可见。请勿提交匿名稿、投稿凭据或带授权参数的链接。
+- [日程管理系统](projects/schedule-management/)与[暑期科研见习](projects/autonomous-driving/)链接到本仓库的项目说明。有独立源码仓库后，可将对应 `repository` 替换为项目链接。
+- [assets](assets/) 存放公开附件。生成网站时只复制当前引用的本地资源。JISA 文件是带作者稿标识、许可和 DOI 的作者版本，参见[出版社分享说明](https://www.elsevier.com/about/policies-and-standards/sharing)。
 
-- 增加一项：复制同一列表中的一个完整 `{ ... }` 对象，注意对象之间保留英文逗号。
-- 删除一项：删除对应的整个 `{ ... }` 对象。
-- 调整顺序：在列表中上下移动完整对象。
-- 隐藏列表：把对应列表改成空数组 `[]`，并检查 `navigation` 中是否仍有指向空栏目的跳转链接。
-- JSON 必须使用英文双引号 `"`、英文冒号 `:` 和英文逗号 `,`。
+## 构建与验证
 
-## 添加项目经历
+使用 Node.js 20 或更高版本。在项目根目录运行以下命令，无需安装 npm 依赖。
 
-在 `projects` 数组顶部新增最近的项目。填写 `period`（时间）、`title`（标题）、`role`（角色或所属团队）与 `description`（个人工作和成果）；按需添加 `supervisor`、`tags` 及 `links`。论文项目可额外填写 `authors` 和 `submissionStatus`。
-
-`links` 中的每项使用 `{ "label": "Project website", "href": "https://example.com/" }` 格式。主页是公开的，请只添加访客可以访问的资料。
-
-## 替换照片
-
-1. 在仓库的 `assets` 文件夹上传照片，例如 `profile.jpg`。
-2. 打开 `content.json`。
-3. 把 `profile.photo` 改成 `assets/profile.jpg`。
-4. 提交修改。
-
-建议使用竖版证件照或半身照，比例约为 3:4，文件大小控制在 1 MB 以内。
-
-## 添加个人简历 PDF
-
-1. 把 PDF 上传到 `assets`，例如 `assets/cv.pdf`。
-2. 在 `content.json` 的 `about` 中找到 `cv`。
-3. 把它的值改成 `assets/cv.pdf`，About Me 末尾的 CV 链接会自动更新。
-
-链接为空时不会显示，因此还没准备好的链接可以保留为空。
-
-## 修改配色和宽度
-
-这些也在 `content.json` 的 `theme` 中：
-
-- `accentColor`：链接和强调文字颜色。
-- `textColor`：主要文字颜色。
-- `mutedColor`：日期、说明文字颜色。
-- `lineColor`：分隔线颜色。
-- `contentWidth`：整个页面的最大宽度。
-- `sidebarWidth`：桌面端左侧资料栏宽度。
-
-颜色使用六位十六进制格式，例如 `#2f6288`；宽度使用像素，例如 `1180px`。
-
-## 自动发布
-
-`.github/workflows/pages.yml` 负责自动发布。每次 `main` 分支发生修改，GitHub Pages 都会运行一次新的发布任务。
-
-查看进度：仓库顶部 **Actions** → **发布个人主页**。
-
-## 在电脑上预览
-
-安装 Node.js 后，在项目目录执行：
-
-```bash
+```sh
 npm run build
-npx serve dist
+npm test
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-构建从 `content.json` 读取内容，使用 `scripts/build.mjs` 和 `src/styles.css` 生成 `dist/`。本地照片和简历路径缺少对应文件时，构建会报错。`dist/` 是生成产物，无需手动修改或提交。
+打开 [本地预览](http://127.0.0.1:8000/)。[构建脚本](scripts/build.mjs) 和 [样式表](src/styles.css) 生成 `dist/`，该目录不提交。
 
-## 连接自有域名
-
-购买域名后进入仓库：**Settings → Pages → Custom domain**，填入域名。GitHub 会显示需要添加的 DNS 记录。到域名注册商的 DNS 管理页添加后，等待验证成功并开启 **Enforce HTTPS**。
-
-## 独立性说明
-
-- 源码：属于你的 GitHub 仓库，可以随时下载、迁移或备份。
-- 托管：由你的 GitHub Pages 管理，不依赖 ChatGPT Sites。
-- 内容：全部保存在 `content.json` 和仓库内的 `assets`。
-- 迁移：`npm run build` 生成的 `dist` 文件夹可以直接部署到任何静态服务器。
+推送到 `main` 后，[发布任务](https://github.com/lhpang-stack/lhpang-stack.github.io/actions/workflows/pages.yml) 会重新构建并部署。核对任务对应的提交、部署结果和[线上页面](https://lhpang-stack.github.io/)的实际内容后再确认发布。

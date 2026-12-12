@@ -1,240 +1,173 @@
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { existsSync, statSync } from "node:fs";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = resolve(root, "dist");
 const data = JSON.parse(await readFile(resolve(root, "content.json"), "utf8"));
+const { site, profile, about, sectionTitles, venues } = data;
 
-const escapeHtml = (value = "") =>
-  String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+const escapeHtml = (value = "") => String(value)
+  .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;").replaceAll("'", "&#039;");
 
-const safeHref = (value = "") => {
-  const href = String(value).trim();
-  if (/^(https?:\/\/|mailto:|tel:|#)/i.test(href)) return escapeHtml(href);
-  if (/^(?:\.\/)?assets\/[a-zA-Z0-9][a-zA-Z0-9_./-]*$/i.test(href) && !href.includes("..")) {
-    return escapeHtml(href.startsWith("./") ? href : `./${href}`);
+const assets = new Set();
+function href(value) {
+  if (/^assets\/[a-zA-Z0-9][a-zA-Z0-9_./-]*$/.test(value) && !value.includes("..")) {
+    if (!statSync(resolve(root, value), { throwIfNoEntry: false })?.isFile()) {
+      throw new Error(`Missing asset: ${value}`);
+    }
+    assets.add(value);
+    return "./" + value;
   }
-  return "";
-};
+  if (/^https:\/\/[^\s]+$/.test(value) && new URL(value).hostname) return escapeHtml(value);
+  throw new Error(`Invalid URL or asset path: ${value}`);
+}
 
-const safeAsset = (value = "") => {
-  const asset = String(value).trim().replace(/^\.\//, "");
-  return /^[a-zA-Z0-9][a-zA-Z0-9_./-]*$/.test(asset) && !asset.includes("..")
-    ? escapeHtml(asset)
-    : "";
+const paths = {
+  mail: '<rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>',
+  github: '<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.73 1.26 3.4.97.1-.75.41-1.26.74-1.55-2.57-.3-5.28-1.28-5.28-5.7 0-1.26.45-2.3 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0C17.17 5.14 18.14 5.45 18.14 5.45c.63 1.59.23 2.77.11 3.06.74.8 1.19 1.84 1.19 3.1 0 4.43-2.72 5.4-5.3 5.69.42.36.79 1.06.79 2.14v3.21c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .8Z"/>',
+  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>',
+  arrow: '<path d="M6 18 18 6M7 6h11v11"/>'
 };
+function icon(key) {
+  return `<svg aria-hidden="true" class="icon ${key}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[key]}</svg>`;
+}
 
-const checkLocalAsset = (path, field) => {
-  if (!path.startsWith("assets/") || !statSync(resolve(root, path), { throwIfNoEntry: false })?.isFile()) {
-    throw new Error(`${field} must point to an existing file in assets/: ${path || "(invalid path)"}`);
+const external = 'target="_blank" rel="noopener noreferrer"';
+const email = "mailto:" + escapeHtml(profile.email);
+
+function resource(link, label, title) {
+  const text = link.label || label;
+  const restricted = link.private ? " (requires repository access)" : "";
+  const decoration = link.private ? icon("lock") : icon("arrow");
+  const accessible = escapeHtml(`${text} — ${title}${restricted}`);
+  return `<a href="${href(link.href)}" ${external} aria-label="${accessible}" title="${accessible}">${escapeHtml(text)}${decoration}</a>`;
+}
+
+function resources(item, paper = false) {
+  if (!/^https:\/\/github\.com\/[^/]+\/[^/]+/.test(item.repository?.href)) {
+    throw new Error(`Missing GitHub repository for ${item.title}`);
   }
-};
+  const parts = [];
+  if (paper) parts.push(resource(item.pdf, "PDF", item.title));
+  parts.push(resource(item.repository, "GitHub", item.title));
+  for (const link of item.links || []) parts.push(resource(link, link.label, item.title));
+  return `<div class="resources">${parts.join("")}</div>`;
+}
 
-const safeColor = (value, fallback) =>
-  /^#[0-9a-f]{6}$/i.test(String(value || "")) ? String(value) : fallback;
+function accessNote() {
+  return `<p class="access">${icon("lock")} Private links require repository access.</p>`;
+}
 
-const safeLength = (value, fallback) =>
-  /^\d{2,4}px$/i.test(String(value || "")) ? String(value) : fallback;
+function publication(item) {
+  const { title, authors, venue, year, ccf, status, submitted } = item;
+  if (!title || !authors.includes(profile.name) || !venues[venue] || !Number.isInteger(year)
+      || !["A", "B", "C"].includes(ccf) || !status || !item.pdf?.href) {
+    throw new Error(`Incomplete publication: ${title}`);
+  }
+  const names = authors.map(name => name === profile.name
+    ? `<strong>${escapeHtml(name)}</strong>` : escapeHtml(name)).join(", ");
+  const date = submitted ? new Date(submitted).toLocaleDateString("en-US", {
+    timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
+  }) : "";
+  const statusClass = ["Accepted", "Published"].includes(status) ? " confirmed" : "";
+  return `<article class="paper">
+      <p class="venue"><span><b>${escapeHtml(venue)} ${year}</b> · CCF ${ccf}</span>
+        <span class="status${statusClass}">${escapeHtml(status)}</span></p>
+      <h3>${escapeHtml(title)}</h3>
+      <p class="authors">${names}</p>
+      <p class="outlet">${escapeHtml(venues[venue])}${date ? ` · Submitted <time datetime="${escapeHtml(submitted)}">${date}</time>` : ""}</p>
+      ${resources(item, true)}
+    </article>`;
+}
 
-const externalAttributes = (href = "") =>
-  /^https?:\/\//i.test(String(href)) ? ' target="_blank" rel="noreferrer"' : "";
-
-const icon = (href) => {
-  const paths = href.startsWith('mailto:') ? '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>' : href.startsWith('tel:') ? '<path d="M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/>' : '<path d="M9 19c-4 1-4-2-6-2m12 4v-3c0-1 .1-1.5-.5-2 3-.3 6-1.5 6-6a4.5 4.5 0 0 0-1.2-3.1 4 4 0 0 0-.1-3S18 3.5 16 5a12 12 0 0 0-8 0C6 3.5 4.8 3.9 4.8 3.9a4 4 0 0 0-.1 3A4.5 4.5 0 0 0 3.5 10c0 4.5 3 5.7 6 6-.5.5-.5 1.1-.5 2v3"/>';
-  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
-};
-
-const renderLinks = (links = [], className = "text-links") => {
-  const items = links
-    .map((link) => {
-      const resolvedHref = link.href === "$email"
-        ? `mailto:${data.profile?.email || ""}`
-        : link.href === "$phone"
-          ? `tel:${String(data.profile?.phone || "").replace(/\s/g, "")}`
-          : link.href;
-      return { ...link, resolvedHref, safe: safeHref(resolvedHref) };
-    })
-    .filter((link) => link.safe)
-    .map(
-      (link) =>
-        `<a href="${link.safe}"${externalAttributes(link.resolvedHref)}>${className === "profile-links" ? icon(link.resolvedHref) : ""}<span>${escapeHtml(link.label === "$email" ? data.profile?.email : link.label === "Phone" ? data.profile?.phone : link.label)}</span></a>`
-    )
-    .join("");
-  return items ? `<div class="${className}">${items}</div>` : "";
-};
-
-const section = (id, title, content, className = "") =>
-  content
-    ? `<section class="content-section ${className}" id="${id}">
-        <h2>${escapeHtml(title)}</h2>
-        ${content}
-      </section>`
-    : "";
-
-const profilePhoto = safeAsset(data.profile?.photo);
-if (data.profile?.photo) checkLocalAsset(profilePhoto, "profile.photo");
-const photoMarkup = profilePhoto
-  ? `<img class="profile-photo" src="./${profilePhoto}" alt="${escapeHtml(data.profile.photoAlt)}">`
-  : `<div class="photo-placeholder" role="img" aria-label="尚未添加个人照片">
-      <span>PHOTO</span>
-      <small>照片路径写在<br>content.json</small>
-    </div>`;
-
-const navigation = (data.navigation || [])
-  .map((item) => ({ ...item, safe: safeHref(item.href) }))
-  .filter((item) => item.safe)
-  .map((item) => `<a href="${item.safe}">${escapeHtml(item.label)}</a>`)
-  .join("");
-
-const cvHref = safeHref(data.about?.cv);
-if (cvHref.startsWith("./assets/")) checkLocalAsset(cvHref.slice(2), "about.cv");
-const aboutContent = (data.about?.paragraphs || [])
-  .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-  .join("") + (cvHref ? `<p>Check out my <a href="${cvHref}">CV</a> here!</p>` : "");
-
-const academicContent = (data.academicPerformance || [])
-  .map((item) => `<article><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.value)}</p></article>`)
-  .join("");
-
-const educationContent = (data.education || [])
-  .map(
-    (item) => `<article class="entry">
-      <time>${escapeHtml(item.period)}</time>
-      <div>
-        <h3>${escapeHtml(item.degree)}</h3>
-        <p class="entry-meta">${escapeHtml(item.institution)}</p>
-        ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ""}
-      </div>
-    </article>`
-  )
-  .join("");
-
-const researchContent = (data.researchInterests || [])
-  .map(
-    (item) => `<article class="interest-item">
-      <h3>${escapeHtml(item.title)}</h3>
-      ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ""}
-    </article>`
-  )
-  .join("");
-
-const renderProjects = (projects) => projects
-  .map(
-    (item) => `<article class="project-item">
-      <div class="project-heading">
-        <div>
-          <h3>${escapeHtml(item.title)}</h3>
-          ${item.role ? `<p class="entry-meta">${escapeHtml(item.role)}</p>` : ""}
-          ${item.supervisor ? `<p class="entry-meta">Supervisor: ${escapeHtml(item.supervisor)}</p>` : ""}
-        </div>
-        ${item.period ? `<time>${escapeHtml(item.period)}</time>` : ""}
-      </div>
-      ${(item.authors || []).length ? `<p class="paper-authors">${item.authors.map((name) => name === data.profile?.name ? `<strong>${escapeHtml(name)}</strong>` : escapeHtml(name)).join(", ")}</p>` : ""}
-      ${item.submissionStatus ? `<p class="paper-status">${escapeHtml(item.submissionStatus)}</p>` : ""}
+function project(item) {
+  return `<article class="project">
+      <div class="project-title"><h4>${escapeHtml(item.title)}</h4><span>${escapeHtml(item.period)}</span></div>
+      <p class="context">${escapeHtml(item.context)}</p>
       <p>${escapeHtml(item.description)}</p>
-      ${(item.tags || []).length ? `<ul class="tag-list">${item.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>` : ""}
-      ${renderLinks(item.links || [], "project-links")}
-    </article>`
-  )
-  .join("");
-const publications = (data.projects || []).filter((item) => item.authors?.length);
-const projects = (data.projects || []).filter((item) => !item.authors?.length);
+      ${resources(item)}
+    </article>`;
+}
 
-const honorContent = (data.honors || [])
-  .map(
-    (item) => `<li>
-      <time>${escapeHtml(item.date)}</time>
-      <span><strong>${escapeHtml(item.title)}</strong>${item.organization ? ` · ${escapeHtml(item.organization)}` : ""}</span>
-    </li>`
-  )
-  .join("");
+const content = {
+  about: about.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("\n") +
+    (about.cv ? `<p class="cv">Check out my <a href="${href(about.cv)}" ${external}>CV</a> here!</p>` : ""),
+  academics: `<dl class="metrics">${data.academicPerformance.map(item =>
+    `<div><dt>${escapeHtml(item.title)}</dt><dd>${escapeHtml(item.value)}${item.scale ? `<small> / ${escapeHtml(item.scale)}</small>` : ""}</dd></div>`
+  ).join("")}</dl>`,
+  publications: data.publications.map(publication).join("\n"),
+  projects: data.projects.map(group => `<div class="project-group">
+    <h3>${escapeHtml(group.group)}</h3>${group.items.map(project).join("\n")}
+    </div>`).join("\n"),
+  interests: data.researchInterests.map(item =>
+    `<article class="interest"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p></article>`
+  ).join("\n")
+};
 
-const studentWorkContent = (data.studentWork || [])
-  .map((item) => `<article class="entry">
-    <time>${escapeHtml(item.period)}</time>
-    <div><h3>${escapeHtml(item.title)}</h3>
-      <p class="entry-meta">${escapeHtml(item.organization)}</p>
-      ${item.description ? `<p>${escapeHtml(item.description)}</p>` : ""}
+const ids = Object.keys(content);
+const nav = ids.map(id => `<a href="#${id}">${escapeHtml(sectionTitles[id])}</a>`).join("");
+const sections = ids.map(id => {
+  const items = id === "publications" ? data.publications :
+    id === "projects" ? data.projects.flatMap(g => g.items) : [];
+  const note = items.some(item => [item.pdf, item.repository, ...(item.links || [])].some(link => link?.private));
+  return `<section id="${id}" aria-labelledby="${id}-title">
+    <div class="section-head">
+      <h2 id="${id}-title">${escapeHtml(sectionTitles[id])}</h2>
+      ${note ? accessNote() : ""}
     </div>
-  </article>`)
-  .join("");
-
-const skillsContent = (data.skills || []).length
-  ? `<ul class="skill-points">${data.skills.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
-  : "";
-
-const titleParts = [data.profile?.name, data.profile?.chineseName].filter(Boolean);
-const pageTitle = titleParts.join(" · ");
-const sectionTitles = data.sectionTitles || {};
-
+    ${content[id]}
+  </section>`;
+}).join("\n");
+const css = await readFile(resolve(root, "src/styles.css"), "utf8");
+const version = createHash("sha256").update(css).digest("hex").slice(0, 10);
+const name = escapeHtml(profile.name);
+const zh = escapeHtml(profile.chineseName);
 const html = `<!doctype html>
-<html lang="${escapeHtml(data.site?.language || "zh-CN")}">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="${escapeHtml(data.site?.description)}">
-    <meta name="theme-color" content="${safeColor(data.theme?.accentColor, "#2f6288")}">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
-    <title>${escapeHtml(pageTitle)} | ${escapeHtml(data.site?.title)}</title>
-    <link rel="stylesheet" href="./theme.css">
-    <link rel="stylesheet" href="./styles.css">
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="site-name" href="#top">${escapeHtml(data.profile?.englishName || data.profile?.name)}</a>
-        ${navigation ? `<nav aria-label="Main navigation">${navigation}</nav>` : ""}
+<html lang="${escapeHtml(site.language)}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="${escapeHtml(site.description)}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>${name} · ${zh} | ${escapeHtml(site.title)}</title>
+  <link rel="stylesheet" href="./styles.css?v=${version}">
+</head>
+<body id="top">
+  <a class="skip" href="#about">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">${name}</a>
+      <nav aria-label="Main navigation">${nav}</nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside aria-label="Contact">
+      <img src="${href(profile.photo)}" width="591" height="827" alt="${escapeHtml(profile.photoAlt)}">
+      <div class="contacts">
+        <a href="${email}">${icon("mail")}<span>${escapeHtml(profile.email)}</span></a>
+        <a href="${href(profile.github)}" ${external}>${icon("github")}GitHub</a>
       </div>
-    </header>
-
-    <main class="page" id="top">
-      <aside class="profile-card" aria-label="Profile">
-        ${photoMarkup}
-        ${renderLinks(data.links || [], "profile-links")}
-      </aside>
-
-      <article class="main-content">
-        <section id="about" class="about-section"><h1 class="main-title">${escapeHtml(data.profile?.name)} <span>｜ ${escapeHtml(data.profile?.chineseName)}</span></h1>${aboutContent}</section>
-        ${section("education", sectionTitles.education || "教育背景", educationContent, "entries-section")}
-        ${section("academics", sectionTitles.academics || "Academic Performance", academicContent ? `<div class="skills-list">${academicContent}</div>` : "")}
-        ${section("publications", "Publications", renderProjects(publications), "projects-section")}
-        ${section("experience", "Projects", renderProjects(projects), "projects-section")}
-      </article>
-    </main>
-
-    <footer class="site-footer">
-      <div>
-        ${data.footer?.note ? `<p>${escapeHtml(data.footer.note)}</p>` : ""}
-        <p>© ${new Date().getFullYear()} ${escapeHtml(data.profile?.name)}. ${escapeHtml(data.footer?.copyright)}</p>
-      </div>
-    </footer>
-  </body>
-</html>`;
-
-const themeCss = `:root {
-  --accent: ${safeColor(data.theme?.accentColor, "#2f6288")};
-  --text: ${safeColor(data.theme?.textColor, "#4b5055")};
-  --muted: ${safeColor(data.theme?.mutedColor, "#73787d")};
-  --line: ${safeColor(data.theme?.lineColor, "#e6e8ea")};
-  --content-width: ${safeLength(data.theme?.contentWidth, "1180px")};
-  --sidebar-width: ${safeLength(data.theme?.sidebarWidth, "210px")};
-}`;
+    </aside>
+    <div class="body">
+      <h1>${name} <span lang="zh-Hans">${zh}</span></h1>
+      ${sections}
+    </div>
+  </main>
+</body>
+</html>
+`;
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-await writeFile(resolve(out, "index.html"), html, "utf8");
-await writeFile(resolve(out, "theme.css"), themeCss, "utf8");
-await cp(resolve(root, "src/styles.css"), resolve(out, "styles.css"));
-await writeFile(resolve(out, ".nojekyll"), "", "utf8");
-
-const assets = resolve(root, "assets");
-if (existsSync(assets)) await cp(assets, resolve(out, "assets"), { recursive: true });
-
-console.log(`Built independent static site in ${out}`);
+await writeFile(resolve(out, "index.html"), html);
+await writeFile(resolve(out, "styles.css"), css);
+await writeFile(resolve(out, ".nojekyll"), "");
+for (const asset of assets) {
+  await mkdir(dirname(resolve(out, asset)), { recursive: true });
+  await copyFile(resolve(root, asset), resolve(out, asset));
+}
+console.log(`Built ${data.publications.length} papers, ${data.projects.flatMap(g => g.items).length} projects, ${assets.size} assets in ${out}`);

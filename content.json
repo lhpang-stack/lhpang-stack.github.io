@@ -1,207 +1,372 @@
 {
   "site": {
     "title": "Academic Homepage",
-    "description": "Linhan Pang is a computer science undergraduate at Shanghai Jiao Tong University with interests in machine learning, deep learning, and reinforcement learning.",
-    "language": "en"
-  },
-  "theme": {
-    "accentColor": "#222222",
-    "textColor": "#222222",
-    "mutedColor": "#666666",
-    "lineColor": "#e6e6e6",
-    "contentWidth": "1180px",
-    "sidebarWidth": "210px"
+    "language": "en",
+    "description": "Linhan Pang (逄林汉) is a computer science undergraduate at Shanghai Jiao Tong University. His work spans network anomaly detection, robot learning and document understanding."
   },
   "profile": {
     "name": "Linhan Pang",
     "chineseName": "逄林汉",
-    "role": "Second-year undergraduate",
-    "affiliation": "School of Computer Science, Shanghai Jiao Tong University",
-    "location": "Shanghai, China",
     "email": "pang_linhan@sjtu.edu.cn",
-    "phone": "+86 15253538350",
+    "github": "https://github.com/lhpang-stack",
     "photo": "assets/profile-20261006.jpg",
     "photoAlt": "Portrait of Linhan Pang"
   },
-  "navigation": [
-    {
-      "label": "About",
-      "href": "#about"
-    },
-    {
-      "label": "Education",
-      "href": "#education"
-    },
-    {
-      "label": "Academics",
-      "href": "#academics"
-    },
-    {
-      "label": "Publications",
-      "href": "#publications"
-    },
-    {
-      "label": "Projects",
-      "href": "#experience"
-    }
-  ],
-  "links": [
-    {
-      "label": "$email",
-      "href": "$email"
-    },
-    {
-      "label": "Phone",
-      "href": "$phone"
-    },
-    {
-      "label": "GitHub",
-      "href": "https://github.com/lhpang-stack"
-    }
-  ],
   "sectionTitles": {
     "about": "About Me",
-    "education": "Education",
     "academics": "Academic Performance",
-    "experience": "Experience",
-    "studentWork": "Student Work and Service",
-    "honors": "Honors and Awards",
-    "skills": "Skills"
+    "publications": "Publications",
+    "projects": "Projects",
+    "interests": "Research Interests"
   },
   "about": {
-    "cv": "assets/Linhan_Pang_CV_20261009.pdf",
     "paragraphs": [
-      "I am a second-year undergraduate studying Computer Science and Technology at the School of Computer Science, Shanghai Jiao Tong University. My research interests include machine learning, deep learning, and reinforcement learning.",
-      "My work spans network anomaly detection, image-to-HTML reconstruction, and real-robot manipulation. I enjoy working carefully through research problems and welcome opportunities to collaborate with academic laboratories and industry teams."
-    ]
-  },
-  "education": [
-    {
-      "period": "2025 - Present",
-      "degree": "Computer Science and Technology",
-      "institution": "Shanghai Jiao Tong University",
-      "description": "Undergraduate studies, School of Computer Science."
-    }
-  ],
-  "researchInterests": [
-    {
-      "title": "Machine Learning and Deep Learning",
-      "description": "I am interested in representation learning and how neural networks generalize to new tasks. Topics I would like to explore include model architectures, optimization, and evaluation, with an emphasis on data quality and reproducibility."
-    },
-    {
-      "title": "Reinforcement Learning",
-      "description": "I am interested in how agents learn to make decisions through interaction with their environment. I would like to explore exploration strategies, policy learning, and sample efficiency, particularly in autonomous systems and decision-making under uncertainty."
-    }
-  ],
-  "projects": [
-    {
-      "period": "Sep - Oct 2026",
-      "title": "Auditable Feature-Importance Allocation for Low-False-Positive NetFlow Anomaly Detection",
-      "role": "Sole author",
-      "authors": ["Linhan Pang"],
-      "submissionStatus": "Accepted for publication in Journal of Information Security and Applications (CCF-C).",
-      "description": "A study of auditable feature-importance allocation for low-false-positive NetFlow anomaly detection.",
-      "tags": ["Network Security", "Anomaly Detection", "Feature Importance"],
-      "links": []
-    },
-    {
-      "period": "Oct - Nov 2026",
-      "title": "Real-Robot Manipulation Practicum",
-      "role": "Machine Vision and Intelligence Group (MVIG), Shanghai Jiao Tong University",
-      "supervisor": "Cewu Lu, Professor",
-      "description": "I independently selected a manipulation task for an I²RT gripper, designed the experimental setup, collected demonstrations, trained the policies, and deployed them on the robot. I completed the task on physical hardware with each of four policies: ACT, Diffusion Policy (DP), π₀, and π₀.₅.",
-      "tags": ["Robot Learning", "Imitation Learning", "Robotic Manipulation"],
-      "links": [{ "label": "MVIG Lab", "href": "https://www.mvig.org/" }]
-    },
-    {
-      "period": "Apr - Sep 2026",
-      "title": "AmbiHTMLBench: A Multidimensional Benchmark for Image-to-HTML Reconstruction of Heterogeneous Documents",
-      "role": "Co-author",
-      "authors": ["Boyu Niu", "Yingjie Xiong", "Shurui Li", "Linhan Pang", "Yuntong Zhang", "Han Wang", "Xuanhe Zhou", "Hao Wu", "Kai Zuo", "Xu Tang", "Fan Wu"],
-      "submissionStatus": "Submitted to ICLR 2027 on September 26, 2026.",
-      "supervisor": "Xuanhe Zhou, Assistant Professor",
-      "description": "A multidimensional benchmark for reconstructing heterogeneous documents in HTML from images. My contributions include data collection and organization, quality checks, and the design of parts of the experimental software framework.",
-      "tags": [
-        "Large Language Models",
-        "Machine Learning",
-        "Benchmark",
-        "Research Software"
-      ],
-      "links": []
-    },
-    {
-      "period": "Jul 2026",
-      "title": "Schedule Management System",
-      "role": "Independent Course Project, Computer Programming Practice",
-      "description": "Independently developed a schedule management system using Linux, Python, and C++. Earned an overall course score of 97/100, ranking 1st out of 86 students.",
-      "tags": ["Linux", "Python", "C++"],
-      "links": []
-    },
-    {
-      "period": "Jul 2026",
-      "title": "Summer Research Placement",
-      "role": "Autonomous Driving and Automation",
-      "supervisor": "Hongzi Zhu, Professor",
-      "description": "I worked on algorithm design and implementation, system deployment, and simulation testing, and prepared technical reports on the project.",
-      "tags": [
-        "Autonomous Driving",
-        "Automation",
-        "Algorithms",
-        "Simulation"
-      ],
-      "links": []
-    }
-  ],
-  "studentWork": [
-    {
-      "period": "Aug 2026",
-      "title": "Volunteer, 29th National Forum for Heads and Deans of University Computer Science Departments",
-      "organization": "Materials Packing Team Lead and Main Venue Support",
-      "description": "Led the materials packing team and supported operations at the main venue."
-    },
-    {
-      "period": "Aug 2026",
-      "title": "Teaching Assistant, Python Fundamentals",
-      "organization": "2026 Zhuli Camp",
-      "description": ""
-    },
-    {
-      "period": "Jul 2026",
-      "title": "Student Assistant",
-      "organization": "Operations Management Office, Academic Affairs",
-      "description": "Shanghai Jiao Tong University"
-    }
-  ],
-  "honors": [
-    {
-      "date": "May 2026",
-      "title": "Third Prize, National English Competition for College Students",
-      "organization": ""
-    },
-    {
-      "date": "Dec 2025",
-      "title": "First Prize (Team), Sunshine League",
-      "organization": ""
-    }
-  ],
-  "skills": [
-    "Foundational programming skills in Python and C++.",
-    "Experience developing Linux command-line tools.",
-    "Information retrieval and data analysis skills.",
-    "English: CET-6 score of 647."
-  ],
-  "footer": {
-    "note": "",
-    "copyright": "All rights reserved."
+      "I’m a second-year undergraduate studying Computer Science and Technology at Shanghai Jiao Tong University (SJTU). I joined the School of Computer Science in Shanghai, China, in 2025.",
+      "I study how to detect anomalies in network traffic while keeping false alarms rare. I’ve also trained robots to handle delicate objects and helped develop AmbiHTMLBench, a benchmark for reconstructing documents from images.",
+      "I welcome research collaborations and internship opportunities with academic labs and industry teams."
+    ],
+    "cv": "assets/Linhan_Pang_CV_web.pdf"
   },
   "academicPerformance": [
     {
       "title": "Core Course Average",
-      "value": "89.26 / 100"
+      "value": "89.26",
+      "scale": "100"
     },
     {
       "title": "GPA",
-      "value": "3.82 / 4.30"
+      "value": "3.82",
+      "scale": "4.30"
+    },
+    {
+      "title": "Courses with A or A+",
+      "value": "17"
+    }
+  ],
+  "venues": {
+    "JISA": "Journal of Information Security and Applications",
+    "ICLR": "International Conference on Learning Representations",
+    "IJICS": "International Journal of Information and Computer Security"
+  },
+  "publications": [
+    {
+      "venue": "JISA",
+      "year": 2026,
+      "ccf": "C",
+      "status": "Accepted",
+      "title": "Auditable Feature-Importance Allocation for Low-False-Positive NetFlow Anomaly Detection",
+      "authors": [
+        "Linhan Pang"
+      ],
+      "links": [
+        {
+          "label": "Data & code",
+          "href": "https://data.mendeley.com/datasets/cnv4m8g6nj/1"
+        }
+      ],
+      "submitted": "2026-09-04",
+      "pdf": {
+        "href": "assets/papers/pang-jisa-2026.pdf"
+      },
+      "repository": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/manuscript_jisa_r1",
+        "private": true
+      }
+    },
+    {
+      "venue": "ICLR",
+      "year": 2027,
+      "ccf": "A",
+      "status": "Under Review",
+      "submitted": "2026-09-26",
+      "title": "AmbiHTMLBench: A Benchmark for HTML-based Visually Rich Document parsing",
+      "authors": [
+        "Boyu Niu",
+        "Yingjie Xiong",
+        "Shurui Li",
+        "Linhan Pang",
+        "Yuntong Zhang",
+        "Han Wang",
+        "Hao Wu",
+        "Kai Zuo",
+        "Xu Tang",
+        "Xuanhe Zhou",
+        "Fan Wu"
+      ],
+      "pdf": {
+        "href": "https://arxiv.org/pdf/2611.06449",
+        "label": "arXiv PDF"
+      },
+      "repository": {
+        "href": "https://github.com/theseus-labs-rsi/AmbiHTMLBench"
+      },
+      "links": [
+        {
+          "label": "Project site",
+          "href": "https://ambihtmlbench.tech/"
+        }
+      ]
+    },
+    {
+      "venue": "IJICS",
+      "year": 2026,
+      "ccf": "C",
+      "status": "Under Review",
+      "title": "Normal reference populations and review budgets in low false-alarm intrusion detection",
+      "authors": [
+        "Linhan Pang"
+      ],
+      "submitted": "2026-10-06",
+      "pdf": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/research_expansion/paper_completion_20261006/submission/final_receipt_20261006/uploaded_manuscript.pdf",
+        "private": true
+      },
+      "repository": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/research_expansion",
+        "private": true
+      }
+    },
+    {
+      "venue": "IJICS",
+      "year": 2026,
+      "ccf": "C",
+      "status": "Submitted",
+      "title": "Certifying incident coverage comparisons for fixed alert review lists",
+      "authors": [
+        "Linhan Pang"
+      ],
+      "submitted": "2026-11-26",
+      "pdf": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/phase3_alert_replay/ijics_final_review/article.pdf",
+        "private": true
+      },
+      "repository": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase3_alert_replay",
+        "private": true
+      }
+    },
+    {
+      "venue": "IJICS",
+      "year": 2026,
+      "ccf": "C",
+      "status": "Submitted",
+      "title": "Certifying Evidence Recoverability under Dual Budgets in Provenance Investigation",
+      "authors": [
+        "Linhan Pang"
+      ],
+      "submitted": "2026-11-28",
+      "pdf": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/phase4_provenance_investigation/m10/Manuscript.pdf",
+        "private": true
+      },
+      "repository": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase4_provenance_investigation",
+        "private": true
+      }
+    }
+  ],
+  "projects": [
+    {
+      "group": "Research",
+      "items": [
+        {
+          "title": "Bimanual Manipulation on a Real Robot",
+          "period": "Oct 19 – Nov 6, 2026",
+          "context": "Machine Vision and Intelligence Group (MVIG) · Prof. Cewu Lu",
+          "description": "I independently designed a task in which two arms place plastic eggs on a plate one at a time. I collected demonstrations, trained four policies and deployed them on an I²RT robot. ACT, Diffusion Policy (DP), π₀ and π₀.₅ each completed the task.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/mvig-dual-egg-personal-2026",
+            "private": true
+          },
+          "links": [
+            {
+              "label": "Team repository",
+              "href": "https://github.com/lhpang-stack/mvig-robot-practice-2026",
+              "private": true
+            }
+          ]
+        },
+        {
+          "title": "Simulating Contact in Delicate Manipulation",
+          "period": "Fall 2026",
+          "context": "SJTU · Participation in Research Program (PRP)",
+          "description": "I helped develop a CPU simulator for contact and deformation. We tested how force feedback and damage penalties affected the way simulated robots handled thin sheets, eggs and wine glasses.",
+          "repository": {
+            "href": "https://github.com/lwkobe/Taccel_PRP",
+            "private": true
+          }
+        },
+        {
+          "title": "Network Anomaly Detection and Alert Review",
+          "period": "2026",
+          "context": "Goertek Scholars Program",
+          "description": "I studied how to assign feature importance in a network traffic detector and how to compare alerts when analysts can review only a limited number. This work led to four papers on detection, incident coverage and evidence recovery.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection",
+            "private": true
+          },
+          "links": [
+            {
+              "label": "Data & code",
+              "href": "https://data.mendeley.com/datasets/cnv4m8g6nj/1"
+            }
+          ]
+        },
+        {
+          "title": "AmbiHTMLBench",
+          "period": "Apr – Sep 2026",
+          "context": "Document understanding · Assistant Professor Xuanhe Zhou",
+          "description": "I collected and checked document images, helped design the evaluation software and implemented a pipeline to assess how closely reconstructed HTML matches the original page.",
+          "repository": {
+            "href": "https://github.com/theseus-labs-rsi/AmbiHTMLBench"
+          },
+          "links": [
+            {
+              "label": "Website source",
+              "href": "https://github.com/lhpang-stack/ambihtmlbench-pages"
+            }
+          ]
+        },
+        {
+          "title": "Summer Research Placement",
+          "period": "Jul 2026",
+          "context": "Autonomous driving and automation · Prof. Hongzi Zhu",
+          "description": "I worked on vehicle localization, path planning and control. I integrated the algorithms into a test system and documented their behavior in simulation.",
+          "repository": {
+            "label": "Project notes on GitHub",
+            "href": "https://github.com/lhpang-stack/lhpang-stack.github.io/tree/main/projects/autonomous-driving"
+          }
+        }
+      ]
+    },
+    {
+      "group": "Coursework",
+      "items": [
+        {
+          "title": "Dual-Arm Block Stacking",
+          "period": "Fall 2026",
+          "context": "CS3316 · Reinforcement Learning",
+          "description": "I trained a vision policy on demonstrations and tested whether online reinforcement learning improved it. In paired simulations, the original and updated policies each stacked four blocks in 10 of 12 trials.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/dual-arm-block-stacking",
+            "private": true
+          },
+          "links": [
+            {
+              "label": "Course archive",
+              "href": "https://github.com/lhpang-stack/sjtu-cs3316-rl/tree/main/project/dual-arm-block-stacking",
+              "private": true
+            }
+          ]
+        },
+        {
+          "title": "World Models for Humanoid Control",
+          "period": "Fall 2026",
+          "context": "CS3316 · Reinforcement Learning",
+          "description": "I evaluated differentiable world models for motion tracking and box carrying in simulation, using the Unitree G1 and H1 humanoids.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-cs3316-rl/tree/main/assignments/02-world-models",
+            "private": true
+          }
+        },
+        {
+          "title": "Planning and Policy Gradients",
+          "period": "Fall 2026",
+          "context": "CS3316 · Reinforcement Learning",
+          "description": "I compared dynamic programming with fitted value iteration on FrozenLake and tested Monte Carlo policy gradients with discrete and continuous actions in LunarLander.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-cs3316-rl/tree/main/assignments/01-planning-policy-gradient",
+            "private": true
+          }
+        },
+        {
+          "title": "Campus Mapping and GeoLLM",
+          "period": "Fall 2026",
+          "context": "EE0503 · Engineering Practice and Technological Innovation II",
+          "description": "I worked on a campus map in QGIS, a RoadRunner simulation of the campus and a local language model interface for geographic queries.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/03-gis",
+            "private": true
+          }
+        },
+        {
+          "title": "Autonomous Driving and Aerial Tracking",
+          "period": "Fall 2026",
+          "context": "EE0503 · Engineering Practice and Technological Innovation II",
+          "description": "I implemented vehicle following and vision-based lane changes in ROS. In Gazebo, I tested drone tracking and used DualLQR to study how to grasp a moving object.",
+          "repository": {
+            "label": "Driving repository",
+            "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/01-autonomous-driving",
+            "private": true
+          },
+          "links": [
+            {
+              "label": "UAV experiments",
+              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/02-uav",
+              "private": true
+            }
+          ]
+        },
+        {
+          "title": "MIPS Processors on an FPGA",
+          "period": "Fall 2026",
+          "context": "CS2306 · Computer Architecture",
+          "description": "I implemented single-cycle and five-stage pipelined MIPS processors, then used simulation waveforms and hardware tests to check instruction execution and pipeline hazards.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/CS2306",
+            "private": true
+          }
+        },
+        {
+          "title": "Embedded Systems and a Digital Scale",
+          "period": "Fall 2026",
+          "context": "EE1503 · Engineering Practice and Technological Innovation I",
+          "description": "I designed an ESP32 control board and wrote firmware for an MSP430-based scale with calibration, tare and unit conversion.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026",
+            "private": true
+          }
+        },
+        {
+          "title": "Schedule Management System",
+          "period": "Jul 2026",
+          "context": "Computer Programming Practice · Final project",
+          "description": "I independently developed a scheduling application in Python and C++ on Linux. I earned 97/100 in the course and ranked first among 86 students.",
+          "repository": {
+            "label": "Project notes on GitHub",
+            "href": "https://github.com/lhpang-stack/lhpang-stack.github.io/tree/main/projects/schedule-management"
+          }
+        }
+      ]
+    },
+    {
+      "group": "Software",
+      "items": [
+        {
+          "title": "SJTU Course Watch",
+          "period": "Sep 2026",
+          "context": "Personal software project",
+          "description": "I built a desktop app for macOS and Windows that alerts students when a place opens in a class. Students complete enrollment through the university portal.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-course-watch",
+            "private": true
+          }
+        }
+      ]
+    }
+  ],
+  "researchInterests": [
+    {
+      "title": "Machine Learning",
+      "description": "How can a detector catch rare events without overwhelming people with false alarms? I study how feature weighting, calibration data and the choice of evaluation metrics affect that trade-off."
+    },
+    {
+      "title": "Reinforcement Learning",
+      "description": "I’m interested in how robots can improve on demonstrations through interaction. In dual-arm manipulation, I want to understand when feedback helps a policy recover from a missed grasp or a small placement error."
+    },
+    {
+      "title": "Large Language Models",
+      "description": "I study how multimodal models preserve structure when converting a document image into HTML. A page can look convincing while a table cell is attached to the wrong header. I’m interested in evaluations that catch these errors."
     }
   ]
 }
