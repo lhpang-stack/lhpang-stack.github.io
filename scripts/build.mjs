@@ -43,16 +43,18 @@ function resource(link, label, title, fallback) {
   const type = link.icon || fallback || "external";
   const restricted = link.private ? " (requires repository access)" : "";
   const accessible = escapeHtml(`${text} — ${title}${restricted}`);
-  return `<a href="${href(link.href)}" class="resource ${type}-link" ${external} aria-label="${accessible}" title="${accessible}">${icon(type)}${escapeHtml(text)}${link.private ? icon("lock") : ""}</a>`;
+  const expiry = link.expires ? ` hidden data-expires="${escapeHtml(link.expires)}"` : "";
+  return `<a href="${href(link.href)}" class="resource ${type}-link" ${external}${expiry} aria-label="${accessible}" title="${accessible}">${icon(type)}${escapeHtml(text)}${link.private ? icon("lock") : ""}</a>`;
 }
 
 function resources(item, paper = false) {
-  if (!/^https:\/\/github\.com\/[^/]+\/[^/]+/.test(item.repository?.href)) {
+  if (!item.doi && !/^https:\/\/github\.com\/[^/]+\/[^/]+/.test(item.repository?.href)) {
     throw new Error(`Missing GitHub repository for ${item.title}`);
   }
   const parts = [];
+  if (item.doi) parts.push(resource({href: "https://doi.org/" + item.doi}, "Paper", item.title, "book"));
   if (paper) parts.push(resource(item.pdf, "PDF", item.title, "pdf"));
-  parts.push(resource(item.repository, "GitHub", item.title, "github"));
+  if (item.repository) parts.push(resource(item.repository, "GitHub", item.title, "github"));
   for (const link of item.links || []) parts.push(resource(link, link.label, item.title));
   return `<div class="resources">${parts.join("")}</div>`;
 }
@@ -86,19 +88,21 @@ function publication(item) {
       ? `<strong>${escapeHtml(author)}</strong>` : escapeHtml(author);
     return `<span>${label}${index < authors.length - 1 ? "," : ""}</span>`;
   }).join(" ");
-  const date = submitted ? new Date(submitted).toLocaleDateString("en-US", {
+  const when = item.confirmed || submitted;
+  const date = when ? new Date(when).toLocaleDateString("en-US", {
     timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
   }) : "";
-  const state = ["Accepted", "Published"].includes(status) ? "confirmed" : status === "Under Review" ? "review" : "pending";
+  const state = ["Accepted", "Published", "Published online"].includes(status) ? "confirmed" : status === "Under Review" ? "review" : "pending";
   return `<article class="paper" id="${item.id}">
     <div class="meta">
       <b class="venue">${escapeHtml(venue)} ${year}<span class="rank">CCF-${ccf}</span></b>
       <span class="status ${state}">${escapeHtml(status)}</span>
-      ${date ? `<time datetime="${escapeHtml(submitted)}">${icon("calendar")}Submitted ${date}</time>` : ""}
+      ${date ? `<time datetime="${escapeHtml(when)}">${icon("calendar")}${item.confirmed ? "Online status confirmed" : "Submitted"} ${date}</time>` : ""}
     </div>
     <h3>${escapeHtml(title)}${permalink(item)}</h3>
     <p class="authors">${names}${authors.length === 1 ? '<span class="sole">(sole author)</span>' : ""}</p>
-    <p class="outlet">${escapeHtml(venues[venue])}</p>
+    <p class="outlet">${escapeHtml(venues[venue])}${item.doi ? `, <strong>${escapeHtml(item.volume)}</strong> (${escapeHtml(item.month)} ${year}), Article ${escapeHtml(item.article)}` : ""}</p>
+    ${item.doi ? '<a class="related" href="#alert-review">Goertek Scholars Program, Phase 1</a>' : ""}
     ${resources(item, true)}
   </article>`;
 }
@@ -124,6 +128,8 @@ function project(item, course = false) {
     ${item.stages ? `<dl class="stages">${item.stages.map(([phase, summary]) =>
       `<div><dt>${escapeHtml(phase)}</dt><dd>${escapeHtml(summary)}</dd></div>`).join("")}</dl>` :
     `<p class="result">${icon("flag")}<span>${escapeHtml(item.result).replaceAll("π₀.₅", "π<sub>0.5</sub>").replaceAll("π₀", "π<sub>0</sub>")}</span></p>`}
+    ${item.phaseOne ? `<div class="findings"><a href="#${item.phaseOne}">Phase 1 paper in JISA ${icon("return")}</a>
+      ${item.findings.map(text => `<p>${escapeHtml(text)}</p>`).join("")}</div>` : ""}
     ${resources(item)}
   </article>`;
 }

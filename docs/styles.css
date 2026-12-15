@@ -254,6 +254,10 @@ section + section { margin-top: 36px; }
 .advisor { display: flex; align-items: center; gap: 7px; }
 .project .description { margin: 15px 0 9px; text-wrap: pretty; }
 .result { display: flex; align-items: baseline; gap: 9px; font-size: 19px; color: var(--teal); font-weight: bold; line-height: 1.4; text-wrap: pretty; }
+a.related, .findings a { color: var(--blue); font-weight: bold; }
+a.related:hover, .findings a:hover { text-decoration: underline; }
+.findings { margin-top: 16px; padding: 15px 20px; background: #f2f6fa; border-left: 3px solid var(--blue); }
+.findings p { margin-top: 8px; font-size: 19px; }
 .stages { margin-top: 16px; }
 .stages div { display: grid; grid-template-columns: 126px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid #dce5ec; font-size: 19px; }
 .stages dt { color: var(--teal); font-weight: bold; }

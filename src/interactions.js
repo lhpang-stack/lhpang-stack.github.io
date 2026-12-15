@@ -1,5 +1,14 @@
 // Native hash links, project lists and contact links remain usable without this script.
 (() => {
+  for (const link of document.querySelectorAll("[data-expires]")) {
+    const deadline = Date.parse(link.dataset.expires + "T00:00:00+08:00");
+    function checkExpiry() {
+      const remaining = deadline - Date.now();
+      link.hidden = !(remaining > 0);
+      if (!link.hidden) setTimeout(checkExpiry, Math.min(remaining, 86400000));
+    }
+    checkExpiry();
+  }
   const header = document.querySelector("header");
   const nav = header.querySelector("nav");
   const tabs = [header.querySelector(".brand"), ...nav.querySelectorAll("a")];

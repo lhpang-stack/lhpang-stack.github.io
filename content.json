@@ -57,6 +57,45 @@
   },
   "publications": [
     {
+      "venue": "JISA",
+      "year": 2027,
+      "ccf": "C",
+      "status": "Published online",
+      "title": "Auditable feature-importance allocation for low-false-positive NetFlow anomaly detection",
+      "authors": [
+        "Linhan Pang"
+      ],
+      "links": [
+        {
+          "label": "Data & Code",
+          "href": "https://doi.org/10.17632/cnv4m8g6nj.1",
+          "icon": "code"
+        },
+        {
+          "label": "BibTeX",
+          "href": "assets/papers/Pang2027NetFlow.bib",
+          "icon": "doc"
+        },
+        {
+          "label": "Free access before Feb 3, 2027",
+          "href": "https://authors.elsevier.com/a/1oHLA7tT2D1xTh",
+          "icon": "book",
+          "expires": "2027-02-03"
+        }
+      ],
+      "submitted": "2026-09-04",
+      "pdf": {
+        "href": "assets/papers/pang-jisa-2026.pdf",
+        "label": "Author PDF"
+      },
+      "id": "netflow",
+      "doi": "10.1016/j.jisa.2026.104752",
+      "volume": "105",
+      "article": "104752",
+      "month": "March",
+      "confirmed": "2026-12-15"
+    },
+    {
       "venue": "IJICS",
       "year": 2026,
       "ccf": "C",
@@ -151,32 +190,6 @@
         }
       ],
       "id": "ambihtmlbench"
-    },
-    {
-      "venue": "JISA",
-      "year": 2026,
-      "ccf": "C",
-      "status": "Accepted",
-      "title": "Auditable Feature-Importance Allocation for Low-False-Positive NetFlow Anomaly Detection",
-      "authors": [
-        "Linhan Pang"
-      ],
-      "links": [
-        {
-          "label": "Data & code",
-          "href": "https://data.mendeley.com/datasets/cnv4m8g6nj/1",
-          "icon": "code"
-        }
-      ],
-      "submitted": "2026-09-04",
-      "pdf": {
-        "href": "assets/papers/pang-jisa-2026.pdf"
-      },
-      "repository": {
-        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/manuscript_jisa_r1",
-        "private": true
-      },
-      "id": "netflow"
     }
   ],
   "projects": [
@@ -254,7 +267,7 @@
         {
           "title": "Goertek Scholars Program",
           "period": "May 2026 – Present",
-          "description": "I lead and carry out all eight phases of this network security project. My research examines how to detect intrusions with few false alarms and how to prioritize investigations when analysts have limited time.",
+          "description": "I lead and carry out all eight phases of the Goertek Scholars Program project at the School of Computer Science, Shanghai Jiao Tong University. I study how to detect network intrusions with few false alarms and how to prioritize investigations when review time is limited.",
           "repository": {
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection",
             "private": true
@@ -265,8 +278,12 @@
           "id": "alert-review",
           "stages": [
             [
-              "Phases 1–4",
-              "I submitted four sole-authored papers to CCF-C journals. JISA accepted one of them."
+              "Phase 1",
+              "My sole-authored study on NetFlow anomaly detection is now online in JISA."
+            ],
+            [
+              "Phases 2–4",
+              "I submitted three further sole-authored papers to CCF-C journals on reference traffic, incident coverage, and evidence recovery."
             ],
             [
               "Phases 5–6",
@@ -276,6 +293,11 @@
               "Phases 7–8",
               "I plan to develop two further papers for CCF-B venues."
             ]
+          ],
+          "phaseOne": "netflow",
+          "findings": [
+            "Setting a minimum weight for each encoded column inflated the importance of high-dimensional features. Across four public NetFlow benchmarks, the median of the largest group-weight inflation factor ranged from 18× to 101×. I developed GC-FIW to conserve each feature group’s total weight and examined how feature selection, input overlap, and data splits affected detection.",
+            "With thresholds calibrated to a 1% false-positive rate, GC-FIW improved macro-averaged recall across attack families over standard reconstruction. Recall rose from 62.18% to 74.42% on CSE-CIC-IDS2018 and from 37.94% to 41.62% on ToN-IoT. These tests used new source signatures from known attack families."
           ]
         },
         {

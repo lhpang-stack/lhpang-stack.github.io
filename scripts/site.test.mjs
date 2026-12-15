@@ -69,6 +69,10 @@ test("Every publication has a venue, a PDF and one highlighted author", () => {
 test("Projects and papers link to repositories, with restricted links identified", () => {
   assert.equal((html.match(/<article class="project" id="[^"]+">/g) || []).length, projects.length);
   for (const item of [...projects, ...data.publications]) {
+    if (item.doi) {
+      assert.ok(html.includes('href="https://doi.org/' + item.doi + '"'));
+      continue;
+    }
     assert.match(item.repository.href, /^https:\/\/github\.com\/[^/]+\/[^/]+/);
     const link = html.split('href="' + item.repository.href + '"')[1]?.split("</a>")[0];
     assert.ok(link, item.title);
@@ -118,4 +122,13 @@ test("Cards show domain, attribution, date, result and the right icon for each a
   for (const [, key] of html.matchAll(/<use href="#([^"]+)"/g)) {
     assert.ok(html.includes('id="' + key + '"'), key);
   }
+});
+
+test("The published NetFlow article has one citation and public resources", async () => {
+  const doi = "10.1016/j.jisa.2026.104752";
+  assert.equal(data.publications.filter(p => p.doi === doi).length, 1);
+  const body = html.split('id="netflow">')[1].split("</article>")[0];
+  for (const text of ["Published online", "March 2027", "Article 104752", "105", "10.17632/cnv4m8g6nj.1", "BibTeX", "2027-02-03"]) assert.ok(body.includes(text));
+  assert.doesNotMatch(body, /icon lock|Accepted/);
+  assert.ok((await readFile("docs/assets/papers/Pang2027NetFlow.bib","utf8")).includes(doi));
 });
