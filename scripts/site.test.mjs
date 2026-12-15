@@ -46,7 +46,7 @@ test("The profile, single P and links between sections are consistent", async ()
     new Set(data.publications.filter(p => p.ccf === "C").map(p => p.id)));
 });
 
-test("Every publication has a venue, a PDF and one highlighted author", () => {
+test("Every publication has a venue, a manuscript and one highlighted author", () => {
   const papers = [...html.matchAll(/<article class="paper" id="[^"]+">(.+?)<\/article>/gs)];
   assert.equal(papers.length, data.publications.length);
   for (const [i, [, body]] of papers.entries()) {
@@ -55,6 +55,11 @@ test("Every publication has a venue, a PDF and one highlighted author", () => {
     assert.ok(body.includes("CCF-" + item.ccf));
     assert.ok(body.includes(item.status));
     assert.equal(body.split("<strong>" + data.profile.name + "</strong>").length, 2);
+    if (item.source) {
+      assert.ok(item.source.private && body.includes(item.source.href) && body.includes("Manuscript source"));
+      assert.doesNotMatch(body, /class="resource pdf-link"/);
+      continue;
+    }
     const pdf = body.match(/<a href="([^"]+)" class="resource pdf-link"[^>]*>(.*?)<\/a>/s);
     assert.ok(pdf, item.title);
     assert.equal(pdf[1], item.pdf.href.startsWith("assets/") ? "./" + item.pdf.href : item.pdf.href);

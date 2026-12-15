@@ -260,6 +260,8 @@ a.related:hover, .findings a:hover { text-decoration: underline; }
 .findings p { margin-top: 8px; font-size: 19px; }
 .stages { margin-top: 16px; }
 .stages div { display: grid; grid-template-columns: 126px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid #dce5ec; font-size: 19px; }
+.stages a { color: var(--blue); font-weight: bold; }
+.stages a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .stages dt { color: var(--teal); font-weight: bold; }
 .result sub { font-size: .72em; line-height: 0; }
 .result .icon { position: relative; top: 3px; width: 18px; height: 18px; }

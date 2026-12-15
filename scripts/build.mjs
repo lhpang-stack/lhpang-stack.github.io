@@ -53,7 +53,7 @@ function resources(item, paper = false) {
   }
   const parts = [];
   if (item.doi) parts.push(resource({href: "https://doi.org/" + item.doi}, "Paper", item.title, "book"));
-  if (paper) parts.push(resource(item.pdf, "PDF", item.title, "pdf"));
+  if (paper) parts.push(resource(item.pdf || item.source, "PDF", item.title, "pdf"));
   if (item.repository) parts.push(resource(item.repository, "GitHub", item.title, "github"));
   for (const link of item.links || []) parts.push(resource(link, link.label, item.title));
   return `<div class="resources">${parts.join("")}</div>`;
@@ -80,7 +80,7 @@ function related(item) {
 function publication(item) {
   const { title, authors, venue, year, ccf, status, submitted } = item;
   if (!title || !authors.includes(profile.name) || !venues[venue] || !Number.isInteger(year)
-      || !["A", "B", "C"].includes(ccf) || !status || !item.pdf?.href) {
+      || !["A", "B", "C"].includes(ccf) || !status || !(item.pdf || item.source)?.href) {
     throw new Error(`Incomplete publication: ${title}`);
   }
   const names = authors.map((author, index) => {
@@ -102,9 +102,15 @@ function publication(item) {
     <h3>${escapeHtml(title)}${permalink(item)}</h3>
     <p class="authors">${names}${authors.length === 1 ? '<span class="sole">(sole author)</span>' : ""}</p>
     <p class="outlet">${escapeHtml(venues[venue])}${item.doi ? `, <strong>${escapeHtml(item.volume)}</strong> (${escapeHtml(item.month)} ${year}), Article ${escapeHtml(item.article)}` : ""}</p>
-    ${item.doi ? '<a class="related" href="#alert-review">Goertek Scholars Program, Phase 1</a>' : ""}
+    ${item.phase ? `<a class="related" href="#alert-review">Goertek Scholars Program, Phase ${item.phase}</a>` : ""}
     ${resources(item, true)}
   </article>`;
+}
+
+function stage([label, summary]) {
+  const paper = data.publications.find(p => p.phase && label === "Phase " + p.phase);
+  const detail = paper ? `<a href="#${paper.id}">${escapeHtml(summary)}</a> (${escapeHtml(paper.venue)}, ${escapeHtml(paper.status)})` : escapeHtml(summary);
+  return `<div><dt>${escapeHtml(label)}</dt><dd>${detail}</dd></div>`;
 }
 
 function project(item, course = false) {
@@ -125,8 +131,7 @@ function project(item, course = false) {
     ${!course && item.context ? `<p class="context">${escapeHtml(item.context)}</p>` : ""}
     ${item.advisor ? `<p class="advisor">${icon("cap")}<span>Advised by <strong>${escapeHtml(item.advisor)}</strong></span></p>` : ""}
     <p class="description">${escapeHtml(item.description)}</p>
-    ${item.stages ? `<dl class="stages">${item.stages.map(([phase, summary]) =>
-      `<div><dt>${escapeHtml(phase)}</dt><dd>${escapeHtml(summary)}</dd></div>`).join("")}</dl>` :
+    ${item.stages ? `<dl class="stages">${item.stages.map(stage).join("")}</dl>` :
     `<p class="result">${icon("flag")}<span>${escapeHtml(item.result).replaceAll("π₀.₅", "π<sub>0.5</sub>").replaceAll("π₀", "π<sub>0</sub>")}</span></p>`}
     ${item.phaseOne ? `<div class="findings"><a href="#${item.phaseOne}">Phase 1 paper in JISA ${icon("return")}</a>
       ${item.findings.map(text => `<p>${escapeHtml(text)}</p>`).join("")}</div>` : ""}

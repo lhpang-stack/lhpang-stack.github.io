@@ -53,7 +53,9 @@
   "venues": {
     "JISA": "Journal of Information Security and Applications",
     "ICLR": "International Conference on Learning Representations",
-    "IJICS": "International Journal of Information and Computer Security"
+    "IJICS": "International Journal of Information and Computer Security",
+    "MLJ": "Machine Learning",
+    "JCS": "Journal of Computer Security"
   },
   "publications": [
     {
@@ -93,7 +95,52 @@
       "volume": "105",
       "article": "104752",
       "month": "March",
-      "confirmed": "2026-12-15"
+      "confirmed": "2026-12-15",
+      "phase": 1
+    },
+    {
+      "venue": "JCS",
+      "year": 2026,
+      "ccf": "B",
+      "status": "Awaiting Admin Processing",
+      "title": "When Does One Extra Bit Improve a Software Rebuild Audit?",
+      "authors": [
+        "Linhan Pang"
+      ],
+      "submitted": "2026-12-15",
+      "repository": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase6_risk_audit",
+        "private": true
+      },
+      "id": "rebuild-audit",
+      "phase": 6,
+      "pdf": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/docs/submission_status/2026-12-15-JCS/review/article.pdf",
+        "private": true
+      }
+    },
+    {
+      "venue": "MLJ",
+      "year": 2026,
+      "ccf": "B",
+      "status": "Technical Check in Progress",
+      "title": "How many batch counts suffice to rank predictions for review?",
+      "authors": [
+        "Linhan Pang"
+      ],
+      "submitted": "2026-12-15",
+      "repository": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase5_robust_review",
+        "private": true
+      },
+      "id": "batch-counts",
+      "phase": 5,
+      "source": {
+        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/docs/submission_status/2026-12-15-MLJ/MLJ-source.zip",
+        "private": true,
+        "label": "Manuscript source",
+        "icon": "archive"
+      }
     },
     {
       "venue": "IJICS",
@@ -113,7 +160,8 @@
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase4_provenance_investigation",
         "private": true
       },
-      "id": "evidence-recovery"
+      "id": "evidence-recovery",
+      "phase": 4
     },
     {
       "venue": "IJICS",
@@ -133,7 +181,8 @@
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase3_alert_replay",
         "private": true
       },
-      "id": "incident-coverage"
+      "id": "incident-coverage",
+      "phase": 3
     },
     {
       "venue": "IJICS",
@@ -153,7 +202,8 @@
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/research_expansion",
         "private": true
       },
-      "id": "reference-populations"
+      "id": "reference-populations",
+      "phase": 2
     },
     {
       "venue": "ICLR",
@@ -267,7 +317,7 @@
         {
           "title": "Goertek Scholars Program",
           "period": "May 2026 – Present",
-          "description": "I lead and carry out all eight phases of the Goertek Scholars Program project at the School of Computer Science, Shanghai Jiao Tong University. I study how to detect network intrusions with few false alarms and how to prioritize investigations when review time is limited.",
+          "description": "I lead this eight-phase project at the School of Computer Science, Shanghai Jiao Tong University. I am the sole author of all six papers to date. One has been published online and five are under consideration, including two submitted to CCF-B journals.",
           "repository": {
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection",
             "private": true
@@ -278,20 +328,32 @@
           "id": "alert-review",
           "stages": [
             [
+              "Phase 6",
+              "Software rebuild audits"
+            ],
+            [
+              "Phase 5",
+              "Ranking predictions for review"
+            ],
+            [
+              "Phase 4",
+              "Evidence recovery in provenance investigations"
+            ],
+            [
+              "Phase 3",
+              "Incident coverage in alert review"
+            ],
+            [
+              "Phase 2",
+              "Reference traffic and review budgets"
+            ],
+            [
               "Phase 1",
-              "My sole-authored study on NetFlow anomaly detection is now online in JISA."
-            ],
-            [
-              "Phases 2–4",
-              "I submitted three further sole-authored papers to CCF-C journals on reference traffic, incident coverage, and evidence recovery."
-            ],
-            [
-              "Phases 5–6",
-              "I am writing two manuscripts for CCF-B venues."
+              "Feature weighting for NetFlow anomaly detection"
             ],
             [
               "Phases 7–8",
-              "I plan to develop two further papers for CCF-B venues."
+              "Two further studies are planned for CCF-B venues."
             ]
           ],
           "phaseOne": "netflow",
