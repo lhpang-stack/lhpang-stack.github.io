@@ -253,18 +253,10 @@ section + section { margin-top: 36px; }
 .credit strong, .advisor strong { color: var(--blue); }
 .advisor { display: flex; align-items: center; gap: 7px; }
 .project .description { margin: 15px 0 9px; text-wrap: pretty; }
-.result { display: flex; align-items: baseline; gap: 9px; font-size: 19px; color: var(--teal); font-weight: bold; line-height: 1.4; text-wrap: pretty; }
-a.related, .findings a { color: var(--blue); font-weight: bold; }
-a.related:hover, .findings a:hover { text-decoration: underline; }
-.findings { margin-top: 16px; padding: 15px 20px; background: #f2f6fa; border-left: 3px solid var(--blue); }
-.findings p { margin-top: 8px; font-size: 19px; }
-.stages { margin-top: 16px; }
-.stages div { display: grid; grid-template-columns: 126px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid #dce5ec; font-size: 19px; }
-.stages a { color: var(--blue); font-weight: bold; }
-.stages a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.stages dt { color: var(--teal); font-weight: bold; }
-.result sub { font-size: .72em; line-height: 0; }
-.result .icon { position: relative; top: 3px; width: 18px; height: 18px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 15px 0 0; list-style: none; }
+.tags li { font: 600 16px/1.4 var(--serif); color: #095953; background: #edf7f4; border-radius: 5px; padding: 4px 10px; }
+.tags li:hover { color: #063c39; background: #d6eee9; }
+.related .stack { transform: none; }
 .project .resources { border-top: 1px solid #dae2ec; padding-top: 15px; margin-top: 17px; gap: 10px; }
 .project .resource { padding: 6px 13px; min-height: 36px; }
 .interest { display: flex; gap: 19px; align-items: flex-start; padding: 10px 0 23px; }
@@ -349,11 +341,20 @@ a.related:hover, .findings a:hover { text-decoration: underline; }
   .back { animation: enter .24s var(--ease); }
   section.seen .section-head::after { animation: rule .65s var(--ease); }
   article.seen { animation: enter .42s var(--ease); }
+  .tags li { transition: transform .22s var(--ease), background .24s, color .24s; }
+  .tags li:hover { transform: translateY(-2px); }
+  :is(.paper,.project,.interest,.metrics) { position: relative; isolation: isolate; }
+  :is(.paper,.project,.interest,.metrics)::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    z-index: -1; opacity: 0; transition: opacity .32s;
+    background: radial-gradient(340px circle at var(--x,50%) var(--y,50%), #2873b518, transparent);
+  }
+  .metrics::before { background: radial-gradient(260px circle at var(--x,50%) var(--y,50%), #76c0ed40, transparent); }
+  :is(.paper,.project,.interest,.metrics):hover::before { opacity: 1; }
   .paper:hover, .project:hover, .interest:hover {
     transform: translateY(-2px);
-    background-image: radial-gradient(340px circle at var(--x, 50%) var(--y, 50%), #2873b510, transparent);
+
   }
-  .metrics:hover { background-image: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), #76c0ed30, transparent), linear-gradient(110deg, #0c2542, #143b60); }
   .interest { transition: transform .25s var(--ease); }
   .contacts a:hover, .related a:hover { transform: translateY(-2px); }
   .contacts a:hover .icon:first-child { transform: scale(1.12); }
@@ -377,6 +378,17 @@ a.related:hover, .findings a:hover { text-decoration: underline; }
   @keyframes enter { from { opacity: .35; transform: translateY(7px); } }
 
   @keyframes rule { from { transform: scaleX(.03); } }
+}
+.resource:is(:focus-visible,:active), .permalink:active, .copy:active { background: #dfecfa; border-color: #6d9cca; color: var(--blue); }
+nav a:active { color: white; background: #ffffff12; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(a,button):is(:hover,:focus-visible) .icon:is(.mail,.cap,.pdf,.book) { transform: translateY(-2px) rotate(-7deg); }
+  :is(a,button):is(:hover,:focus-visible) .icon:is(.github,.link,.orcid) { transform: rotate(9deg) scale(1.13); }
+  :is(a,button):is(:hover,:focus-visible) .icon:is(.return,.stack) { transform: translateY(-3px); }
+  :is(a,button):is(:hover,:focus-visible) .icon:is(.code,.brain,.archive) { transform: scale(1.16); }
+  .contacts a:hover .external { transform: translate(2px,-2px); }
+  .copy.copied .check { animation: confirm .34s var(--ease); }
+  @keyframes confirm { from { transform: scale(.45) rotate(-18deg); } 65% { transform: scale(1.2); } }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

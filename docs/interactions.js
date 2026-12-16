@@ -176,8 +176,8 @@
   document.addEventListener("pointerdown", event => {
     const link = event.target.closest("button, a");
     if (!link || reduced.matches || event.button !== 0) return;
-    link.animate?.([{opacity: .68, scale: .97}, {opacity: 1, scale: 1}],
-      {duration: 240, easing: "ease-out"});
+    link.animate?.([{opacity: .78, scale: .96}, {opacity: 1, scale: 1.015, offset: .65}, {opacity: 1, scale: 1}],
+      {duration: 300, easing: "cubic-bezier(.2,.75,.3,1)"});
   });
 
   // Use hardware feedback only after an explicit activation on supported devices.

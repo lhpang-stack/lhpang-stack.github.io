@@ -59,46 +59,6 @@
   },
   "publications": [
     {
-      "venue": "JISA",
-      "year": 2027,
-      "ccf": "C",
-      "status": "Published online",
-      "title": "Auditable feature-importance allocation for low-false-positive NetFlow anomaly detection",
-      "authors": [
-        "Linhan Pang"
-      ],
-      "links": [
-        {
-          "label": "Data & Code",
-          "href": "https://doi.org/10.17632/cnv4m8g6nj.1",
-          "icon": "code"
-        },
-        {
-          "label": "BibTeX",
-          "href": "assets/papers/Pang2027NetFlow.bib",
-          "icon": "doc"
-        },
-        {
-          "label": "Free access before Feb 3, 2027",
-          "href": "https://authors.elsevier.com/a/1oHLA7tT2D1xTh",
-          "icon": "book",
-          "expires": "2027-02-03"
-        }
-      ],
-      "submitted": "2026-09-04",
-      "pdf": {
-        "href": "assets/papers/pang-jisa-2026.pdf",
-        "label": "Author PDF"
-      },
-      "id": "netflow",
-      "doi": "10.1016/j.jisa.2026.104752",
-      "volume": "105",
-      "article": "104752",
-      "month": "March",
-      "confirmed": "2026-12-15",
-      "phase": 1
-    },
-    {
       "venue": "JCS",
       "year": 2026,
       "ccf": "B",
@@ -113,7 +73,6 @@
         "private": true
       },
       "id": "rebuild-audit",
-      "phase": 6,
       "pdf": {
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/docs/submission_status/2026-12-15-JCS/review/article.pdf",
         "private": true
@@ -134,7 +93,6 @@
         "private": true
       },
       "id": "batch-counts",
-      "phase": 5,
       "source": {
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/docs/submission_status/2026-12-15-MLJ/MLJ-source.zip",
         "private": true,
@@ -160,8 +118,7 @@
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase4_provenance_investigation",
         "private": true
       },
-      "id": "evidence-recovery",
-      "phase": 4
+      "id": "evidence-recovery"
     },
     {
       "venue": "IJICS",
@@ -181,8 +138,7 @@
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase3_alert_replay",
         "private": true
       },
-      "id": "incident-coverage",
-      "phase": 3
+      "id": "incident-coverage"
     },
     {
       "venue": "IJICS",
@@ -202,8 +158,7 @@
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/research_expansion",
         "private": true
       },
-      "id": "reference-populations",
-      "phase": 2
+      "id": "reference-populations"
     },
     {
       "venue": "ICLR",
@@ -240,16 +195,132 @@
         }
       ],
       "id": "ambihtmlbench"
+    },
+    {
+      "venue": "JISA",
+      "year": 2027,
+      "ccf": "C",
+      "status": "Published online",
+      "title": "Auditable feature-importance allocation for low-false-positive NetFlow anomaly detection",
+      "authors": [
+        "Linhan Pang"
+      ],
+      "links": [
+        {
+          "label": "Data & Code",
+          "href": "https://doi.org/10.17632/cnv4m8g6nj.1",
+          "icon": "code"
+        },
+        {
+          "label": "BibTeX",
+          "href": "assets/papers/Pang2027NetFlow.bib",
+          "icon": "doc"
+        },
+        {
+          "label": "Free access before Feb 3, 2027",
+          "href": "https://authors.elsevier.com/a/1oHLA7tT2D1xTh",
+          "icon": "book",
+          "expires": "2027-02-03"
+        }
+      ],
+      "submitted": "2026-09-04",
+      "pdf": {
+        "href": "assets/papers/pang-jisa-2026.pdf",
+        "label": "Author PDF"
+      },
+      "id": "netflow",
+      "doi": "10.1016/j.jisa.2026.104752",
+      "volume": "105",
+      "article": "104752",
+      "month": "March",
+      "confirmed": "2026-12-15"
     }
   ],
   "projects": [
     {
-      "group": "Research Programs",
+      "group": "Research Projects",
       "items": [
+        {
+          "id": "rebuild-audit-project",
+          "title": "Software Rebuild Audits",
+          "domain": "Software security",
+          "glyph": "shield",
+          "description": "I studied when one extra bit of information helps an auditor detect inconsistent software rebuilds. I evaluated the conditions for a gain in statistical power using historical Debian builds.",
+          "tags": [
+            "Software supply chains",
+            "Reproducible builds",
+            "Statistical power",
+            "Debian"
+          ],
+          "paper": "rebuild-audit",
+          "role": "Solo project",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase6_risk_audit",
+            "private": true
+          },
+          "period": "Submitted Dec 15, 2026"
+        },
+        {
+          "id": "batch-counts-project",
+          "title": "Ranking Predictions for Review",
+          "domain": "Machine learning",
+          "glyph": "chart",
+          "description": "I studied how many aggregate counts a reviewer needs to rank predictions across batches and when those counts leave the ordering uncertain.",
+          "tags": [
+            "Learning to rank",
+            "Aggregate statistics",
+            "Uncertainty analysis"
+          ],
+          "paper": "batch-counts",
+          "role": "Solo project",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase5_robust_review",
+            "private": true
+          },
+          "period": "Submitted Dec 15, 2026"
+        },
+        {
+          "id": "evidence-recovery-project",
+          "title": "Evidence Recovery Under Dual Budgets",
+          "domain": "Digital forensics",
+          "glyph": "network",
+          "description": "I studied which pieces of evidence an investigator can recover from provenance records when two separate resource limits constrain the search.",
+          "tags": [
+            "Provenance analysis",
+            "Digital forensics",
+            "Constrained search"
+          ],
+          "paper": "evidence-recovery",
+          "role": "Solo project",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase4_provenance_investigation",
+            "private": true
+          },
+          "period": "Submitted Nov 28, 2026"
+        },
+        {
+          "id": "incident-coverage-project",
+          "title": "Incident Coverage in Alert Review",
+          "domain": "Network security",
+          "glyph": "shield",
+          "description": "I developed a way to compare fixed lists of security alerts and determine when one list covers more distinct incidents than another.",
+          "tags": [
+            "Alert triage",
+            "Incident coverage",
+            "Comparative evaluation"
+          ],
+          "paper": "incident-coverage",
+          "role": "Solo project",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase3_alert_replay",
+            "private": true
+          },
+          "period": "Submitted Nov 26, 2026"
+        },
         {
           "title": "Bimanual Imitation Learning",
           "period": "Oct 19 – Nov 6, 2026",
-          "description": "I designed a task in which two robot arms take turns placing plastic eggs on a plate. I collected 450 demonstrations, trained four policies, and deployed each one on I²RT hardware.",
+          "description": "I designed a task in which two robot arms take turns placing plastic eggs on a plate. I collected 450 demonstrations, trained four policies, and deployed each one on I²RT hardware. All four policies completed the task on the robot.",
           "repository": {
             "href": "https://github.com/lhpang-stack/mvig-dual-egg-personal-2026",
             "private": true
@@ -271,14 +342,40 @@
           "domain": "Robot learning",
           "glyph": "bot",
           "role": "Solo project",
-          "result": "ACT, Diffusion Policy, π₀, and π₀.₅ each completed the task on the robot.",
           "id": "mvig",
-          "advisor": "Professor Cewu Lu"
+          "advisor": "Professor Cewu Lu",
+          "tags": [
+            "Imitation learning",
+            "ACT",
+            "Diffusion Policy",
+            "π₀",
+            "π₀.₅",
+            "Robot deployment"
+          ]
+        },
+        {
+          "id": "reference-populations-project",
+          "title": "Reference Traffic and Review Budgets",
+          "domain": "Intrusion detection",
+          "glyph": "network",
+          "description": "I examined how the choice of normal traffic affects intrusion detection at low false alarm rates and how much an analyst can investigate within a fixed review budget.",
+          "tags": [
+            "Anomaly detection",
+            "Threshold calibration",
+            "Network traffic analysis"
+          ],
+          "paper": "reference-populations",
+          "role": "Solo project",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/research_expansion",
+            "private": true
+          },
+          "period": "Submitted Oct 6, 2026"
         },
         {
           "title": "Deformable Object Simulation",
           "period": "Sep 2026 – Present",
-          "description": "I am developing a CPU simulator to study how robots handle fragile objects. I varied the force feedback available to the controller and the penalty for damaging an object.",
+          "description": "I am developing a CPU simulator to study how robots handle fragile objects. I varied the force feedback available to the controller and the penalty for damaging an object. I compared four experimental conditions across three tasks involving thin sheets, eggs, and wine glasses.",
           "repository": {
             "href": "https://github.com/lwkobe/Taccel_PRP",
             "private": true
@@ -286,7 +383,6 @@
           "domain": "Physics simulation",
           "glyph": "box",
           "role": "Solo project",
-          "result": "I compared four experimental conditions across three tasks involving thin sheets, eggs, and wine glasses.",
           "links": [
             {
               "label": "Experiments",
@@ -296,70 +392,11 @@
             }
           ],
           "id": "contact-simulation",
-          "advisor": "Associate Professor Wei Li"
-        },
-        {
-          "title": "Vehicle Localization and Control",
-          "period": "Jul 2026 – Present",
-          "description": "I implemented vehicle localization, path planning, and motion control algorithms and integrated them into a single test system.",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/vehicle-motion-process",
-            "private": true
-          },
-          "domain": "Autonomous driving",
-          "glyph": "route",
-          "role": "Solo project",
-          "result": "I evaluated the integrated system in simulation and documented its behavior in technical reports.",
-          "id": "autonomous-driving",
-          "advisor": "Professor Hongzi Zhu",
-          "context": "SJTU Summer Research Program"
-        },
-        {
-          "title": "Goertek Scholars Program",
-          "period": "May 2026 – Present",
-          "description": "I lead this eight-phase project at the School of Computer Science, Shanghai Jiao Tong University. I am the sole author of all six papers to date. One has been published online and five are under consideration, including two submitted to CCF-B journals.",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection",
-            "private": true
-          },
-          "domain": "Network security",
-          "glyph": "network",
-          "role": "Project lead and sole researcher",
-          "id": "alert-review",
-          "stages": [
-            [
-              "Phase 6",
-              "Software rebuild audits"
-            ],
-            [
-              "Phase 5",
-              "Ranking predictions for review"
-            ],
-            [
-              "Phase 4",
-              "Evidence recovery in provenance investigations"
-            ],
-            [
-              "Phase 3",
-              "Incident coverage in alert review"
-            ],
-            [
-              "Phase 2",
-              "Reference traffic and review budgets"
-            ],
-            [
-              "Phase 1",
-              "Feature weighting for NetFlow anomaly detection"
-            ],
-            [
-              "Phases 7–8",
-              "Two further studies are planned for CCF-B venues."
-            ]
-          ],
-          "phaseOne": "netflow",
-          "findings": [
-            "Setting a minimum weight for each encoded column inflated the importance of high-dimensional features. Across four public NetFlow benchmarks, the median of the largest group-weight inflation factor ranged from 18× to 101×. I developed GC-FIW to conserve each feature group’s total weight and examined how feature selection, input overlap, and data splits affected detection.",
-            "With thresholds calibrated to a 1% false-positive rate, GC-FIW improved macro-averaged recall across attack families over standard reconstruction. Recall rose from 62.18% to 74.42% on CSE-CIC-IDS2018 and from 37.94% to 41.62% on ToN-IoT. These tests used new source signatures from known attack families."
+          "advisor": "Associate Professor Wei Li",
+          "tags": [
+            "Physics simulation",
+            "Contact mechanics",
+            "Force feedback"
           ]
         },
         {
@@ -389,9 +426,56 @@
           "domain": "Document understanding",
           "glyph": "scan",
           "role": "Co-author",
-          "result": "We released the benchmark and evaluation code. The paper is under review at ICLR 2027.",
           "id": "ambihtmlbench-project",
-          "advisor": "Assistant Professor Xuanhe Zhou"
+          "advisor": "Assistant Professor Xuanhe Zhou",
+          "paper": "ambihtmlbench",
+          "tags": [
+            "Document understanding",
+            "Benchmark design",
+            "HTML rendering",
+            "Visual evaluation"
+          ]
+        },
+        {
+          "id": "netflow-project",
+          "title": "Feature Weighting for NetFlow",
+          "domain": "Network security",
+          "glyph": "chart",
+          "description": "I developed GC-FIW to preserve the total weight of each feature group after encoding. Across four benchmarks, per-column weight floors inflated the largest group weights by a median factor of 18–101. At a calibrated 1% false-positive rate, macro recall across known attack families rose from 62.18% to 74.42% on CSE-CIC-IDS2018 and from 37.94% to 41.62% on ToN-IoT.",
+          "tags": [
+            "NetFlow",
+            "Feature weighting",
+            "GC-FIW",
+            "Reproducible evaluation"
+          ],
+          "paper": "netflow",
+          "role": "Solo project",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/manuscript_jisa_r1",
+            "private": true
+          },
+          "period": "Submitted Sep 4, 2026"
+        },
+        {
+          "title": "Vehicle Localization and Control",
+          "period": "Jul 2026 – Present",
+          "description": "I implemented vehicle localization, path planning, and motion control algorithms and integrated them into a single test system. I evaluated the integrated system in simulation and documented its behavior in technical reports.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/vehicle-motion-process",
+            "private": true
+          },
+          "domain": "Autonomous driving",
+          "glyph": "route",
+          "role": "Solo project",
+          "id": "autonomous-driving",
+          "advisor": "Professor Hongzi Zhu",
+          "context": "SJTU Summer Research Program",
+          "tags": [
+            "Vehicle localization",
+            "Path planning",
+            "Motion control",
+            "Simulation"
+          ]
         }
       ]
     },
@@ -401,7 +485,7 @@
         {
           "title": "Dual-Arm Block Stacking",
           "context": "Reinforcement Learning",
-          "description": "In October 2026, I trained a vision-based policy from demonstrations to stack four blocks with two robot arms. In paired simulations, I compared the original policy with one refined through online reinforcement learning.",
+          "description": "In October 2026, I trained a vision-based policy from demonstrations to stack four blocks with two robot arms. In paired simulations, I compared the original policy with one refined through online reinforcement learning. Both policies completed the four-block stack in 10 of 12 trials.",
           "repository": {
             "href": "https://github.com/lhpang-stack/dual-arm-block-stacking",
             "private": true
@@ -429,14 +513,19 @@
           "domain": "Robot learning",
           "glyph": "blocks",
           "role": "Solo project",
-          "result": "Both policies completed the four-block stack in 10 of 12 trials.",
           "id": "stacking",
-          "courseCode": "CS3316"
+          "courseCode": "CS3316",
+          "tags": [
+            "Robot simulation",
+            "Imitation learning",
+            "Online reinforcement learning",
+            "Bimanual manipulation"
+          ]
         },
         {
           "title": "UAV Tracking and Dynamic Grasping",
           "context": "Engineering Practice and Technological Innovation II",
-          "description": "I compared two approaches to tracking a moving vehicle with a drone in ROS 2 and Gazebo. One used ground-truth positions, while the other relied on visual feedback.",
+          "description": "I compared two approaches to tracking a moving vehicle with a drone in ROS 2 and Gazebo. One used ground-truth positions, while the other relied on visual feedback. I reproduced DualLQR and evaluated its performance on moving targets in simulation.",
           "repository": {
             "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/02-uav",
             "private": true
@@ -452,14 +541,19 @@
           "domain": "ROS 2 and Gazebo",
           "glyph": "drone",
           "role": "Solo project",
-          "result": "I reproduced DualLQR and evaluated its performance on moving targets in simulation.",
           "id": "aerial-tracking",
-          "courseCode": "EE0503"
+          "courseCode": "EE0503",
+          "tags": [
+            "ROS 2",
+            "Gazebo",
+            "Visual tracking",
+            "DualLQR"
+          ]
         },
         {
           "title": "QGIS Mapping and GeoLLM",
           "context": "Engineering Practice and Technological Innovation II",
-          "description": "I mapped campus roads, buildings, and points of interest in QGIS, then used RoadRunner to build a simulation of the campus road network.",
+          "description": "I mapped campus roads, buildings, and points of interest in QGIS, then used RoadRunner to build a simulation of the campus road network. I connected QGIS to a local language model so users could query the map in natural language.",
           "repository": {
             "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/03-gis",
             "private": true
@@ -467,7 +561,6 @@
           "domain": "Geospatial computing",
           "glyph": "map",
           "role": "Solo project",
-          "result": "I connected QGIS to a local language model so users could query the map in natural language.",
           "links": [
             {
               "label": "Map",
@@ -489,12 +582,18 @@
             }
           ],
           "id": "geollm",
-          "courseCode": "EE0503"
+          "courseCode": "EE0503",
+          "tags": [
+            "QGIS",
+            "RoadRunner",
+            "GeoLLM",
+            "Spatial queries"
+          ]
         },
         {
           "title": "MIPS Processors on FPGA",
           "context": "Computer Architecture",
-          "description": "I implemented two MIPS processors on an FPGA, one with a single-cycle datapath and one with a five-stage pipeline.",
+          "description": "I implemented two MIPS processors on an FPGA, one with a single-cycle datapath and one with a five-stage pipeline. I verified instruction execution and pipeline hazard handling using simulation waveforms and hardware tests.",
           "repository": {
             "href": "https://github.com/lhpang-stack/CS2306",
             "private": true
@@ -502,7 +601,6 @@
           "domain": "Computer architecture",
           "glyph": "cpu",
           "role": "Solo project",
-          "result": "I verified instruction execution and pipeline hazard handling using simulation waveforms and hardware tests.",
           "links": [
             {
               "label": "Single-cycle report",
@@ -518,12 +616,18 @@
             }
           ],
           "id": "mips",
-          "courseCode": "CS2306"
+          "courseCode": "CS2306",
+          "tags": [
+            "FPGA",
+            "MIPS",
+            "Pipelining",
+            "Hardware verification"
+          ]
         },
         {
-          "title": "MSP430 Digital Scale",
+          "title": "MSP430 Embedded Control",
           "context": "Engineering Practice and Technological Innovation I",
-          "description": "I designed an ESP32 control board and wrote firmware for an MSP430-based digital scale.",
+          "description": "I used interrupts and timers to implement nonblocking LED control and a two-button safety interlock for a water dispenser. I also built an HX711 digital scale with calibration, tare, unit conversion, and a desktop readout.",
           "repository": {
             "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026",
             "private": true
@@ -531,17 +635,75 @@
           "domain": "Embedded systems",
           "glyph": "circuit",
           "role": "Solo project",
-          "result": "I implemented calibration, tare, and unit conversion in the scale firmware.",
           "links": [
             {
               "label": "Firmware",
+              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/02_MSP430/Projects",
               "icon": "code",
-              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/sketches",
+              "private": true
+            },
+            {
+              "label": "Reports",
+              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/02_MSP430/Reports",
+              "icon": "doc",
+              "private": true
+            },
+            {
+              "label": "Scale demo",
+              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/blob/main/02_MSP430/Video/%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C3%E6%BC%94%E7%A4%BA%E8%A7%86%E9%A2%91.mp4",
+              "icon": "video",
               "private": true
             }
           ],
           "id": "embedded-systems",
-          "courseCode": "EE1503"
+          "courseCode": "EE1503",
+          "tags": [
+            "MSP430",
+            "Embedded C++",
+            "Interrupts",
+            "Finite-state machines",
+            "HX711"
+          ]
+        },
+        {
+          "id": "esp32-board",
+          "title": "ESP32 Control Board",
+          "domain": "Electronics",
+          "glyph": "circuit",
+          "role": "Solo project",
+          "context": "Engineering Practice and Technological Innovation I",
+          "courseCode": "EE1503",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026",
+            "private": true
+          },
+          "description": "I designed an ESP32 schematic and PCB in EasyEDA Pro and checked the layout against the design rules. For the assembly assessment, I soldered the standard course board and scored 99 points.",
+          "tags": [
+            "Schematic capture",
+            "PCB layout",
+            "Design rule checking",
+            "Soldering"
+          ],
+          "links": [
+            {
+              "label": "Board design",
+              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/01_ESP32/01_%E4%B8%AA%E4%BA%BA%E8%AE%BE%E8%AE%A1",
+              "icon": "code",
+              "private": true
+            },
+            {
+              "label": "Assembly photos",
+              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/01_ESP32/03_%E7%84%8A%E8%A3%85%E6%88%90%E5%93%81",
+              "icon": "archive",
+              "private": true
+            },
+            {
+              "label": "Report",
+              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/01_ESP32/04_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A",
+              "icon": "doc",
+              "private": true
+            }
+          ]
         }
       ],
       "terms": {
@@ -557,7 +719,7 @@
         {
           "title": "SJTU Course Watch",
           "period": "Sep 2026",
-          "description": "I built a desktop app that alerts students when a place opens in a class. Students complete enrollment through the university portal.",
+          "description": "I built a desktop app that alerts students when a place opens in a class. Students complete enrollment through the university portal. I released version 1.0.1 for macOS and Windows.",
           "repository": {
             "href": "https://github.com/lhpang-stack/sjtu-course-watch",
             "private": true
@@ -565,7 +727,6 @@
           "domain": "Desktop software",
           "glyph": "bell",
           "role": "Solo project",
-          "result": "I released version 1.0.1 for macOS and Windows.",
           "links": [
             {
               "label": "Releases",
@@ -574,7 +735,13 @@
               "private": true
             }
           ],
-          "id": "course-watch"
+          "id": "course-watch",
+          "tags": [
+            "Desktop development",
+            "Notifications",
+            "macOS",
+            "Windows"
+          ]
         }
       ]
     }
@@ -583,7 +750,7 @@
     {
       "title": "Information Security",
       "glyph": "shield",
-      "description": "My four papers on network security trace the path from an alert to an investigation. I study how feature weights and the choice of baseline traffic affect false alarms, which incidents analysts can investigate, and how much evidence they can recover with limited time.",
+      "description": "I study how network detectors can limit false alarms, how analysts choose which incidents to investigate, and what evidence they can recover with limited time.",
       "related": [
         [
           "evidence-recovery",

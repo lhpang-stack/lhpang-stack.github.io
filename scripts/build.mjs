@@ -88,7 +88,8 @@ function publication(item) {
       ? `<strong>${escapeHtml(author)}</strong>` : escapeHtml(author);
     return `<span>${label}${index < authors.length - 1 ? "," : ""}</span>`;
   }).join(" ");
-  const when = item.confirmed || submitted;
+  const study = entries.find(entry => entry.paper === item.id);
+  const when = submitted;
   const date = when ? new Date(when).toLocaleDateString("en-US", {
     timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
   }) : "";
@@ -97,26 +98,22 @@ function publication(item) {
     <div class="meta">
       <b class="venue">${escapeHtml(venue)} ${year}<span class="rank">CCF-${ccf}</span></b>
       <span class="status ${state}">${escapeHtml(status)}</span>
-      ${date ? `<time datetime="${escapeHtml(when)}">${icon("calendar")}${item.confirmed ? "Online status confirmed" : "Submitted"} ${date}</time>` : ""}
+      ${date ? `<time datetime="${escapeHtml(when)}">${icon("calendar")}Submitted ${date}</time>` : ""}
     </div>
     <h3>${escapeHtml(title)}${permalink(item)}</h3>
     <p class="authors">${names}${authors.length === 1 ? '<span class="sole">(sole author)</span>' : ""}</p>
     <p class="outlet">${escapeHtml(venues[venue])}${item.doi ? `, <strong>${escapeHtml(item.volume)}</strong> (${escapeHtml(item.month)} ${year}), Article ${escapeHtml(item.article)}` : ""}</p>
-    ${item.phase ? `<a class="related" href="#alert-review">Goertek Scholars Program, Phase ${item.phase}</a>` : ""}
+    ${item.confirmed ? `<p>Online status confirmed on ${new Date(item.confirmed).toLocaleDateString("en-US", {timeZone:"UTC",dateStyle:"long"})}</p>` : ""}
+    ${study ? `<div class="related"><a href="#${study.id}">${icon("stack")}View project</a></div>` : ""}
     ${resources(item, true)}
   </article>`;
 }
 
-function stage([label, summary]) {
-  const paper = data.publications.find(p => p.phase && label === "Phase " + p.phase);
-  const detail = paper ? `<a href="#${paper.id}">${escapeHtml(summary)}</a> (${escapeHtml(paper.venue)}, ${escapeHtml(paper.status)})` : escapeHtml(summary);
-  return `<div><dt>${escapeHtml(label)}</dt><dd>${detail}</dd></div>`;
-}
-
 function project(item, course = false) {
-  for (const key of ["title", "domain", "role", "description", ...(course ? [] : ["period"]), ...(item.stages ? [] : ["result"])]) {
+  for (const key of ["title", "domain", "role", "description", ...(course ? [] : ["period"]), "tags"]) {
     if (!item[key]) throw new Error(`Project missing ${key}: ${item.title}`);
   }
+  const paper = data.publications.find(p => p.id === item.paper);
   const heading = course ? "h5" : "h4";
   const credit = item.role === "Solo project"
     ? `Independent work by <strong>${name}</strong>`
@@ -131,11 +128,9 @@ function project(item, course = false) {
     ${!course && item.context ? `<p class="context">${escapeHtml(item.context)}</p>` : ""}
     ${item.advisor ? `<p class="advisor">${icon("cap")}<span>Advised by <strong>${escapeHtml(item.advisor)}</strong></span></p>` : ""}
     <p class="description">${escapeHtml(item.description)}</p>
-    ${item.stages ? `<dl class="stages">${item.stages.map(stage).join("")}</dl>` :
-    `<p class="result">${icon("flag")}<span>${escapeHtml(item.result).replaceAll("π₀.₅", "π<sub>0.5</sub>").replaceAll("π₀", "π<sub>0</sub>")}</span></p>`}
-    ${item.phaseOne ? `<div class="findings"><a href="#${item.phaseOne}">Phase 1 paper in JISA ${icon("return")}</a>
-      ${item.findings.map(text => `<p>${escapeHtml(text)}</p>`).join("")}</div>` : ""}
     ${resources(item)}
+    ${paper ? `<div class="related"><a href="#${paper.id}">${icon("book")}View paper in ${escapeHtml(paper.venue)}</a></div>` : ""}
+    <ul class="tags" aria-label="Methods and technologies">${item.tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>
   </article>`;
 }
 

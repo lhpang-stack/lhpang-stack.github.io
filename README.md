@@ -24,7 +24,7 @@
 - 论文的 `venue` 对应 `venues` 的键名。`year` 使用会议届次年份或期刊稿件的对应年份。`submitted` 使用 YYYY-MM-DD。作者顺序应与展示的论文版本一致，构建时会自动突出与 `profile.name` 相同的作者。
 - CCF 类别对应刊会，参照[中国计算机学会推荐国际学术会议和期刊目录第七版](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml)。按已确认的投稿记录填写状态。
 - 每篇论文使用 `pdf` 与 `repository`，每个项目使用 `repository`。每个链接均有 `href`，可以另设 `label`。附加资源写入 `links`。
-- 项目条目中的 `domain`、`role`、`context`、`period` 记录领域、个人角色、课程或计划名称及时间。`advisor` 单独填写导师职称与姓名。`description` 说明个人贡献，`result` 单列成果。每篇论文仍由 `authors` 单独记录完整作者顺序。
+- 项目条目中的 `domain`、`role`、`context`、`period` 记录领域、个人角色、课程或计划名称及时间。`advisor` 单独填写导师职称与姓名。`description` 说明个人贡献，`tags` 列出技术与方法，`paper` 对应论文 ID。每篇论文仍由 `authors` 单独记录完整作者顺序。
 - 项目及研究兴趣用 `glyph` 选择图标，附加资源用 `icon` 标记类型，例如 `pdf`、`github`、`video`、`code`、`globe`。可用图标见 [icons.json](src/icons.json)。部分图标来自 Lucide 与 Feather，见[许可](src/lucide.LICENSE)。
 - 受限链接设置 `"private": true` 后显示锁图标。这个标记只说明访问条件，访问控制由原始仓库负责。公开仓库中的路径和文字对所有访客可见。请勿提交匿名稿、投稿凭据或带授权参数的链接。
 - 自动驾驶项目直接链接到私有源码仓库。

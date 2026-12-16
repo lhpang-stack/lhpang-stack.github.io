@@ -18,7 +18,7 @@ test("Four icon tabs follow the profile and About Me", () => {
   assert.ok(html.includes(data.profile.github));
   assert.doesNotMatch(html, /tel:|student-work|Honors and Awards|<h2[^>]*>Skills|\+86[ -]?1\d{10}/i);
   assert.doesNotMatch(html, /<aside|Access required for locked links/);
-  assert.equal(projects.filter(p => p.role === "Solo project").length, projects.length - 2);
+  assert.equal(projects.filter(p => p.role === "Solo project").length, projects.length - 1);
   assert.deepEqual(projects.filter(p => p.role === "Co-author").map(p => p.id), ["ambihtmlbench-project"]);
   assert.ok(html.includes('href="https://orcid.org/0009-0007-2540-9602"'));
   assert.doesNotMatch(html.replace(/<[^>]+>/g, ""), /·|MVIG|PRP|Labs &|Final project/);
@@ -104,11 +104,11 @@ test("Only referenced local files are deployed", async () => {
   }
 });
 
-test("Cards show domain, attribution, date, result and the right icon for each asset", () => {
+test("Cards show domain, attribution, date, technical tags and the right icon for each asset", () => {
   const cards = [...html.matchAll(/<article class="project" id="[^"]+">(.+?)<\/article>/gs)];
   for (const [i, [, card]] of cards.entries()) {
     const item = projects[i];
-    for (const text of [item.domain, item.title, item.role === 'Solo project' ? 'Independent work by' : item.role.toLowerCase(), ...(item.stages ? item.stages.flat() : [item.result]), ...(item.courseCode ? [] : [item.period]), data.profile.name]) {
+    for (const text of [item.domain, item.title, item.role === 'Solo project' ? 'Independent work by' : item.role.toLowerCase(), ...item.tags, ...(item.courseCode ? [] : [item.period]), data.profile.name]) {
       const rendered = card.replaceAll("<sub>0.5</sub>", "₀.₅").replaceAll("<sub>0</sub>", "₀");
       assert.ok(text && rendered.includes(text.replaceAll("&", "&amp;")), item.title);
     }
@@ -136,4 +136,14 @@ test("The published NetFlow article has one citation and public resources", asyn
   for (const text of ["Published online", "March 2027", "Article 104752", "105", "10.17632/cnv4m8g6nj.1", "BibTeX", "2027-02-03"]) assert.ok(body.includes(text));
   assert.doesNotMatch(body, /icon lock|Accepted/);
   assert.ok((await readFile("docs/assets/papers/Pang2027NetFlow.bib","utf8")).includes(doi));
+});
+
+test("Independent projects link to papers in submission order", () => {
+  assert.doesNotMatch(html.replace(/<[^>]*>/g, ""), /Goertek|Phase [1-8]/i);
+  const dates = data.publications.map(p => p.submitted);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  for (const paper of data.publications) {
+    assert.equal(projects.filter(p => p.paper === paper.id).length, 1);
+  }
+  assert.ok(projects.every(p => p.tags.length >= 3));
 });
