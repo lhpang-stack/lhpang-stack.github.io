@@ -152,8 +152,7 @@ const filters = [{ group: "All", items: data.projects.flatMap(g => g.items) }, .
   .map(({group, items}, i) =>
     `<button type="button" data-group="${i}" aria-pressed="${i === 0}" aria-controls="project-list">${escapeHtml(group)} <span>${items.length}</span></button>`).join("");
 function bio(p) {
-  return p.split(/(AmbiHTMLBench|information security|machine learning|large language model agents)/).map(part => {
-    if (part === "AmbiHTMLBench") return `<a href="#ambihtmlbench">${part}</a>`;
+  return p.split(/(information security|machine learning|large language model agents)/).map(part => {
     if (["information security", "machine learning", "large language model agents"].includes(part)) return `<strong>${part}</strong>`;
     return escapeHtml(part);
   }).join("");

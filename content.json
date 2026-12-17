@@ -29,7 +29,6 @@
   "about": {
     "paragraphs": [
       "My research interests span information security, machine learning, and large language model agents. I study how to detect rare attacks in network traffic while keeping false alarms manageable for analysts.",
-      "My work on AmbiHTMLBench sparked my interest in how agents can use tools to detect and correct errors when reconstructing documents from images.",
       "I welcome research collaborations and internship opportunities in academia and industry."
     ],
     "cv": "assets/Linhan_Pang_CV_web.pdf"
@@ -52,7 +51,6 @@
   ],
   "venues": {
     "JISA": "Journal of Information Security and Applications",
-    "ICLR": "International Conference on Learning Representations",
     "IJICS": "International Journal of Information and Computer Security",
     "MLJ": "Machine Learning",
     "JCS": "Journal of Computer Security"
@@ -159,42 +157,6 @@
         "private": true
       },
       "id": "reference-populations"
-    },
-    {
-      "venue": "ICLR",
-      "year": 2027,
-      "ccf": "A",
-      "status": "Under Review",
-      "submitted": "2026-09-26",
-      "title": "AmbiHTMLBench: A Benchmark for HTML-based Visually Rich Document parsing",
-      "authors": [
-        "Boyu Niu",
-        "Yingjie Xiong",
-        "Shurui Li",
-        "Linhan Pang",
-        "Yuntong Zhang",
-        "Han Wang",
-        "Hao Wu",
-        "Kai Zuo",
-        "Xu Tang",
-        "Xuanhe Zhou",
-        "Fan Wu"
-      ],
-      "pdf": {
-        "href": "https://arxiv.org/pdf/2611.06449",
-        "label": "arXiv PDF"
-      },
-      "repository": {
-        "href": "https://github.com/theseus-labs-rsi/AmbiHTMLBench"
-      },
-      "links": [
-        {
-          "label": "Project site",
-          "href": "https://ambihtmlbench.tech/",
-          "icon": "globe"
-        }
-      ],
-      "id": "ambihtmlbench"
     },
     {
       "venue": "JISA",
@@ -397,43 +359,6 @@
             "Physics simulation",
             "Contact mechanics",
             "Force feedback"
-          ]
-        },
-        {
-          "title": "AmbiHTMLBench",
-          "period": "Apr – Sep 2026",
-          "description": "I curated document images, helped design the evaluation software, and built a pipeline to measure how closely each reconstructed HTML page matched the original image.",
-          "repository": {
-            "href": "https://github.com/theseus-labs-rsi/AmbiHTMLBench"
-          },
-          "links": [
-            {
-              "label": "Website source",
-              "href": "https://github.com/lhpang-stack/ambihtmlbench-pages",
-              "icon": "github"
-            },
-            {
-              "label": "arXiv PDF",
-              "icon": "pdf",
-              "href": "https://arxiv.org/pdf/2611.06449"
-            },
-            {
-              "label": "Project site",
-              "icon": "globe",
-              "href": "https://ambihtmlbench.tech/"
-            }
-          ],
-          "domain": "Document understanding",
-          "glyph": "scan",
-          "role": "Co-author",
-          "id": "ambihtmlbench-project",
-          "advisor": "Assistant Professor Xuanhe Zhou",
-          "paper": "ambihtmlbench",
-          "tags": [
-            "Document understanding",
-            "Benchmark design",
-            "HTML rendering",
-            "Visual evaluation"
           ]
         },
         {
@@ -799,12 +724,8 @@
     {
       "title": "Large Language Models and Agents",
       "glyph": "messages",
-      "description": "I’m interested in agents that can read a document, use tools and verify the result. For example, an agent reconstructing a table could compare the rendered page with the original and check whether each value still belongs to the right column.",
+      "description": "I’m interested in how language model agents translate questions into spatial queries and verify their answers against map data.",
       "related": [
-        [
-          "ambihtmlbench",
-          "AmbiHTMLBench"
-        ],
         [
           "geollm",
           "GeoLLM"

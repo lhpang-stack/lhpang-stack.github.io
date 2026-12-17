@@ -18,15 +18,14 @@ test("Four icon tabs follow the profile and About Me", () => {
   assert.ok(html.includes(data.profile.github));
   assert.doesNotMatch(html, /tel:|student-work|Honors and Awards|<h2[^>]*>Skills|\+86[ -]?1\d{10}/i);
   assert.doesNotMatch(html, /<aside|Access required for locked links/);
-  assert.equal(projects.filter(p => p.role === "Solo project").length, projects.length - 1);
-  assert.deepEqual(projects.filter(p => p.role === "Co-author").map(p => p.id), ["ambihtmlbench-project"]);
+  assert.equal(projects.filter(p => p.role === "Solo project").length, projects.length);
   assert.ok(html.includes('href="https://orcid.org/0009-0007-2540-9602"'));
   assert.doesNotMatch(html.replace(/<[^>]+>/g, ""), /·|MVIG|PRP|Labs &|Final project/);
   assert.doesNotMatch(html, /class="waves"|my-orcid/);
   assert.deepEqual(projects.filter(p => p.courseCode === "EE0503").map(p => p.id), ["aerial-tracking", "geollm"]);
   assert.deepEqual(projects.filter(p => p.courseCode === "CS3316").map(p => p.id), ["stacking"]);
   assert.doesNotMatch(html, /NIS1336|schedule-management|Linux Calendar Manager/);
-  assert.equal((html.match(/class="advisor"/g) || []).length, 4);
+  assert.equal((html.match(/class="advisor"/g) || []).length, 3);
   assert.equal((html.match(/<dl class="metrics">.*?<\/dl>/s)[0].match(/<dt>/g) || []).length, 3);
   assert.equal((html.match(/<article class="interest">/g) || []).length, 4);
 });

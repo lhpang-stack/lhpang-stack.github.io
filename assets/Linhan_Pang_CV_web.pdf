@@ -74,7 +74,7 @@ endobj
 endobj
 7 0 obj
 <<
-/Length 6664
+/Length 5788
 >>
 stream
 1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
@@ -138,30 +138,7 @@ BT 1 0 0 1 43 589.8898 Tm /F2+0 10.5 Tf 12.6 TL (EXPERIENCE) Tj T* ET
 .5 w
 n 43 583.8898 m 552.2756 583.8898 l S
 .14902 .203922 .266667 rg
-BT 1 0 0 1 43 563.8898 Tm /F2+0 10 Tf 12 TL (AmbiHTMLBench) Tj T* ET
-.368627 .407843 .454902 rg
-BT 1 0 0 1 491.7365 563.8898 Tm /F3+0 9 Tf 10.8 TL (Apr - Sep 2026) Tj T* ET
-q
-1 0 0 1 43 544.8898 cm
-q
-.368627 .407843 .454902 rg
-BT 1 0 0 1 0 3 Tm /F3+0 9 Tf 12 TL (Co-author \(4th author\) | Supervisor: Xuanhe Zhou, Assistant Professor) Tj T* ET
-Q
-Q
-q
-1 0 0 1 43 515.8898 cm
-q
-BT 1 0 0 1 0 16.5 Tm 13 TL .14902 .203922 .266667 rg /F3+0 9.5 Tf 13 TL (A Multidimensional Benchmark for Image-to-HTML Reconstruction of Heterogeneous Documents. ) Tj /F2+0 9.5 Tf 13 TL (Submitted to ICLR) Tj T* (2027 on September 26, 2026.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 43 486.8898 cm
-q
-.14902 .203922 .266667 rg
-BT 1 0 0 1 0 16.5 Tm /F3+0 9.5 Tf 13 TL (Collected and organized data, performed quality checks, and contributed to the design of the experimental software) Tj T* (framework.) Tj T* ET
-Q
-Q
-.14902 .203922 .266667 rg
+q 1 0 0 1 0 96.00 cm
 BT 1 0 0 1 43 467.8898 Tm /F2+0 10 Tf 12 TL (Schedule Management System) Tj T* ET
 .368627 .407843 .454902 rg
 BT 1 0 0 1 518.2487 467.8898 Tm /F3+0 9 Tf 10.8 TL (Jul 2026) Tj T* ET
@@ -259,6 +236,8 @@ BT 1 0 0 1 0 16.5 Tm 13 TL .14902 .203922 .266667 rg /F3+0 9.5 Tf 13 TL (Python/
 Q
 Q
  
+
+Q
 
 endstream
 endobj
@@ -620,18 +599,18 @@ xref
 0000000626 00000 n 
 0000000824 00000 n 
 0000001025 00000 n 
-0000007741 00000 n 
-0000007798 00000 n 
-0000007905 00000 n 
-0000009039 00000 n 
-0000009294 00000 n 
-0000036861 00000 n 
-0000037611 00000 n 
-0000038702 00000 n 
-0000038945 00000 n 
-0000069011 00000 n 
-0000069756 00000 n 
-0000413921 00000 n 
+0000006865 00000 n 
+0000006922 00000 n 
+0000007029 00000 n 
+0000008163 00000 n 
+0000008418 00000 n 
+0000035985 00000 n 
+0000036735 00000 n 
+0000037826 00000 n 
+0000038069 00000 n 
+0000068135 00000 n 
+0000068880 00000 n 
+0000413045 00000 n 
 trailer
 <<
 /Size 20
@@ -640,5 +619,5 @@ trailer
 /ID [ <0c2ab203185e6f0833eae6f5b26a3b45> <0c2ab203185e6f0833eae6f5b26a3b45> ]
 >>
 startxref
-414238
+413362
 %%EOF
