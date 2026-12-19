@@ -47,7 +47,7 @@ function resource(link, label, title, fallback) {
   return `<a href="${href(link.href)}" class="resource ${type}-link" ${external}${expiry} aria-label="${accessible}" title="${accessible}">${icon(type)}${escapeHtml(text)}${link.private ? icon("lock") : ""}</a>`;
 }
 
-function resources(item, paper = false) {
+function resources(item, paper = false, extra = "") {
   if (!item.doi && !/^https:\/\/github\.com\/[^/]+\/[^/]+/.test(item.repository?.href)) {
     throw new Error(`Missing GitHub repository for ${item.title}`);
   }
@@ -56,6 +56,7 @@ function resources(item, paper = false) {
   if (paper) parts.push(resource(item.pdf || item.source, "PDF", item.title, "pdf"));
   if (item.repository) parts.push(resource(item.repository, "GitHub", item.title, "github"));
   for (const link of item.links || []) parts.push(resource(link, link.label, item.title));
+  if (extra) parts.push(extra);
   return `<div class="resources">${parts.join("")}</div>`;
 }
 
@@ -77,6 +78,17 @@ function related(item) {
   });
   return links.length ? `<div class="related">${links.join("")}</div>` : "";
 }
+const bibRaw = await readFile(resolve(root, "assets/papers/Pang2027NetFlow.bib"), "utf8");
+function makeBibtex(item) {
+  if (item.id === "netflow") return bibRaw.trim();
+  const key = "Pang" + item.year + item.id.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join("");
+  const authors = item.authors.map(a => {
+    const parts = a.trim().split(/\s+/);
+    return parts.length > 1 ? `${parts.at(-1)}, ${parts.slice(0, -1).join(" ")}` : a;
+  }).join(" and ");
+  const note = `${item.status}, ${venues[item.venue]} (${item.venue} ${item.year})`;
+  return `@unpublished{${key},\n  author = {${authors}},\n  title = {${item.title}},\n  note = {${note}},\n  year = {${item.year}}\n}`;
+}
 function publication(item) {
   const { title, authors, venue, year, ccf, status, submitted } = item;
   if (!title || !authors.includes(profile.name) || !venues[venue] || !Number.isInteger(year)
@@ -94,6 +106,12 @@ function publication(item) {
     timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
   }) : "";
   const state = ["Accepted", "Published", "Published online"].includes(status) ? "confirmed" : status === "Under Review" ? "review" : "pending";
+  const citeBtn = `<button type="button" class="cite-btn" hidden aria-expanded="false" aria-controls="bib-${item.id}">${icon("quote")}Cite</button>`;
+  const extra = [
+    citeBtn,
+    study ? `<div class="related"><a href="#${study.id}">${icon("stack")}View project</a></div>` : ""
+  ].filter(Boolean).join("");
+  const bib = escapeHtml(makeBibtex(item));
   return `<article class="paper" id="${item.id}">
     <div class="meta">
       <b class="venue">${escapeHtml(venue)} ${year}<span class="rank">CCF-${ccf}</span></b>
@@ -104,8 +122,11 @@ function publication(item) {
     <p class="authors">${names}${authors.length === 1 ? '<span class="sole">(sole author)</span>' : ""}</p>
     <p class="outlet">${escapeHtml(venues[venue])}${item.doi ? `, <strong>${escapeHtml(item.volume)}</strong> (${escapeHtml(item.month)} ${year}), Article ${escapeHtml(item.article)}` : ""}</p>
     ${item.confirmed ? `<p>Online status confirmed on ${new Date(item.confirmed).toLocaleDateString("en-US", {timeZone:"UTC",dateStyle:"long"})}</p>` : ""}
-    ${study ? `<div class="related"><a href="#${study.id}">${icon("stack")}View project</a></div>` : ""}
-    ${resources(item, true)}
+    ${resources(item, true, extra)}
+    <div class="bib-drawer" id="bib-${item.id}" hidden>
+      <div class="bib-head"><span>BibTeX Citation</span><button type="button" class="bib-copy">${icon("copy")}<span>Copy BibTeX</span></button></div>
+      <pre><code>${bib}</code></pre>
+    </div>
   </article>`;
 }
 
@@ -128,8 +149,7 @@ function project(item, course = false) {
     ${!course && item.context ? `<p class="context">${escapeHtml(item.context)}</p>` : ""}
     ${item.advisor ? `<p class="advisor">${icon("cap")}<span>Advised by <strong>${escapeHtml(item.advisor)}</strong></span></p>` : ""}
     <p class="description">${escapeHtml(item.description)}</p>
-    ${resources(item)}
-    ${paper ? `<div class="related"><a href="#${paper.id}">${icon("book")}View paper in ${escapeHtml(paper.venue)}</a></div>` : ""}
+    ${resources(item, false, paper ? `<div class="related"><a href="#${paper.id}">${icon("book")}View paper in ${escapeHtml(paper.venue)}</a></div>` : "")}
     <ul class="tags" aria-label="Methods and technologies">${item.tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>
   </article>`;
 }
@@ -159,17 +179,39 @@ function bio(p) {
 }
 if (!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(profile.orcid)) throw new Error("Invalid ORCID");
 const affiliation = `<a href="${href(profile.universityUrl)}" ${external}>${escapeHtml(profile.university)}${icon("external")}</a>`;
+const pubConfirmedCount = data.publications.filter(p => ["Accepted", "Published", "Published online"].includes(p.status)).length;
+const pubPendingCount = data.publications.length - pubConfirmedCount;
+const totalProjects = data.projects.reduce((sum, g) => sum + g.items.length, 0);
 const content = {
   about: about.paragraphs.map(p => `<p>${bio(p)}</p>`).join("\n") +
     (about.cv ? `<p class="cv">Check out my <a href="${href(about.cv)}" ${external} aria-label="CV (PDF)">${icon("pdf")}CV${icon("external")}</a> here!</p>` : ""),
   academics: `<dl class="metrics">${data.academicPerformance.map(item =>
     `<div><dt>${escapeHtml(item.title)}</dt><dd><span>${escapeHtml(item.value)}</span>${item.scale ? `<small> / ${escapeHtml(item.scale)}</small>` : ""}</dd></div>`
   ).join("")}</dl>`,
-  publications: data.publications.map(publication).join("\n"),
+  publications: `<div class="pub-filters" role="group" aria-label="Filter publications" hidden>
+      <button type="button" data-pub-filter="all" aria-pressed="true">All <span>${data.publications.length}</span></button>
+      <button type="button" data-pub-filter="confirmed" aria-pressed="false">Published <span>${pubConfirmedCount}</span></button>
+      <button type="button" data-pub-filter="active" aria-pressed="false">Under Review &amp; Submitted <span>${pubPendingCount}</span></button>
+    </div>
+    ${data.publications.map(publication).join("\n")}`,
   projects: `<div class="filters" role="group" aria-label="Filter projects" hidden>${filters}</div>
+    <div class="project-tools" hidden>
+      <label class="search-box">
+        ${icon("search")}
+        <input type="search" id="project-search" placeholder="Filter by keyword, course, advisor, or tag..." aria-label="Search projects">
+        <button type="button" class="search-clear" hidden aria-label="Clear search">${icon("x")}</button>
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="active-tag" hidden></div>
+      <span class="match-count" aria-live="polite">Showing ${totalProjects} of ${totalProjects}</span>
+    </div>
     <div id="project-list">${data.projects.map((category, i) => `<div class="project-group" data-category="${i+1}">
       <h3>${escapeHtml(category.group)}</h3>${projectList(category)}
-    </div>`).join("\n")}</div>`,
+    </div>`).join("\n")}</div>
+    <div class="empty-projects" hidden>
+      <p>No projects match the current filter.</p>
+      <button type="button" class="reset-projects">Reset filters</button>
+    </div>`,
   interests: data.researchInterests.map(item =>
     `<article class="interest"><div class="symbol">${icon(item.glyph || "brain")}</div><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description)}</p>${related(item)}</div></article>`
   ).join("\n")
@@ -209,6 +251,9 @@ const html = `<!doctype html>
     <div class="wrap">
       <a class="brand" href="#top"><img width="38" height="38" src="${mark}" alt="P">${name}</a>
       <nav aria-label="Main navigation">${nav}<i class="marker" aria-hidden="true"></i></nav>
+      <button type="button" class="cmd-trigger" hidden aria-label="Quick search and navigation (Command K)" title="Quick Jump (⌘K)">
+        ${icon("search")}<span class="cmd-label">Search</span><kbd>⌘K</kbd>
+      </button>
     </div>
     <div aria-hidden="true" class="reading-line"></div>
   </header>
@@ -232,7 +277,31 @@ const html = `<!doctype html>
     </div>
     ${sections}
   </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>${name} (${zh}), ${escapeHtml(profile.university)}</span>
+      <div class="footer-links">
+        <a href="${email}">Email</a>
+        <a href="${href(profile.github)}" ${external}>GitHub</a>
+        <a href="https://orcid.org/${profile.orcid}" ${external}>ORCID</a>
+        <a href="#top">Top</a>
+      </div>
+    </div>
+  </footer>
   <div class="toast" role="status"></div>
+  <dialog class="palette" aria-label="Quick jump and search">
+    <div class="palette-head">
+      ${icon("search")}
+      <input type="search" class="palette-input" placeholder="Jump to section, publication, project, or action..." aria-label="Search site">
+      <button type="button" class="palette-close" aria-label="Close search">${icon("x")}</button>
+    </div>
+    <div class="palette-list" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span><kbd>↵</kbd> Open</span>
+      <span><kbd>Esc</kbd> Close</span>
+    </div>
+  </dialog>
   <a href="#top" class="back" title="Back to top" aria-label="Back to top" hidden>${icon("return")}</a>
 </body>
 </html>

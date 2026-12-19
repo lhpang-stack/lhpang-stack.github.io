@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "cv": "node scripts/build-cv.mjs",
     "test": "node --test scripts/site.test.mjs",
     "test:desktop": "node scripts/desktop.mjs"
   },

@@ -732,5 +732,53 @@
         ]
       ]
     }
-  ]
+  ],
+  "cv": {
+    "education": {
+      "period": "2025 – Present",
+      "degree": "B.Eng. Candidate in Computer Science and Technology"
+    },
+    "service": [
+      {
+        "role": "Conference Volunteer",
+        "context": "29th National Forum for Heads and Deans of University Computer Science Departments",
+        "period": "Aug 2026",
+        "detail": "Coordinated conference materials preparation and supported main-venue operations."
+      },
+      {
+        "role": "Teaching Assistant, Python Fundamentals",
+        "context": "2026 Zhuli Camp, Shanghai Jiao Tong University",
+        "period": "Aug 2026"
+      },
+      {
+        "role": "Student Assistant, Academic Affairs",
+        "context": "Operations Management Office, Shanghai Jiao Tong University",
+        "period": "Jul 2026"
+      }
+    ],
+    "honors": [
+      {
+        "title": "Third Prize, National English Competition for College Students",
+        "period": "May 2026"
+      },
+      {
+        "title": "First Prize (Team), Shanghai Sunshine League",
+        "period": "Dec 2025"
+      }
+    ],
+    "skills": [
+      {
+        "label": "Programming & Systems",
+        "items": "Python, C/C++, Embedded C++, Verilog (FPGA), Linux, Git, LaTeX"
+      },
+      {
+        "label": "AI, Simulation & Tooling",
+        "items": "PyTorch, ROS 2, Gazebo, QGIS, RoadRunner, Reproducible Evaluation"
+      },
+      {
+        "label": "Languages",
+        "items": "Chinese (Native), English (CET-6: 647)"
+      }
+    ]
+  }
 }
