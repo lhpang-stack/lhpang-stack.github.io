@@ -23,7 +23,7 @@
 - 论文和项目共用一组唯一的 `id`，用于直达链接。已有条目请保留原 ID，避免分享过的链接失效。研究兴趣的 `related` 按 `[条目 ID, 链接文字]` 列出对应成果。
 - 论文的 `venue` 对应 `venues` 的键名。`year` 使用会议届次年份或期刊稿件的对应年份。`submitted` 使用 YYYY-MM-DD。作者顺序应与展示的论文版本一致，构建时会自动突出与 `profile.name` 相同的作者。
 - CCF 类别对应刊会，参照[中国计算机学会推荐国际学术会议和期刊目录第七版](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-05/861526.shtml)。论文状态只用 `Processing` 和 `Accepted`。已接收论文和课程项目使用公开资料，保留第三方许可，排除隐私及无权再分发的内容。
-- 卡片右上角只显示数字日期。`period` 控制项目展示，`sortDate` 用于跨类别按完成时间降序排列，同日保持原序。现有研究用投稿日或项目结束日，进行中项目暂用起始月。课程项目暂按报告、仿真结项和验收记录排序，展示仍保留原年份。
+- 卡片右上角显示日历图标。论文显示投稿日，项目 `period` 使用 YYYY-MM、YYYY-MM – YYYY-MM 或 YYYY-MM – Present。进行中项目置顶，其他项目按结束月份倒序，同月按开始月份倒序。
 - 每篇论文使用 `pdf` 与 `repository`，每个项目使用 `repository`。每个链接均有 `href`，可以另设 `label`。附加资源写入 `links`。
 - 项目条目中的 `domain`、`role`、`context`、`period` 记录领域、个人角色、课程或计划名称及时间。`advisor` 单独填写导师职称与姓名。`description` 说明个人贡献，`tags` 列出技术与方法，`paper` 对应论文 ID。每篇论文仍由 `authors` 单独记录完整作者顺序。
 - 项目及研究兴趣用 `glyph` 选择图标，附加资源用 `icon` 标记类型，例如 `pdf`、`github`、`video`、`code`、`globe`。可用图标见 [icons.json](src/icons.json)。部分图标来自 Lucide 与 Feather，见[许可](src/lucide.LICENSE)。

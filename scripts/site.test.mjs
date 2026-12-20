@@ -111,7 +111,7 @@ test("Cards show domain, attribution, date, technical tags and the right icon fo
       const rendered = card.replaceAll("<sub>0.5</sub>", "₀.₅").replaceAll("<sub>0</sub>", "₀");
       assert.ok(text && rendered.includes(text.replaceAll("&", "&amp;")), item.title);
     }
-    assert.ok(card.includes(`<span class="period">${item.period}</span>`));
+    assert.ok(card.includes('class="icon calendar"') && card.includes(`</svg>${item.period}</span>`));
     if (item.advisor) assert.ok(card.includes("<strong>" + item.advisor + "</strong>"));
     const resources = [item.repository, ...(item.links || [])];
     const anchors = [...card.matchAll(/<a href="([^"]+)" class="resource [^"]+"[^>]*>(.*?)<\/a>/gs)];
@@ -149,8 +149,14 @@ test("Independent projects link to papers in submission order", () => {
 
 test("Numeric dates, two paper states and global project chronology", () => {
   for (const p of data.publications) assert.ok(["Accepted", "Processing"].includes(p.status));
-  assert.deepEqual([...html.matchAll(/<article class="project" id="([^"]+)">/g)].map(m => m[1]),
-    [...projects].sort((a,b) => b.sortDate.localeCompare(a.sortDate)).map(p => p.id));
+  const cards = [...html.matchAll(/<article class="project" id="([^"]+)">/g)];
+  const keys = cards.map(([, id]) => {
+    const [start, end = start] = projects.find(p => p.id === id).period.split(" – ");
+    assert.ok(end === "Present" || end >= start);
+    return [end, start].join("/");
+  });
+  assert.deepEqual(keys, [...keys].sort().reverse());
+  assert.equal((html.match(/class="icon calendar"/g) || []).length, projects.length + data.publications.length);
   assert.doesNotMatch(html, /Submitted |Online status confirmed|Under Review/);
 });
 
@@ -164,8 +170,7 @@ test("Accepted papers and course projects use public resources", () => {
     }
   }
   for (const item of projects) {
-    assert.match(item.period, /^[0-9 –-]+$/);
-    assert.match(item.sortDate, /^\d{4}-\d{2}(-\d{2})?$/);
+    assert.match(item.period, /^\d{4}-(0[1-9]|1[0-2])( – (Present|\d{4}-(0[1-9]|1[0-2])))?$/);
   }
 });
 

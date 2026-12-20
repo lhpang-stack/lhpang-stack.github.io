@@ -211,6 +211,55 @@
       "group": "Research Projects",
       "items": [
         {
+          "title": "Deformable Object Simulation",
+          "period": "2026-09 – Present",
+          "description": "I am developing a CPU simulator to study how robots handle fragile objects. I varied the force feedback available to the controller and the penalty for damaging an object. I compared four experimental conditions across three tasks involving thin sheets, eggs, and wine glasses.",
+          "repository": {
+            "href": "https://github.com/lwkobe/Taccel_PRP",
+            "private": true
+          },
+          "domain": "Physics simulation",
+          "glyph": "box",
+          "role": "Solo project",
+          "links": [
+            {
+              "label": "Experiments",
+              "icon": "chart",
+              "href": "https://github.com/lwkobe/Taccel_PRP/blob/main/docs/project-organization/EXPERIMENTS.md",
+              "private": true
+            }
+          ],
+          "id": "contact-simulation",
+          "advisor": "Associate Professor Wei Li",
+          "tags": [
+            "Robot simulation",
+            "Contact mechanics",
+            "Force feedback",
+            "Fragile object handling"
+          ]
+        },
+        {
+          "title": "Vehicle Localization and Control",
+          "period": "2026-07 – Present",
+          "description": "I implemented vehicle localization, path planning, and motion control algorithms and integrated them into a single test system. I evaluated the integrated system in simulation and documented its behavior in technical reports.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/vehicle-motion-process",
+            "private": true
+          },
+          "domain": "Autonomous driving",
+          "glyph": "route",
+          "role": "Solo project",
+          "id": "autonomous-driving",
+          "advisor": "Professor Hongzi Zhu",
+          "context": "SJTU Summer Research Program",
+          "tags": [
+            "Vehicle localization",
+            "Path planning",
+            "Motion control",
+            "Vehicle simulation"
+          ]
+        },
+        {
           "id": "rebuild-audit-project",
           "title": "Software Rebuild Audits",
           "domain": "Software security",
@@ -228,8 +277,7 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase6_risk_audit",
             "private": true
           },
-          "period": "2026-12-15",
-          "sortDate": "2026-12-15"
+          "period": "2026-12"
         },
         {
           "id": "batch-counts-project",
@@ -249,8 +297,7 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase5_robust_review",
             "private": true
           },
-          "period": "2026-12-15",
-          "sortDate": "2026-12-15"
+          "period": "2026-12"
         },
         {
           "id": "evidence-recovery-project",
@@ -270,33 +317,11 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase4_provenance_investigation",
             "private": true
           },
-          "period": "2026-11-28",
-          "sortDate": "2026-11-28"
-        },
-        {
-          "id": "incident-coverage-project",
-          "title": "Incident Coverage in Alert Review",
-          "domain": "Network security",
-          "glyph": "shield",
-          "description": "I developed a way to compare fixed lists of security alerts and determine when one list covers more distinct incidents than another.",
-          "tags": [
-            "Network security",
-            "Alert triage",
-            "Incident coverage",
-            "Comparative evaluation"
-          ],
-          "paper": "incident-coverage",
-          "role": "Solo project",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase3_alert_replay",
-            "private": true
-          },
-          "period": "2026-11-26",
-          "sortDate": "2026-11-26"
+          "period": "2026-10 – 2026-11"
         },
         {
           "title": "Bimanual Imitation Learning",
-          "period": "2026-10-19 – 2026-11-06",
+          "period": "2026-10 – 2026-11",
           "description": "I designed a task in which two robot arms take turns placing plastic eggs on a plate. I collected 450 demonstrations, trained four policies, and deployed each one on I²RT hardware. All four policies completed the task on the robot.",
           "repository": {
             "href": "https://github.com/lhpang-stack/mvig-dual-egg-personal-2026",
@@ -328,8 +353,27 @@
             "Diffusion Policy",
             "π₀",
             "π₀.₅"
+          ]
+        },
+        {
+          "id": "incident-coverage-project",
+          "title": "Incident Coverage in Alert Review",
+          "domain": "Network security",
+          "glyph": "shield",
+          "description": "I developed a way to compare fixed lists of security alerts and determine when one list covers more distinct incidents than another.",
+          "tags": [
+            "Network security",
+            "Alert triage",
+            "Incident coverage",
+            "Comparative evaluation"
           ],
-          "sortDate": "2026-11-06"
+          "paper": "incident-coverage",
+          "role": "Solo project",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase3_alert_replay",
+            "private": true
+          },
+          "period": "2026-09 – 2026-10"
         },
         {
           "id": "reference-populations-project",
@@ -349,8 +393,7 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/research_expansion",
             "private": true
           },
-          "period": "2026-10-06",
-          "sortDate": "2026-10-06"
+          "period": "2026-06 – 2026-07"
         },
         {
           "id": "netflow-project",
@@ -369,7 +412,7 @@
           "repository": {
             "href": "https://github.com/lhpang-stack/jisa-netflow"
           },
-          "period": "2026-09-04",
+          "period": "2026-04 – 2026-05",
           "links": [
             {
               "label": "Data and code",
@@ -381,59 +424,7 @@
               "icon": "doc",
               "href": "https://github.com/lhpang-stack/jisa-netflow/blob/main/REPRODUCTION.md"
             }
-          ],
-          "sortDate": "2026-09-04"
-        },
-        {
-          "title": "Deformable Object Simulation",
-          "period": "2026-09",
-          "description": "I am developing a CPU simulator to study how robots handle fragile objects. I varied the force feedback available to the controller and the penalty for damaging an object. I compared four experimental conditions across three tasks involving thin sheets, eggs, and wine glasses.",
-          "repository": {
-            "href": "https://github.com/lwkobe/Taccel_PRP",
-            "private": true
-          },
-          "domain": "Physics simulation",
-          "glyph": "box",
-          "role": "Solo project",
-          "links": [
-            {
-              "label": "Experiments",
-              "icon": "chart",
-              "href": "https://github.com/lwkobe/Taccel_PRP/blob/main/docs/project-organization/EXPERIMENTS.md",
-              "private": true
-            }
-          ],
-          "id": "contact-simulation",
-          "advisor": "Associate Professor Wei Li",
-          "tags": [
-            "Robot simulation",
-            "Contact mechanics",
-            "Force feedback",
-            "Fragile object handling"
-          ],
-          "sortDate": "2026-09"
-        },
-        {
-          "title": "Vehicle Localization and Control",
-          "period": "2026-07",
-          "description": "I implemented vehicle localization, path planning, and motion control algorithms and integrated them into a single test system. I evaluated the integrated system in simulation and documented its behavior in technical reports.",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/vehicle-motion-process",
-            "private": true
-          },
-          "domain": "Autonomous driving",
-          "glyph": "route",
-          "role": "Solo project",
-          "id": "autonomous-driving",
-          "advisor": "Professor Hongzi Zhu",
-          "context": "SJTU Summer Research Program",
-          "tags": [
-            "Vehicle localization",
-            "Path planning",
-            "Motion control",
-            "Vehicle simulation"
-          ],
-          "sortDate": "2026-07"
+          ]
         }
       ]
     },
@@ -470,41 +461,7 @@
             "ROS 2",
             "Gazebo"
           ],
-          "period": "2026",
-          "sortDate": "2026-12-04"
-        },
-        {
-          "title": "MIPS Processors on FPGA",
-          "context": "Computer Architecture",
-          "description": "I implemented two MIPS processors on an FPGA, one with a single-cycle datapath and one with a five-stage pipeline. I verified instruction execution and pipeline hazard handling using simulation waveforms and hardware tests.",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/CS2306"
-          },
-          "domain": "Computer architecture",
-          "glyph": "cpu",
-          "role": "Solo project",
-          "links": [
-            {
-              "label": "Single-cycle report",
-              "icon": "pdf",
-              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS2306/lab_05/report.pdf"
-            },
-            {
-              "label": "Pipeline report",
-              "icon": "pdf",
-              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS2306/lab_06/report.pdf"
-            }
-          ],
-          "id": "mips",
-          "courseCode": "CS2306",
-          "tags": [
-            "MIPS",
-            "FPGA",
-            "Pipelining",
-            "Hardware verification"
-          ],
-          "period": "2026",
-          "sortDate": "2026-12-04"
+          "period": "2026-11 – 2026-12"
         },
         {
           "title": "MSP430 Embedded Control",
@@ -542,8 +499,7 @@
             "Interrupts",
             "HX711"
           ],
-          "period": "2026",
-          "sortDate": "2026-12-02"
+          "period": "2026-09 – 2026-12"
         },
         {
           "title": "Dual-Arm Block Stacking",
@@ -580,8 +536,45 @@
             "Online reinforcement learning",
             "Robot simulation"
           ],
-          "period": "2026",
-          "sortDate": "2026-11-21"
+          "period": "2026-09 – 2026-12"
+        },
+        {
+          "id": "esp32-board",
+          "title": "ESP32 Control Board",
+          "domain": "Electronics",
+          "glyph": "circuit",
+          "role": "Solo project",
+          "context": "Engineering Practice and Technological Innovation I",
+          "courseCode": "EE1503",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE1503/ESP32"
+          },
+          "description": "I designed an ESP32 schematic and PCB in EasyEDA Pro and checked the layout against the design rules. For the assembly assessment, I soldered the standard course board and scored 99 points.",
+          "tags": [
+            "ESP32",
+            "Schematic capture",
+            "PCB layout",
+            "Design rule checking",
+            "Soldering"
+          ],
+          "links": [
+            {
+              "label": "PCB design",
+              "icon": "archive",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/ESP32_LabLink_R2_ClassReady.epro2"
+            },
+            {
+              "label": "Bill of materials",
+              "icon": "doc",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/BOM.csv"
+            },
+            {
+              "label": "Report",
+              "icon": "pdf",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/report.pdf"
+            }
+          ],
+          "period": "2026-09 – 2026-12"
         },
         {
           "title": "QGIS Mapping and GeoLLM",
@@ -623,47 +616,39 @@
             "QGIS",
             "RoadRunner"
           ],
-          "period": "2026",
-          "sortDate": "2026-11-21"
+          "period": "2026-10 – 2026-11"
         },
         {
-          "id": "esp32-board",
-          "title": "ESP32 Control Board",
-          "domain": "Electronics",
-          "glyph": "circuit",
-          "role": "Solo project",
-          "context": "Engineering Practice and Technological Innovation I",
-          "courseCode": "EE1503",
+          "title": "MIPS Processors on FPGA",
+          "context": "Computer Architecture",
+          "description": "I implemented two MIPS processors on an FPGA, one with a single-cycle datapath and one with a five-stage pipeline. I verified instruction execution and pipeline hazard handling using simulation waveforms and hardware tests.",
           "repository": {
-            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE1503/ESP32"
+            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/CS2306"
           },
-          "description": "I designed an ESP32 schematic and PCB in EasyEDA Pro and checked the layout against the design rules. For the assembly assessment, I soldered the standard course board and scored 99 points.",
-          "tags": [
-            "ESP32",
-            "Schematic capture",
-            "PCB layout",
-            "Design rule checking",
-            "Soldering"
-          ],
+          "domain": "Computer architecture",
+          "glyph": "cpu",
+          "role": "Solo project",
           "links": [
             {
-              "label": "PCB design",
-              "icon": "archive",
-              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/ESP32_LabLink_R2_ClassReady.epro2"
-            },
-            {
-              "label": "Bill of materials",
-              "icon": "doc",
-              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/BOM.csv"
-            },
-            {
-              "label": "Report",
+              "label": "Single-cycle report",
               "icon": "pdf",
-              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/report.pdf"
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS2306/lab_05/report.pdf"
+            },
+            {
+              "label": "Pipeline report",
+              "icon": "pdf",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS2306/lab_06/report.pdf"
             }
           ],
-          "period": "2026",
-          "sortDate": "2026-11-06"
+          "id": "mips",
+          "courseCode": "CS2306",
+          "tags": [
+            "MIPS",
+            "FPGA",
+            "Pipelining",
+            "Hardware verification"
+          ],
+          "period": "2026-09 – 2026-11"
         }
       ],
       "terms": {
@@ -678,8 +663,8 @@
       "items": [
         {
           "title": "SJTU Course Watch",
-          "period": "2026-09",
-          "description": "I built a desktop app that monitors seat availability and alerts students when a class opens. It checks timetable conflicts by week and leaves enrollment to the student. Version 1.0.0 is available for macOS (Apple silicon) and Windows (x64).",
+          "period": "2026-09 – 2026-12",
+          "description": "I built a desktop app that monitors seat availability and alerts students when a class opens. It checks timetable conflicts by week and leaves enrollment to the student. I released v1.0.0 for macOS (Apple silicon) and Windows (x64) on December 20, 2026.",
           "repository": {
             "href": "https://github.com/lhpang-stack/sjtu-course-watch"
           },
@@ -705,8 +690,7 @@
             "Desktop notifications",
             "macOS",
             "Windows"
-          ],
-          "sortDate": "2026-09"
+          ]
         }
       ]
     }

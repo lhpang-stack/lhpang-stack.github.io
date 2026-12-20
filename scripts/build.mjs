@@ -118,7 +118,7 @@ function publication(item) {
     <div class="meta">
       <b class="venue">${escapeHtml(venue)} ${year}<span class="rank">CCF-${ccf}</span></b>
       <span class="status ${state}">${escapeHtml(status)}</span>
-      ${date ? `<time datetime="${escapeHtml(date)}">${date}</time>` : ""}
+      ${date ? `<time datetime="${escapeHtml(date)}">${icon("calendar")}${date}</time>` : ""}
     </div>
     <h3>${escapeHtml(title)}${permalink(item)}</h3>
     <p class="authors">${names}${authors.length === 1 ? '<span class="sole">(sole author)</span>' : ""}</p>
@@ -133,7 +133,7 @@ function publication(item) {
 }
 
 function project(item, course = false) {
-  for (const key of ["title", "domain", "role", "description", "period", "sortDate", "tags"]) {
+  for (const key of ["title", "domain", "role", "description", "period", "tags"]) {
     if (!item[key]) throw new Error(`Project missing ${key}: ${item.title}`);
   }
   const paper = data.publications.find(p => p.id === item.paper);
@@ -144,7 +144,7 @@ function project(item, course = false) {
   return `<article class="project" id="${item.id}">
     <div class="meta">
       <b>${icon(item.glyph || "stack")}${escapeHtml(item.domain)}</b>
-      <span class="period">${escapeHtml(item.period)}</span>
+      <span class="period">${icon("calendar")}${escapeHtml(item.period)}</span>
     </div>
     <${heading} class="project-title">${escapeHtml(item.title)}${permalink(item)}</${heading}>
     <p class="credit">${credit}</p>
@@ -165,11 +165,15 @@ function projectList(group) {
   }).join("\n");
 }
 
-// Keep presentation dates independent from the chronology used by all filters.
+// Ongoing projects first, then newest end month and newest start month.
+function projectDateKey({period}) {
+  const [start, end = start] = period.split(" – ");
+  return (end === "Present" ? "9999-12" : end) + start;
+}
 const chronologicalGroups = [];
 for (const {item, category, index} of data.projects.flatMap((category, index) =>
   category.items.map(item => ({item, category, index})))
-  .sort((a, b) => b.item.sortDate.localeCompare(a.item.sortDate))) {
+  .sort((a, b) => projectDateKey(b.item).localeCompare(projectDateKey(a.item)))) {
   const previous = chronologicalGroups.at(-1);
   if (previous?.index === index) previous.items.push(item);
   else chronologicalGroups.push({...category, index, items: [item]});
