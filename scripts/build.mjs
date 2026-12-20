@@ -101,11 +101,9 @@ function publication(item) {
     return `<span>${label}${index < authors.length - 1 ? "," : ""}</span>`;
   }).join(" ");
   const study = entries.find(entry => entry.paper === item.id);
-  const when = submitted;
-  const date = when ? new Date(when).toLocaleDateString("en-US", {
-    timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
-  }) : "";
-  const state = ["Accepted", "Published", "Published online"].includes(status) ? "confirmed" : status === "Under Review" ? "review" : "pending";
+  const date = submitted;
+  if (!["Accepted", "Processing"].includes(status)) throw new Error("Invalid publication status");
+  const state = status === "Accepted" ? "confirmed" : "pending";
   const citeBtn = `<button type="button" class="cite-btn" hidden aria-expanded="false" aria-controls="bib-${item.id}">${icon("quote")}Cite</button>`;
   const extra = [
     citeBtn,
@@ -116,12 +114,11 @@ function publication(item) {
     <div class="meta">
       <b class="venue">${escapeHtml(venue)} ${year}<span class="rank">CCF-${ccf}</span></b>
       <span class="status ${state}">${escapeHtml(status)}</span>
-      ${date ? `<time datetime="${escapeHtml(when)}">${icon("calendar")}Submitted ${date}</time>` : ""}
+      ${date ? `<time datetime="${escapeHtml(date)}">${date}</time>` : ""}
     </div>
     <h3>${escapeHtml(title)}${permalink(item)}</h3>
     <p class="authors">${names}${authors.length === 1 ? '<span class="sole">(sole author)</span>' : ""}</p>
     <p class="outlet">${escapeHtml(venues[venue])}${item.doi ? `, <strong>${escapeHtml(item.volume)}</strong> (${escapeHtml(item.month)} ${year}), Article ${escapeHtml(item.article)}` : ""}</p>
-    ${item.confirmed ? `<p>Online status confirmed on ${new Date(item.confirmed).toLocaleDateString("en-US", {timeZone:"UTC",dateStyle:"long"})}</p>` : ""}
     ${resources(item, true, extra)}
     <div class="bib-drawer" id="bib-${item.id}" hidden>
       <div class="bib-head"><span>BibTeX Citation</span><button type="button" class="bib-copy">${icon("copy")}<span>Copy BibTeX</span></button></div>
@@ -131,7 +128,7 @@ function publication(item) {
 }
 
 function project(item, course = false) {
-  for (const key of ["title", "domain", "role", "description", ...(course ? [] : ["period"]), "tags"]) {
+  for (const key of ["title", "domain", "role", "description", "period", "sortDate", "tags"]) {
     if (!item[key]) throw new Error(`Project missing ${key}: ${item.title}`);
   }
   const paper = data.publications.find(p => p.id === item.paper);
@@ -142,7 +139,7 @@ function project(item, course = false) {
   return `<article class="project" id="${item.id}">
     <div class="meta">
       <b>${icon(item.glyph || "stack")}${escapeHtml(item.domain)}</b>
-      ${course ? "" : `<span class="period">${icon("calendar")}${escapeHtml(item.period)}</span>`}
+      <span class="period">${escapeHtml(item.period)}</span>
     </div>
     <${heading} class="project-title">${escapeHtml(item.title)}${permalink(item)}</${heading}>
     <p class="credit">${credit}</p>
@@ -157,17 +154,21 @@ function project(item, course = false) {
 function projectList(group) {
   const list = (items, course) => `<div class="project-list">${items.map(item => project(item, course)).join("\n")}</div>`;
   if (group.group !== "Coursework") return list(group.items, false);
-  const courses = new Map();
-  for (const item of group.items) {
-    if (!group.terms?.[item.courseCode] || !item.context) throw new Error("Missing course for " + item.title);
-    if (!courses.has(item.courseCode)) courses.set(item.courseCode, []);
-    courses.get(item.courseCode).push(item);
-  }
-  return [...courses].map(([code, items]) =>
-    `<div class="course"><h4>${icon("book")}<span>${escapeHtml(code)}</span> ${escapeHtml(items[0].context)}<span class="period">${icon("calendar")}${escapeHtml(group.terms[code])}</span></h4>${list(items, true)}</div>`
-  ).join("\n");
+  return group.items.map(item => {
+    const code = item.courseCode;
+    return `<div class="course"><h4>${icon("book")}<span>${escapeHtml(code)}</span> ${escapeHtml(item.context)}</h4>${list([item], true)}</div>`;
+  }).join("\n");
 }
 
+// Keep presentation dates independent from the chronology used by all filters.
+const chronologicalGroups = [];
+for (const {item, category, index} of data.projects.flatMap((category, index) =>
+  category.items.map(item => ({item, category, index})))
+  .sort((a, b) => b.item.sortDate.localeCompare(a.item.sortDate))) {
+  const previous = chronologicalGroups.at(-1);
+  if (previous?.index === index) previous.items.push(item);
+  else chronologicalGroups.push({...category, index, items: [item]});
+}
 const filters = [{ group: "All", items: data.projects.flatMap(g => g.items) }, ...data.projects]
   .map(({group, items}, i) =>
     `<button type="button" data-group="${i}" aria-pressed="${i === 0}" aria-controls="project-list">${escapeHtml(group)} <span>${items.length}</span></button>`).join("");
@@ -179,7 +180,7 @@ function bio(p) {
 }
 if (!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(profile.orcid)) throw new Error("Invalid ORCID");
 const affiliation = `<a href="${href(profile.universityUrl)}" ${external}>${escapeHtml(profile.university)}${icon("external")}</a>`;
-const pubConfirmedCount = data.publications.filter(p => ["Accepted", "Published", "Published online"].includes(p.status)).length;
+const pubConfirmedCount = data.publications.filter(p => p.status === "Accepted").length;
 const pubPendingCount = data.publications.length - pubConfirmedCount;
 const totalProjects = data.projects.reduce((sum, g) => sum + g.items.length, 0);
 const content = {
@@ -190,8 +191,8 @@ const content = {
   ).join("")}</dl>`,
   publications: `<div class="pub-filters" role="group" aria-label="Filter publications" hidden>
       <button type="button" data-pub-filter="all" aria-pressed="true">All <span>${data.publications.length}</span></button>
-      <button type="button" data-pub-filter="confirmed" aria-pressed="false">Published <span>${pubConfirmedCount}</span></button>
-      <button type="button" data-pub-filter="active" aria-pressed="false">Under Review &amp; Submitted <span>${pubPendingCount}</span></button>
+      <button type="button" data-pub-filter="confirmed" aria-pressed="false">Accepted <span>${pubConfirmedCount}</span></button>
+      <button type="button" data-pub-filter="active" aria-pressed="false">Processing <span>${pubPendingCount}</span></button>
     </div>
     ${data.publications.map(publication).join("\n")}`,
   projects: `<div class="filters" role="group" aria-label="Filter projects" hidden>${filters}</div>
@@ -205,7 +206,7 @@ const content = {
       <div class="active-tag" hidden></div>
       <span class="match-count" aria-live="polite">Showing ${totalProjects} of ${totalProjects}</span>
     </div>
-    <div id="project-list">${data.projects.map((category, i) => `<div class="project-group" data-category="${i+1}">
+    <div id="project-list">${chronologicalGroups.map(category => `<div class="project-group" data-category="${category.index+1}">
       <h3>${escapeHtml(category.group)}</h3>${projectList(category)}
     </div>`).join("\n")}</div>
     <div class="empty-projects" hidden>

@@ -32,29 +32,19 @@ function texEscape(value = "") {
     .replaceAll("”", "''");
 }
 
-function formatSubmitted(iso) {
-  if (!iso) return "";
-  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", {
-    timeZone: "UTC",
-    month: "short",
-    day: "numeric",
-    year: "numeric"
-  });
-}
-
 const pubLines = publications.map(p => {
   const venueFull = texEscape(venues[p.venue] || p.venue);
   const authors = p.authors
     .map(a => (a === profile.name ? `\\textbf{${texEscape(a)}}` : texEscape(a)))
     .join(", ");
   const sole = p.authors.length === 1 ? " (sole author)" : "";
-  const statusTag = p.status === "Published online"
-    ? `\\statusconfirmed{Published online}`
+  const statusTag = p.status === "Accepted"
+    ? `\\statusconfirmed{Accepted}`
     : `\\statusreview{${texEscape(p.status)}}`;
   const titleText = texEscape(p.title) + (/[?!.]$/.test(p.title.trim()) ? "" : ".");
   const outletInfo = p.doi
     ? `\\textit{${venueFull}}, Vol.~${texEscape(p.volume)} (${texEscape(p.month)} ${p.year}), Article ${texEscape(p.article)}. \\href{https://doi.org/${p.doi}}{doi:${texEscape(p.doi).replace("/", "/\\allowbreak ")}}`
-    : `\\textit{${venueFull}} (${texEscape(p.venue)} ${p.year}, CCF-${texEscape(p.ccf)}) --- Submitted ${texEscape(formatSubmitted(p.submitted))}.`;
+    : `\\textit{${venueFull}} (${texEscape(p.venue)} ${p.year}, CCF-${texEscape(p.ccf)}) --- ${texEscape(p.submitted)}.`;
   return `\\item ${authors}${sole}. \`\`${titleText}'' ${outletInfo} ${statusTag}`;
 }).join("\n\n");
 

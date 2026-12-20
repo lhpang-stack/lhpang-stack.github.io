@@ -181,6 +181,7 @@
   function applyProjectFilters(animate) {
     const q = searchQuery.trim().toLowerCase();
     let visibleCount = 0;
+    let lastCategory = null;
 
     for (const group of groups) {
       const inGroup = activeGroup === "0" || activeGroup === group.dataset.category;
@@ -190,7 +191,7 @@
       }
       let groupVisible = 0;
       for (const proj of group.querySelectorAll(".project")) {
-        const textBlob = (proj.textContent || "").toLowerCase();
+        const textBlob = (proj.closest(".course") || proj).textContent.toLowerCase();
         const matchesQuery = !q || textBlob.includes(q);
         const tags = [...proj.querySelectorAll(".tags li")].map(li => li.textContent);
         const matchesTag = !activeTag || tags.includes(activeTag);
@@ -206,6 +207,10 @@
         course.hidden = !hasVisible;
       }
       group.hidden = groupVisible === 0;
+      if (!group.hidden) {
+        group.querySelector("h3").hidden = lastCategory === group.dataset.category;
+        lastCategory = group.dataset.category;
+      }
       if (animate && !group.hidden && !reduced.matches) {
         group.animate?.([{opacity: 0.65, transform: "translateY(4px)"}, {opacity: 1, transform: "none"}],
           {duration: 210, easing: "ease-out"});

@@ -60,7 +60,7 @@
       "venue": "JCS",
       "year": 2026,
       "ccf": "B",
-      "status": "Awaiting Admin Processing",
+      "status": "Processing",
       "title": "When Does One Extra Bit Improve a Software Rebuild Audit?",
       "authors": [
         "Linhan Pang"
@@ -80,7 +80,7 @@
       "venue": "MLJ",
       "year": 2026,
       "ccf": "B",
-      "status": "Technical Check in Progress",
+      "status": "Processing",
       "title": "How many batch counts suffice to rank predictions for review?",
       "authors": [
         "Linhan Pang"
@@ -102,7 +102,7 @@
       "venue": "IJICS",
       "year": 2026,
       "ccf": "C",
-      "status": "Submitted",
+      "status": "Processing",
       "title": "Certifying Evidence Recoverability under Dual Budgets in Provenance Investigation",
       "authors": [
         "Linhan Pang"
@@ -122,7 +122,7 @@
       "venue": "IJICS",
       "year": 2026,
       "ccf": "C",
-      "status": "Submitted",
+      "status": "Processing",
       "title": "Certifying incident coverage comparisons for fixed alert review lists",
       "authors": [
         "Linhan Pang"
@@ -142,7 +142,7 @@
       "venue": "IJICS",
       "year": 2026,
       "ccf": "C",
-      "status": "Under Review",
+      "status": "Processing",
       "title": "Normal reference populations and review budgets in low false-alarm intrusion detection",
       "authors": [
         "Linhan Pang"
@@ -162,7 +162,7 @@
       "venue": "JISA",
       "year": 2027,
       "ccf": "C",
-      "status": "Published online",
+      "status": "Accepted",
       "title": "Auditable feature-importance allocation for low-false-positive NetFlow anomaly detection",
       "authors": [
         "Linhan Pang"
@@ -195,7 +195,10 @@
       "volume": "105",
       "article": "104752",
       "month": "March",
-      "confirmed": "2026-12-15"
+      "confirmed": "2026-12-15",
+      "repository": {
+        "href": "https://github.com/lhpang-stack/jisa-netflow"
+      }
     }
   ],
   "projects": [
@@ -220,7 +223,8 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase6_risk_audit",
             "private": true
           },
-          "period": "Submitted Dec 15, 2026"
+          "period": "2026-12-15",
+          "sortDate": "2026-12-15"
         },
         {
           "id": "batch-counts-project",
@@ -239,7 +243,8 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase5_robust_review",
             "private": true
           },
-          "period": "Submitted Dec 15, 2026"
+          "period": "2026-12-15",
+          "sortDate": "2026-12-15"
         },
         {
           "id": "evidence-recovery-project",
@@ -258,7 +263,8 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase4_provenance_investigation",
             "private": true
           },
-          "period": "Submitted Nov 28, 2026"
+          "period": "2026-11-28",
+          "sortDate": "2026-11-28"
         },
         {
           "id": "incident-coverage-project",
@@ -277,11 +283,12 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase3_alert_replay",
             "private": true
           },
-          "period": "Submitted Nov 26, 2026"
+          "period": "2026-11-26",
+          "sortDate": "2026-11-26"
         },
         {
           "title": "Bimanual Imitation Learning",
-          "period": "Oct 19 – Nov 6, 2026",
+          "period": "2026-10-19 – 2026-11-06",
           "description": "I designed a task in which two robot arms take turns placing plastic eggs on a plate. I collected 450 demonstrations, trained four policies, and deployed each one on I²RT hardware. All four policies completed the task on the robot.",
           "repository": {
             "href": "https://github.com/lhpang-stack/mvig-dual-egg-personal-2026",
@@ -313,7 +320,8 @@
             "π₀",
             "π₀.₅",
             "Robot deployment"
-          ]
+          ],
+          "sortDate": "2026-11-06"
         },
         {
           "id": "reference-populations-project",
@@ -332,11 +340,39 @@
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/research_expansion",
             "private": true
           },
-          "period": "Submitted Oct 6, 2026"
+          "period": "2026-10-06",
+          "sortDate": "2026-10-06"
+        },
+        {
+          "id": "netflow-project",
+          "title": "Feature Weighting for NetFlow",
+          "domain": "Network security",
+          "glyph": "chart",
+          "description": "I developed GC-FIW to preserve the total weight of each feature group after encoding. Across four benchmarks, per-column weight floors inflated the largest group weights by a median factor of 18–101. At a calibrated 1% false-positive rate, macro recall across known attack families rose from 62.18% to 74.42% on CSE-CIC-IDS2018 and from 37.94% to 41.62% on ToN-IoT.",
+          "tags": [
+            "NetFlow",
+            "Feature weighting",
+            "GC-FIW",
+            "Reproducible evaluation"
+          ],
+          "paper": "netflow",
+          "role": "Solo project",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/jisa-netflow"
+          },
+          "period": "2026-09-04",
+          "links": [
+            {
+              "label": "Data & Code",
+              "href": "https://doi.org/10.17632/cnv4m8g6nj.1",
+              "icon": "code"
+            }
+          ],
+          "sortDate": "2026-09-04"
         },
         {
           "title": "Deformable Object Simulation",
-          "period": "Sep 2026 – Present",
+          "period": "2026-09",
           "description": "I am developing a CPU simulator to study how robots handle fragile objects. I varied the force feedback available to the controller and the penalty for damaging an object. I compared four experimental conditions across three tasks involving thin sheets, eggs, and wine glasses.",
           "repository": {
             "href": "https://github.com/lwkobe/Taccel_PRP",
@@ -359,31 +395,12 @@
             "Physics simulation",
             "Contact mechanics",
             "Force feedback"
-          ]
-        },
-        {
-          "id": "netflow-project",
-          "title": "Feature Weighting for NetFlow",
-          "domain": "Network security",
-          "glyph": "chart",
-          "description": "I developed GC-FIW to preserve the total weight of each feature group after encoding. Across four benchmarks, per-column weight floors inflated the largest group weights by a median factor of 18–101. At a calibrated 1% false-positive rate, macro recall across known attack families rose from 62.18% to 74.42% on CSE-CIC-IDS2018 and from 37.94% to 41.62% on ToN-IoT.",
-          "tags": [
-            "NetFlow",
-            "Feature weighting",
-            "GC-FIW",
-            "Reproducible evaluation"
           ],
-          "paper": "netflow",
-          "role": "Solo project",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/manuscript_jisa_r1",
-            "private": true
-          },
-          "period": "Submitted Sep 4, 2026"
+          "sortDate": "2026-09"
         },
         {
           "title": "Vehicle Localization and Control",
-          "period": "Jul 2026 – Present",
+          "period": "2026-07",
           "description": "I implemented vehicle localization, path planning, and motion control algorithms and integrated them into a single test system. I evaluated the integrated system in simulation and documented its behavior in technical reports.",
           "repository": {
             "href": "https://github.com/lhpang-stack/vehicle-motion-process",
@@ -400,7 +417,8 @@
             "Path planning",
             "Motion control",
             "Simulation"
-          ]
+          ],
+          "sortDate": "2026-07"
         }
       ]
     },
@@ -408,59 +426,22 @@
       "group": "Coursework",
       "items": [
         {
-          "title": "Dual-Arm Block Stacking",
-          "context": "Reinforcement Learning",
-          "description": "In October 2026, I trained a vision-based policy from demonstrations to stack four blocks with two robot arms. In paired simulations, I compared the original policy with one refined through online reinforcement learning. Both policies completed the four-block stack in 10 of 12 trials.",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/dual-arm-block-stacking",
-            "private": true
-          },
-          "links": [
-            {
-              "label": "Course archive",
-              "href": "https://github.com/lhpang-stack/sjtu-cs3316-rl/tree/main/project/dual-arm-block-stacking",
-              "private": true,
-              "icon": "archive"
-            },
-            {
-              "label": "Report",
-              "icon": "pdf",
-              "href": "https://github.com/lhpang-stack/sjtu-cs3316-rl/blob/main/project/dual-arm-block-stacking/deliverables/simulation-report.pdf",
-              "private": true
-            },
-            {
-              "label": "Simulation",
-              "icon": "video",
-              "href": "https://github.com/lhpang-stack/sjtu-cs3316-rl/blob/main/project/dual-arm-block-stacking/deliverables/v8-simulated-replay.mp4",
-              "private": true
-            }
-          ],
-          "domain": "Robot learning",
-          "glyph": "blocks",
-          "role": "Solo project",
-          "id": "stacking",
-          "courseCode": "CS3316",
-          "tags": [
-            "Robot simulation",
-            "Imitation learning",
-            "Online reinforcement learning",
-            "Bimanual manipulation"
-          ]
-        },
-        {
           "title": "UAV Tracking and Dynamic Grasping",
           "context": "Engineering Practice and Technological Innovation II",
           "description": "I compared two approaches to tracking a moving vehicle with a drone in ROS 2 and Gazebo. One used ground-truth positions, while the other relied on visual feedback. I reproduced DualLQR and evaluated its performance on moving targets in simulation.",
           "repository": {
-            "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/02-uav",
-            "private": true
+            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE0503/DualLQR"
           },
           "links": [
             {
-              "label": "DualLQR report",
+              "label": "Report",
               "icon": "pdf",
-              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/blob/main/02-uav/duallqr/%E8%AF%BE%E7%A8%8B%E6%8A%A5%E5%91%8A.pdf",
-              "private": true
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/DualLQR/report.pdf"
+            },
+            {
+              "label": "Trial data",
+              "icon": "doc",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/DualLQR/P3/formal/per_trial.csv"
             }
           ],
           "domain": "ROS 2 and Gazebo",
@@ -473,71 +454,30 @@
             "Gazebo",
             "Visual tracking",
             "DualLQR"
-          ]
-        },
-        {
-          "title": "QGIS Mapping and GeoLLM",
-          "context": "Engineering Practice and Technological Innovation II",
-          "description": "I mapped campus roads, buildings, and points of interest in QGIS, then used RoadRunner to build a simulation of the campus road network. I connected QGIS to a local language model so users could query the map in natural language.",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/03-gis",
-            "private": true
-          },
-          "domain": "Geospatial computing",
-          "glyph": "map",
-          "role": "Solo project",
-          "links": [
-            {
-              "label": "Map",
-              "icon": "map",
-              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/blob/main/03-gis/%E6%88%90%E6%9E%9C/%E6%A0%A1%E5%9B%AD%E5%9C%B0%E7%89%A9%E4%B8%8EPOI%E5%9C%B0%E5%9B%BE.png",
-              "private": true
-            },
-            {
-              "label": "GeoLLM code",
-              "icon": "code",
-              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/tree/main/03-gis/%E5%BD%93%E5%89%8D%E6%BA%90%E7%A0%81",
-              "private": true
-            },
-            {
-              "label": "Report",
-              "href": "https://github.com/lhpang-stack/sjtu-ee0503-2026-fall/blob/main/03-gis/%E6%8A%A5%E5%91%8A/%E7%BB%9F%E4%B8%80%E6%8A%A5%E5%91%8A/english.pdf",
-              "icon": "pdf",
-              "private": true
-            }
           ],
-          "id": "geollm",
-          "courseCode": "EE0503",
-          "tags": [
-            "QGIS",
-            "RoadRunner",
-            "GeoLLM",
-            "Spatial queries"
-          ]
+          "period": "2026",
+          "sortDate": "2026-12-04"
         },
         {
           "title": "MIPS Processors on FPGA",
           "context": "Computer Architecture",
           "description": "I implemented two MIPS processors on an FPGA, one with a single-cycle datapath and one with a five-stage pipeline. I verified instruction execution and pipeline hazard handling using simulation waveforms and hardware tests.",
           "repository": {
-            "href": "https://github.com/lhpang-stack/CS2306",
-            "private": true
+            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/CS2306"
           },
           "domain": "Computer architecture",
           "glyph": "cpu",
           "role": "Solo project",
           "links": [
             {
-              "label": "Single-cycle report",
+              "label": "Lab 5",
               "icon": "pdf",
-              "href": "https://github.com/lhpang-stack/CS2306/blob/main/lab_05/report/report.pdf",
-              "private": true
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS2306/lab_05/report.pdf"
             },
             {
-              "label": "Pipeline report",
+              "label": "Lab 6",
               "icon": "pdf",
-              "href": "https://github.com/lhpang-stack/CS2306/blob/main/lab_06/report/report.pdf",
-              "private": true
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS2306/lab_06/report.pdf"
             }
           ],
           "id": "mips",
@@ -547,37 +487,35 @@
             "MIPS",
             "Pipelining",
             "Hardware verification"
-          ]
+          ],
+          "period": "2026",
+          "sortDate": "2026-12-04"
         },
         {
           "title": "MSP430 Embedded Control",
           "context": "Engineering Practice and Technological Innovation I",
           "description": "I used interrupts and timers to implement nonblocking LED control and a two-button safety interlock for a water dispenser. I also built an HX711 digital scale with calibration, tare, unit conversion, and a desktop readout.",
           "repository": {
-            "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026",
-            "private": true
+            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE1503/MSP430"
           },
           "domain": "Embedded systems",
           "glyph": "circuit",
           "role": "Solo project",
           "links": [
             {
-              "label": "Firmware",
-              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/02_MSP430/Projects",
+              "label": "Projects",
               "icon": "code",
-              "private": true
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE1503/MSP430/Projects"
             },
             {
               "label": "Reports",
-              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/02_MSP430/Reports",
-              "icon": "doc",
-              "private": true
+              "icon": "archive",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE1503/MSP430/Reports"
             },
             {
-              "label": "Scale demo",
-              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/blob/main/02_MSP430/Video/%E7%BB%BC%E5%90%88%E5%AE%9E%E9%AA%8C3%E6%BC%94%E7%A4%BA%E8%A7%86%E9%A2%91.mp4",
+              "label": "Demo",
               "icon": "video",
-              "private": true
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/MSP430/demo.mp4"
             }
           ],
           "id": "embedded-systems",
@@ -588,7 +526,90 @@
             "Interrupts",
             "Finite-state machines",
             "HX711"
-          ]
+          ],
+          "period": "2026",
+          "sortDate": "2026-12-02"
+        },
+        {
+          "title": "Dual-Arm Block Stacking",
+          "context": "Reinforcement Learning",
+          "description": "In October 2026, I trained a vision-based policy from demonstrations to stack four blocks with two robot arms. In paired simulations, I compared the original policy with one refined through online reinforcement learning. Both policies completed the four-block stack in 10 of 12 trials.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/CS3316"
+          },
+          "links": [
+            {
+              "label": "Report",
+              "icon": "pdf",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS3316/simulation-report.pdf"
+            },
+            {
+              "label": "Training curves",
+              "icon": "pdf",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS3316/training-curves.pdf"
+            },
+            {
+              "label": "Replay",
+              "icon": "video",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS3316/replay.mp4"
+            }
+          ],
+          "domain": "Robot learning",
+          "glyph": "blocks",
+          "role": "Solo project",
+          "id": "stacking",
+          "courseCode": "CS3316",
+          "tags": [
+            "Robot simulation",
+            "Imitation learning",
+            "Online reinforcement learning",
+            "Bimanual manipulation"
+          ],
+          "period": "2026",
+          "sortDate": "2026-11-21"
+        },
+        {
+          "title": "QGIS Mapping and GeoLLM",
+          "context": "Engineering Practice and Technological Innovation II",
+          "description": "I mapped campus roads, buildings, and points of interest in QGIS, then used RoadRunner to build a simulation of the campus road network. I connected QGIS to a local language model so users could query the map in natural language.",
+          "repository": {
+            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE0503/GeoLLM"
+          },
+          "domain": "Geospatial computing",
+          "glyph": "map",
+          "role": "Solo project",
+          "links": [
+            {
+              "label": "Results",
+              "icon": "doc",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/GeoLLM/distance_chart.png"
+            },
+            {
+              "label": "Source",
+              "icon": "code",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE0503/GeoLLM/src"
+            },
+            {
+              "label": "Report",
+              "icon": "pdf",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/GeoLLM/english.pdf"
+            },
+            {
+              "label": "中文报告",
+              "icon": "pdf",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/GeoLLM/main.pdf"
+            }
+          ],
+          "id": "geollm",
+          "courseCode": "EE0503",
+          "tags": [
+            "QGIS",
+            "RoadRunner",
+            "GeoLLM",
+            "Spatial queries"
+          ],
+          "period": "2026",
+          "sortDate": "2026-11-21"
         },
         {
           "id": "esp32-board",
@@ -599,8 +620,7 @@
           "context": "Engineering Practice and Technological Innovation I",
           "courseCode": "EE1503",
           "repository": {
-            "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026",
-            "private": true
+            "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE1503/ESP32"
           },
           "description": "I designed an ESP32 schematic and PCB in EasyEDA Pro and checked the layout against the design rules. For the assembly assessment, I soldered the standard course board and scored 99 points.",
           "tags": [
@@ -611,24 +631,23 @@
           ],
           "links": [
             {
-              "label": "Board design",
-              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/01_ESP32/01_%E4%B8%AA%E4%BA%BA%E8%AE%BE%E8%AE%A1",
-              "icon": "code",
-              "private": true
+              "label": "Design",
+              "icon": "archive",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/ESP32_LabLink_R2_ClassReady.epro2"
             },
             {
-              "label": "Assembly photos",
-              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/01_ESP32/03_%E7%84%8A%E8%A3%85%E6%88%90%E5%93%81",
-              "icon": "archive",
-              "private": true
+              "label": "BOM",
+              "icon": "doc",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/BOM.csv"
             },
             {
               "label": "Report",
-              "href": "https://github.com/lhpang-stack/engineering-practice-innovation-i-2026/tree/main/01_ESP32/04_%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A",
-              "icon": "doc",
-              "private": true
+              "icon": "pdf",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/report.pdf"
             }
-          ]
+          ],
+          "period": "2026",
+          "sortDate": "2026-11-06"
         }
       ],
       "terms": {
@@ -643,21 +662,19 @@
       "items": [
         {
           "title": "SJTU Course Watch",
-          "period": "Sep 2026",
-          "description": "I built a desktop app that alerts students when a place opens in a class. Students complete enrollment through the university portal. I released version 1.0.1 for macOS and Windows.",
+          "period": "2026-09",
+          "description": "I built a desktop app that monitors seat availability and alerts students when a class opens. It checks timetable conflicts by week and leaves enrollment to the student. Version 1.0.0 is available for macOS (Apple silicon) and Windows (x64).",
           "repository": {
-            "href": "https://github.com/lhpang-stack/sjtu-course-watch",
-            "private": true
+            "href": "https://github.com/lhpang-stack/sjtu-course-watch"
           },
           "domain": "Desktop software",
           "glyph": "bell",
           "role": "Solo project",
           "links": [
             {
-              "label": "Releases",
+              "label": "Release v1.0.0",
               "icon": "package",
-              "href": "https://github.com/lhpang-stack/sjtu-course-watch/releases/tag/v1.0.1",
-              "private": true
+              "href": "https://github.com/lhpang-stack/sjtu-course-watch/releases/tag/v1.0.0"
             }
           ],
           "id": "course-watch",
@@ -666,7 +683,8 @@
             "Notifications",
             "macOS",
             "Windows"
-          ]
+          ],
+          "sortDate": "2026-09"
         }
       ]
     }
