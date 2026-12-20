@@ -300,6 +300,16 @@
     li.tabIndex = 0;
     li.title = "Filter projects by " + li.textContent;
     const toggleTag = () => {
+      if (li.closest(".paper")) {
+        activeTag = li.textContent;
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        const all = filters.querySelector('[data-group="0"]');
+        filterProjects(all, false);
+        all.focus({preventScroll: true});
+        document.querySelector("#projects").scrollIntoView({block: "start"});
+        return;
+      }
       activeTag = activeTag === li.textContent ? "" : li.textContent;
       applyProjectFilters(true);
     };

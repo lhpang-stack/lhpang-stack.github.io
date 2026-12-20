@@ -169,9 +169,14 @@
       ],
       "links": [
         {
-          "label": "Data & Code",
+          "label": "Data and code",
           "href": "https://doi.org/10.17632/cnv4m8g6nj.1",
-          "icon": "code"
+          "icon": "database"
+        },
+        {
+          "label": "Supplement",
+          "icon": "pdf",
+          "href": "https://github.com/lhpang-stack/jisa-netflow/blob/main/supplement/historical_supplement.pdf"
         },
         {
           "label": "BibTeX",
@@ -233,9 +238,10 @@
           "glyph": "chart",
           "description": "I studied how many aggregate counts a reviewer needs to rank predictions across batches and when those counts leave the ordering uncertain.",
           "tags": [
-            "Learning to rank",
+            "Prediction ranking",
+            "Batch counts",
             "Aggregate statistics",
-            "Uncertainty analysis"
+            "Ranking uncertainty"
           ],
           "paper": "batch-counts",
           "role": "Solo project",
@@ -253,8 +259,9 @@
           "glyph": "network",
           "description": "I studied which pieces of evidence an investigator can recover from provenance records when two separate resource limits constrain the search.",
           "tags": [
-            "Provenance analysis",
             "Digital forensics",
+            "Data provenance",
+            "Evidence recovery",
             "Constrained search"
           ],
           "paper": "evidence-recovery",
@@ -273,6 +280,7 @@
           "glyph": "shield",
           "description": "I developed a way to compare fixed lists of security alerts and determine when one list covers more distinct incidents than another.",
           "tags": [
+            "Network security",
             "Alert triage",
             "Incident coverage",
             "Comparative evaluation"
@@ -302,7 +310,7 @@
               "icon": "github"
             },
             {
-              "label": "Videos",
+              "label": "Robot demos",
               "icon": "video",
               "href": "https://github.com/lhpang-stack/mvig-dual-egg-personal-2026/tree/main/presentation/videos",
               "private": true
@@ -315,11 +323,11 @@
           "advisor": "Professor Cewu Lu",
           "tags": [
             "Imitation learning",
+            "Bimanual manipulation",
             "ACT",
             "Diffusion Policy",
             "π₀",
-            "π₀.₅",
-            "Robot deployment"
+            "π₀.₅"
           ],
           "sortDate": "2026-11-06"
         },
@@ -330,9 +338,10 @@
           "glyph": "network",
           "description": "I examined how the choice of normal traffic affects intrusion detection at low false alarm rates and how much an analyst can investigate within a fixed review budget.",
           "tags": [
-            "Anomaly detection",
+            "Intrusion detection",
             "Threshold calibration",
-            "Network traffic analysis"
+            "False alarm rates",
+            "Review budgets"
           ],
           "paper": "reference-populations",
           "role": "Solo project",
@@ -350,10 +359,10 @@
           "glyph": "chart",
           "description": "I developed GC-FIW to preserve the total weight of each feature group after encoding. Across four benchmarks, per-column weight floors inflated the largest group weights by a median factor of 18–101. At a calibrated 1% false-positive rate, macro recall across known attack families rose from 62.18% to 74.42% on CSE-CIC-IDS2018 and from 37.94% to 41.62% on ToN-IoT.",
           "tags": [
+            "Intrusion detection",
             "NetFlow",
-            "Feature weighting",
-            "GC-FIW",
-            "Reproducible evaluation"
+            "Autoencoders",
+            "Feature weighting"
           ],
           "paper": "netflow",
           "role": "Solo project",
@@ -363,9 +372,14 @@
           "period": "2026-09-04",
           "links": [
             {
-              "label": "Data & Code",
+              "label": "Data and code",
               "href": "https://doi.org/10.17632/cnv4m8g6nj.1",
-              "icon": "code"
+              "icon": "database"
+            },
+            {
+              "label": "Reproduction guide",
+              "icon": "doc",
+              "href": "https://github.com/lhpang-stack/jisa-netflow/blob/main/REPRODUCTION.md"
             }
           ],
           "sortDate": "2026-09-04"
@@ -392,9 +406,10 @@
           "id": "contact-simulation",
           "advisor": "Associate Professor Wei Li",
           "tags": [
-            "Physics simulation",
+            "Robot simulation",
             "Contact mechanics",
-            "Force feedback"
+            "Force feedback",
+            "Fragile object handling"
           ],
           "sortDate": "2026-09"
         },
@@ -416,7 +431,7 @@
             "Vehicle localization",
             "Path planning",
             "Motion control",
-            "Simulation"
+            "Vehicle simulation"
           ],
           "sortDate": "2026-07"
         }
@@ -440,20 +455,20 @@
             },
             {
               "label": "Trial data",
-              "icon": "doc",
+              "icon": "database",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/DualLQR/P3/formal/per_trial.csv"
             }
           ],
-          "domain": "ROS 2 and Gazebo",
+          "domain": "Aerial robotics",
           "glyph": "drone",
           "role": "Solo project",
           "id": "aerial-tracking",
           "courseCode": "EE0503",
           "tags": [
-            "ROS 2",
-            "Gazebo",
             "Visual tracking",
-            "DualLQR"
+            "DualLQR",
+            "ROS 2",
+            "Gazebo"
           ],
           "period": "2026",
           "sortDate": "2026-12-04"
@@ -470,12 +485,12 @@
           "role": "Solo project",
           "links": [
             {
-              "label": "Lab 5",
+              "label": "Single-cycle report",
               "icon": "pdf",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS2306/lab_05/report.pdf"
             },
             {
-              "label": "Lab 6",
+              "label": "Pipeline report",
               "icon": "pdf",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS2306/lab_06/report.pdf"
             }
@@ -483,8 +498,8 @@
           "id": "mips",
           "courseCode": "CS2306",
           "tags": [
-            "FPGA",
             "MIPS",
+            "FPGA",
             "Pipelining",
             "Hardware verification"
           ],
@@ -503,7 +518,7 @@
           "role": "Solo project",
           "links": [
             {
-              "label": "Projects",
+              "label": "Source code",
               "icon": "code",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE1503/MSP430/Projects"
             },
@@ -523,8 +538,8 @@
           "tags": [
             "MSP430",
             "Embedded C++",
-            "Interrupts",
             "Finite-state machines",
+            "Interrupts",
             "HX711"
           ],
           "period": "2026",
@@ -549,7 +564,7 @@
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS3316/training-curves.pdf"
             },
             {
-              "label": "Replay",
+              "label": "Simulation replay",
               "icon": "video",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/CS3316/replay.mp4"
             }
@@ -560,10 +575,10 @@
           "id": "stacking",
           "courseCode": "CS3316",
           "tags": [
-            "Robot simulation",
+            "Bimanual manipulation",
             "Imitation learning",
             "Online reinforcement learning",
-            "Bimanual manipulation"
+            "Robot simulation"
           ],
           "period": "2026",
           "sortDate": "2026-11-21"
@@ -580,33 +595,33 @@
           "role": "Solo project",
           "links": [
             {
-              "label": "Results",
-              "icon": "doc",
-              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/GeoLLM/distance_chart.png"
-            },
-            {
-              "label": "Source",
+              "label": "Source code",
               "icon": "code",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/tree/main/EE0503/GeoLLM/src"
             },
             {
-              "label": "Report",
+              "label": "Report (EN)",
               "icon": "pdf",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/GeoLLM/english.pdf"
             },
             {
-              "label": "中文报告",
+              "label": "Report (ZH)",
               "icon": "pdf",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/GeoLLM/main.pdf"
+            },
+            {
+              "label": "Distance chart",
+              "icon": "chart",
+              "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE0503/GeoLLM/distance_chart.png"
             }
           ],
           "id": "geollm",
           "courseCode": "EE0503",
           "tags": [
-            "QGIS",
-            "RoadRunner",
+            "Spatial queries",
             "GeoLLM",
-            "Spatial queries"
+            "QGIS",
+            "RoadRunner"
           ],
           "period": "2026",
           "sortDate": "2026-11-21"
@@ -624,6 +639,7 @@
           },
           "description": "I designed an ESP32 schematic and PCB in EasyEDA Pro and checked the layout against the design rules. For the assembly assessment, I soldered the standard course board and scored 99 points.",
           "tags": [
+            "ESP32",
             "Schematic capture",
             "PCB layout",
             "Design rule checking",
@@ -631,12 +647,12 @@
           ],
           "links": [
             {
-              "label": "Design",
+              "label": "PCB design",
               "icon": "archive",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/ESP32_LabLink_R2_ClassReady.epro2"
             },
             {
-              "label": "BOM",
+              "label": "Bill of materials",
               "icon": "doc",
               "href": "https://github.com/lhpang-stack/sjtu-course-projects/blob/main/EE1503/ESP32/BOM.csv"
             },
@@ -675,12 +691,18 @@
               "label": "Release v1.0.0",
               "icon": "package",
               "href": "https://github.com/lhpang-stack/sjtu-course-watch/releases/tag/v1.0.0"
+            },
+            {
+              "label": "User guide",
+              "icon": "book",
+              "href": "https://github.com/lhpang-stack/sjtu-course-watch/blob/main/docs/guides/HELP.md"
             }
           ],
           "id": "course-watch",
           "tags": [
-            "Desktop development",
-            "Notifications",
+            "Course monitoring",
+            "Timetable conflicts",
+            "Desktop notifications",
             "macOS",
             "Windows"
           ],

@@ -168,3 +168,14 @@ test("Accepted papers and course projects use public resources", () => {
     assert.match(item.sortDate, /^\d{4}-\d{2}(-\d{2})?$/);
   }
 });
+
+test("Papers and their projects share technical tags and repository access", () => {
+  for (const item of projects) {
+    assert.equal(new Set(item.tags).size, item.tags.length);
+    if (!item.paper) continue;
+    const paper = data.publications.find(p => p.id === item.paper);
+    assert.deepEqual(item.repository, paper.repository);
+    const tags = id => html.split(`id="${id}">`)[1].split("</article>")[0].match(/<ul class="tags".*?<\/ul>/)[0];
+    assert.equal(tags(paper.id), tags(item.id));
+  }
+});

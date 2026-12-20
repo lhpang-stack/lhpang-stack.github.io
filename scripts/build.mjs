@@ -47,13 +47,17 @@ function resource(link, label, title, fallback) {
   return `<a href="${href(link.href)}" class="resource ${type}-link" ${external}${expiry} aria-label="${accessible}" title="${accessible}">${icon(type)}${escapeHtml(text)}${link.private ? icon("lock") : ""}</a>`;
 }
 
+function technicalTags(item) {
+  return `<ul class="tags" aria-label="Methods and technologies">${item.tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>`;
+}
+
 function resources(item, paper = false, extra = "") {
   if (!item.doi && !/^https:\/\/github\.com\/[^/]+\/[^/]+/.test(item.repository?.href)) {
     throw new Error(`Missing GitHub repository for ${item.title}`);
   }
   const parts = [];
-  if (item.doi) parts.push(resource({href: "https://doi.org/" + item.doi}, "Paper", item.title, "book"));
-  if (paper) parts.push(resource(item.pdf || item.source, "PDF", item.title, "pdf"));
+  if (item.doi) parts.push(resource({href: "https://doi.org/" + item.doi}, "Journal article", item.title, "book"));
+  if (paper) parts.push(resource(item.pdf || item.source, "Manuscript PDF", item.title, "pdf"));
   if (item.repository) parts.push(resource(item.repository, "GitHub", item.title, "github"));
   for (const link of item.links || []) parts.push(resource(link, link.label, item.title));
   if (extra) parts.push(extra);
@@ -120,6 +124,7 @@ function publication(item) {
     <p class="authors">${names}${authors.length === 1 ? '<span class="sole">(sole author)</span>' : ""}</p>
     <p class="outlet">${escapeHtml(venues[venue])}${item.doi ? `, <strong>${escapeHtml(item.volume)}</strong> (${escapeHtml(item.month)} ${year}), Article ${escapeHtml(item.article)}` : ""}</p>
     ${resources(item, true, extra)}
+    ${technicalTags(study)}
     <div class="bib-drawer" id="bib-${item.id}" hidden>
       <div class="bib-head"><span>BibTeX Citation</span><button type="button" class="bib-copy">${icon("copy")}<span>Copy BibTeX</span></button></div>
       <pre><code>${bib}</code></pre>
@@ -147,7 +152,7 @@ function project(item, course = false) {
     ${item.advisor ? `<p class="advisor">${icon("cap")}<span>Advised by <strong>${escapeHtml(item.advisor)}</strong></span></p>` : ""}
     <p class="description">${escapeHtml(item.description)}</p>
     ${resources(item, false, paper ? `<div class="related"><a href="#${paper.id}">${icon("book")}View paper in ${escapeHtml(paper.venue)}</a></div>` : "")}
-    <ul class="tags" aria-label="Methods and technologies">${item.tags.map(tag => `<li>${escapeHtml(tag)}</li>`).join("")}</ul>
+    ${technicalTags(item)}
   </article>`;
 }
 
