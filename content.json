@@ -52,7 +52,6 @@
   "venues": {
     "JISA": "Journal of Information Security and Applications",
     "IJICS": "International Journal of Information and Computer Security",
-    "MLJ": "Machine Learning",
     "JCS": "Journal of Computer Security"
   },
   "publications": [
@@ -74,28 +73,6 @@
       "pdf": {
         "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/docs/submission_status/2026-12-15-JCS/review/article.pdf",
         "private": true
-      }
-    },
-    {
-      "venue": "MLJ",
-      "year": 2026,
-      "ccf": "B",
-      "status": "Processing",
-      "title": "How many batch counts suffice to rank predictions for review?",
-      "authors": [
-        "Linhan Pang"
-      ],
-      "submitted": "2026-12-15",
-      "repository": {
-        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase5_robust_review",
-        "private": true
-      },
-      "id": "batch-counts",
-      "source": {
-        "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/blob/main/docs/submission_status/2026-12-15-MLJ/MLJ-source.zip",
-        "private": true,
-        "label": "Manuscript source",
-        "icon": "archive"
       }
     },
     {
@@ -275,26 +252,6 @@
           "role": "Solo project",
           "repository": {
             "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase6_risk_audit",
-            "private": true
-          },
-          "period": "2026-12"
-        },
-        {
-          "id": "batch-counts-project",
-          "title": "Ranking Predictions for Review",
-          "domain": "Machine learning",
-          "glyph": "chart",
-          "description": "I studied how many aggregate counts a reviewer needs to rank predictions across batches and when those counts leave the ordering uncertain.",
-          "tags": [
-            "Prediction ranking",
-            "Batch counts",
-            "Aggregate statistics",
-            "Ranking uncertainty"
-          ],
-          "paper": "batch-counts",
-          "role": "Solo project",
-          "repository": {
-            "href": "https://github.com/lhpang-stack/traffic_anomaly_detection/tree/main/phase5_robust_review",
             "private": true
           },
           "period": "2026-12"
